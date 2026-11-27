@@ -19,6 +19,7 @@ Pozn. 4: ani nový vzhled Seraphiela (bod „Seraphiel reborn“ ve Visuals, od 
 Pozn. 5: ani nový model poutníka (bod „Lone Wanderer reborn“ ve Visuals, od 25. 11.) není v demu v1.5.3 – jen ve zdrojové hře.
 
 ### 🐛 Fixes
+- Seraphiel's cloak no longer flaps along with the wings – the side panels of the feathered skirt now hang naturally while the wings beat.
 - The dash key in the ability readout (top left) now shows in your language – e.g. "[SPACE]" instead of the Czech "[MEZERNÍK]".
 - More translation fixes: the bonus lines in the skill trees (e.g. "Cooldown: chain lightning −15 %"), the perk list on the Trees screen, "undiscovered" in the Bestiary and "MAXIMUM" in the Star Forge shop no longer show Czech words in English, German, Spanish or Russian.
 
