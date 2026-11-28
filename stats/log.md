@@ -506,3 +506,28 @@ TikTok account daily views (TKEV12): 11-23 413 · 11-24 876 · **11-25 690** · 
 Followers: TikTok 204 (Δ 0 on 11-25), Instagram 5 (gained 0 / lost 0 on 11-27), YouTube 3 (Δ 0 on 11-24). **Total follower change since start: +6** (since last log: 0).
 
 Scheduled ahead (autoPublish=true, 3 separate posts per reel, covers unchanged, all 18:00): Sat 11-28 REEL 15 Blood Moon (TT 440424084 cover 9600 ms / IG 440424119 custom cover / YT 440424160 no thumbnail) · Sun 11-29 REEL 16 Inside a Black Hole (440432171 cover 1300 ms / 440432218 / 440432267). No changes made today. **Only 2 future days left (through Sun 11-29) → new reels needed from Mon 11-30.**
+
+## 2026-11-28 (run 21:43 CET)
+Metricool timestamps are UTC → converted to CET. All posts went out, **no ERROR anywhere**:
+- REEL 15 "Blood Moon" went out **today 18:00** on TikTok ([link](https://www.tiktok.com/@void.survivors/video/7713270223624817953)), Instagram ([link](https://www.instagram.com/reel/DgSwMJlTV8f/)), YouTube ([Short](https://www.youtube.com/shorts/VBDj3aRKmNk)) – all PUBLISHED (not in analytics yet, ~3.7 h).
+
+Numbers are lifetime totals at run time. TikTok avg watch = total time watched / views. Posts not listed are unchanged vs 11-27 (stalled).
+
+| Network | Post | Style | Age | Views | Δ vs 11-27 | Likes | Comments | Shares | Saves | Reach | Avg watch | View rate >3 s / skip rate | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| TikTok | **REEL 14 Quasar Slingshot** | Kai voice, HUD counter +30 → +160 %, cover 9000 ms, Fri | ~27.5 h | **231** | new | 0 | 0 | 0 | – | 0 (not synced) | 2.4 s (563 s) | – | 100 % For You; **drops out of the 475–639 day-1 range** (back to the 217–275 level of REEL 4/5/7/8); hold better than REEL 12/13 (1.9 s) |
+| TikTok | REEL 13 Lord of Darkness | Kai voice, freeze-frame | ~51.6 h | 644 | +5 | 2 | 0 | 0 | – | 628 | 1.9 s (1,254 s) | – | no 2nd wave; final |
+| TikTok | REEL 12 / REEL 11 / REEL 10 / REEL 9 / REEL 6 | Kai voice | – | 628 / 547 / 666 / 672 / 1,620 | 0 | 1 / 1 / 1 / 5 / 15 | 0 | 0 | – | 628 / 538 / 657 / 672 / 1,619 | 1.9 / 2.0 / 2.6 / 2.6 / 3.0 s | – | final |
+| Instagram | **REEL 14 Quasar Slingshot** ([link](https://www.instagram.com/reel/DgQL3dxhkAx/)) | Kai voice, custom cover, 18:11 | ~27.5 h | **116** | new | 1 | 0 | 0 | 0 | **110** | 3.0 s | 30.3 % / 69.7 % | **best IG day 1 since REEL 7** (REEL 13 100) |
+| Instagram | REEL 13 Lord of Darkness | Kai voice | ~51.6 h | 116 | +1 | 2 | 0 | 0 | 0 | 101 | 2.9 s | 30.7 % / 69.3 % | stalled after strong day 1 |
+| Instagram | REEL 12 / REEL 11 / REEL 10 | Kai voice | – | 107 / 114 / 113 | 0 | 2 / 1 / 1 | 0 | 0 | 0 | 99 / 98 / 98 | 2.4 / 3.4 / 2.7 s | 16.7 / 26.5 / 23.5 % | final |
+| YouTube | REEL 13 Lord of Darkness | Kai voice | ~2 days | 108 | first data | 1 | 0 | 0 | – | – | 2 s | – | |
+| YouTube | REEL 11 Lights Out | Kai voice | ~4 days | 92 | **+58** | 1 | 0 | 0 | – | – | 2 s | – | slow YT growth again |
+| YouTube | REEL 12 Robot Spiders | Kai voice | ~3 days | 71 | first data | 0 | 0 | 0 | – | – | 2 s | – | |
+| YouTube | REEL 10 / REEL 8 / REEL 6 / REEL 9 / REEL 7 / older | Kai | – | 218 / 138 / 136 / 53 / 38 / unchanged | 0 / −1 / 0 / −1 / 0 | 1 / 1 / 1 / 2 / 1 | 0 | 0 | – | – | 2 / 5 / 3 / 2 / 1 s | – | stickman EP 1–3 still 1,101–1,155; REEL 14/15 not listed yet |
+
+TikTok account daily views (TKEV12): 11-24 876 · 11-25 690 · **11-26 704** · 11-27+ not synced; profile views 0–1/day. YouTube channel daily views: 11-23 150 · 11-24 107 · 11-25 93 (11-26+ not synced).
+
+Followers: TikTok 204 (Δ 0 on 11-26), Instagram 5 (gained 0 / lost 0 on 11-28), YouTube 3 (Δ 0 on 11-25). **Total follower change since start: +6** (since last log: 0).
+
+Scheduled ahead (autoPublish=true, 3 separate posts per reel, covers unchanged): Sun 11-29 18:00 REEL 16 Inside a Black Hole (TT 440432171 cover 1300 ms / IG 440432218 custom cover / YT 440432267 no thumbnail). No changes made today. **Only 1 future day left (Sun 11-29) → new reels needed from Mon 11-30.**
