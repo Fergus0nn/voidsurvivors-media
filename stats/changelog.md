@@ -7,7 +7,20 @@ Pravidla:
 - Nikdy nezmiňovat AI. Nepsat, že je hra zdarma.
 - Ping: `@🔔 Update Ping` (ne @everyone).
 
-## Unreleased (Update #3 – pátek 27. 11. 2026)
+## Unreleased (Update #4 – pátek 4. 12. 2026)
+Sem zapisovat všechny změny ve hře od 27. 11. večer (anglicky, ve stejném stylu jako níže).
+
+Pozn.: nic z Update #4 zatím není v demu v1.5.3 – jen ve zdrojové hře (Seraphiel: nová kosa od 25. 11., souboj kosou od 26. 11., plášť a úchop 27. 11.; poutník: krystaly z prstence a temná hmota 28. 11.).
+
+### 🐛 Fixes
+- Seraphiel's cloak no longer flaps along with the wings – the side panels of the feathered skirt now hang naturally while the wings beat.
+
+### 🎨 Visuals
+- Seraphiel's brand-new scythe: a gold-and-silver crescent blade veined with light, a feathered wing and a glowing sun emblem at its head, and silver ribbons tied to the shaft that flutter with every move.
+- Seraphiel fights like a real scythe master: a battle stance with the scythe held diagonally across the body in both hands, blade raised over the right shoulder, elbows bending naturally. Both hands keep their grip on the shaft through every move – fingers closed around it in a real fist, wrists turning with the shaft – the scythe never cuts through Seraphiel's own body, and the power comes from the hips: attacks flow as a three-hit combo – a sweeping cut, a backhand return with the blade flipped, and a full 360° spin – while the wings pull back for the strike and flare open for balance. When hit, Seraphiel blocks with the shaft held across the chest and wraps the wings around the body like a shield. In flight Seraphiel leans the whole body into the real direction of travel – forwards, sideways or even backwards – pushes off into the first wingbeat, flares back with the legs swinging forward to brake, and the scythe trails low in one hand against the motion.
+- The Lone Wanderer carries no weapon any more: he hurls the crystals of the ring orbiting him and forges new ones from dark matter – a dark stream flows from his hand, condenses into a black core, and a dark crystal grows out of it before it flares turquoise.
+
+## Update #3 – 27. 11. 2026 ✅ posted 27. 11. 22:09 + Publikováno – bez čísla verze (demo v1.5.4 zatím neexistuje, poslední build je v1.5.3 z 18. 11. a tyhle novinky jsou jen ve zdrojové hře; Daniel schválil text bez verze). Posláno ručně přes vestavěný prohlížeč po Danielově „vydej další update“; Discord byl odhlášený, Daniel se přihlásil sám.
 Přenos z Update #2: v Discordu jsme je jen naznačili v sekci „🔜 Already in the works“ – až budou v novém demu (v1.5.4+), oznámit je pořádně:
 - The Observer: three new special attacks (Tentacles from the Deep, Lash, Gaze of the Void) + creepier look (tentacles, twitching pupil, eyelid, slime, bloodshot weeping eye).
 - ~~The Mothership moves like a real UFO + glow-up~~ – nahrazeno: loď teď létá jako stíhačka a má nový vzhled, viz body o mateřské lodi níže.
@@ -15,11 +28,10 @@ Přenos z Update #2: v Discordu jsme je jen naznačili v sekci „🔜 Already i
 Pozn.: nic o mateřské lodi níže není v demu v1.5.3 (jen ve zdrojové hře: nová loď a neviditelnost od 18.–19. 11., vzhled podle atlasu a let stíhačky od 23. 11.).
 Pozn. 2: ani vylepšená grafika hrdinů (bod „Heroes glow-up“ ve Visuals, od 24. 11.) ani opravy překladů („MEZERNÍK“ a stromy/bestiář/obchod, Fixes, 24. 11.) nejsou v demu v1.5.3 – jen ve zdrojové hře.
 Pozn. 3: ani pevná tělesa (body „No more flying through space objects“ v Gameplay, od 24. 11.) nejsou v demu v1.5.3 – jen ve zdrojové hře.
-Pozn. 4: ani nový vzhled Seraphiela (bod „Seraphiel reborn“ ve Visuals, od 24. 11., nová kosa od 25. 11.) ani nový souboj kosou (bod „fights like a real scythe master“, od 26. 11.) nejsou v demu v1.5.3 – jen ve zdrojové hře.
+Pozn. 4: ani nový vzhled Seraphiela (bod „Seraphiel reborn“ ve Visuals, od 24. 11.) není v demu v1.5.3 – jen ve zdrojové hře.
 Pozn. 5: ani nový model poutníka (bod „Lone Wanderer reborn“ ve Visuals, od 25. 11.) není v demu v1.5.3 – jen ve zdrojové hře.
 
 ### 🐛 Fixes
-- Seraphiel's cloak no longer flaps along with the wings – the side panels of the feathered skirt now hang naturally while the wings beat.
 - The dash key in the ability readout (top left) now shows in your language – e.g. "[SPACE]" instead of the Czech "[MEZERNÍK]".
 - More translation fixes: the bonus lines in the skill trees (e.g. "Cooldown: chain lightning −15 %"), the perk list on the Trees screen, "undiscovered" in the Bestiary and "MAXIMUM" in the Star Forge shop no longer show Czech words in English, German, Spanish or Russian.
 
@@ -44,8 +56,8 @@ Pozn. 5: ani nový model poutníka (bod „Lone Wanderer reborn“ ve Visuals, o
 - Brand-new Mothership: a huge alien void manta with a long spear-like nose, sickle-shaped wings swept back and a dark glass cockpit dome at its rear. Its dark metal hull catches the starlight as it banks, violet light strips run along its wings, nose and spine with pulses of light flowing through them, a thruster flame burns behind the cockpit (longer when it boosts), strobe lights blink on its wingtips, glowing trails stream from them, and it leaves violet ghostly afterimages when it speeds past.
 - The odd beam of light under the Mothership is gone.
 - Heroes glow-up: Seraphiel, the Lone Wanderer and Victor Hale now keep their true colours from every angle – no more fading into a dark smudge whenever they turn away from the starlight. They have more body from the side, their outlines stay crisp in the middle of the horde instead of shimmering, and a soft rim of light makes them easy to spot.
-- Seraphiel reborn: the fallen angel has a brand-new, fully detailed model – black armour traced with gold filigree, long silver-white hair and a tattered skirt of feathers – and huge new wings layered with real feathers, gold along their edges. The scythe is brand new too: a gold-and-silver crescent blade veined with light, a feathered wing and a glowing sun emblem at its head, and silver ribbons tied to the shaft that flutter with every move.
-- Seraphiel fights like a real scythe master: a battle stance with the scythe held diagonally across the body in both hands, blade raised over the right shoulder, elbows bending naturally. Both hands keep their grip on the shaft through every move – fingers closed around it in a real fist, wrists turning with the shaft – the scythe never cuts through Seraphiel's own body, and the power comes from the hips: attacks flow as a three-hit combo – a sweeping cut, a backhand return with the blade flipped, and a full 360° spin – while the wings pull back for the strike and flare open for balance. When hit, Seraphiel blocks with the shaft held across the chest and wraps the wings around the body like a shield. In flight Seraphiel leans the whole body into the real direction of travel – forwards, sideways or even backwards – pushes off into the first wingbeat, flares back with the legs swinging forward to brake, and the scythe trails low in one hand against the motion.
+- Seraphiel reborn: the fallen angel has a brand-new, fully detailed model – black armour traced with gold filigree, long silver-white hair and a tattered skirt of feathers – and huge new wings layered with real feathers, gold along their edges. The scythe got a makeover too: a longer black blade with a gold spine and a glowing edge, a small back blade, a black shaft wound with gold, and a glowing sun emblem at its head.
+- Seraphiel now reaps like a real scythe fighter: both hands on the shaft, a quick wind-up behind the shoulder, the hips and torso twist into the swing, the blade sweeps flat around the body towards the enemy and follows through, and the wings pull back for the strike and flare open for balance afterwards.
 - Seraphiel flies like a real bird now: fast, full downstrokes with the wings spread wide and slower upstrokes with the wingtips folded in. Hard, quick beats when taking off and speeding up, gliding at full speed with a couple of beats now and then, a few strong beats to brake, and slow, steady wingbeats when hovering in place. Every downstroke lifts the body a little, and in flight Seraphiel leans forward into the direction of travel.
 - Lone Wanderer reborn: the alien has a brand-new, fully detailed model – a slender grey body of dark plated armour, a ragged white sash, glowing turquoise crystals and beaded orbit chains circling the body. The crystals bob and glow, the sash drifts in zero gravity, and the hands still reach out to fire crystals.
 
