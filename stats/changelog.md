@@ -10,7 +10,7 @@ Pravidla:
 ## Unreleased (Update #4 – pátek 4. 12. 2026)
 Sem zapisovat všechny změny ve hře od 27. 11. večer (anglicky, ve stejném stylu jako níže).
 
-Pozn.: nic z Update #4 zatím není v demu v1.5.3 – jen ve zdrojové hře (Seraphiel: nová kosa od 25. 11., souboj kosou od 26. 11., plášť a úchop 27. 11.; poutník: krystaly z prstence a temná hmota 28. 11.; nový výběr hrdiny s videem poutníka 29. 11.; video příchodu Seraphiela ve výběru hrdiny 29. 11. večer – není ani v demu v1.5.4).
+Pozn.: všechno z Update #4 výše je v demu v1.5.5 (29. 11. 2026 večer, `Downloads\VOID_SURVIVORS_DEMO_v1.5.5.zip`) – i video příchodu Seraphiela ve výběru hrdiny. Do v1.5.4 se dostalo všechno kromě tohohle videa. Co přibude od 30. 11., v demu ještě není.
 
 ### 🐛 Fixes
 - Seraphiel's cloak no longer flaps along with the wings – the side panels of the feathered skirt now hang naturally while the wings beat.
