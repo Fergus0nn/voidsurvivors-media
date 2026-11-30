@@ -7,6 +7,8 @@ cover.json:
  "frames": [{"src": "rec/hra2.mp4", "t": 88.0}, {"src": "rec/hra.mp4", "t": 562.8, "focus": [640, 300]}],   # focus = optional [x, y] to centre on
  "title": [["MINUTE 1", "#5ad8ff"], ["VS", "#ffffff"], ["MINUTE 20", "#ff3b4f"]],
  "tag": "VOID SURVIVORS"}
+Split extras: a frame with "fit": true shows the whole frame (letterboxed on a blur, "fit_y" = top offset);
+"labels": ["BEFORE", "NOW"] adds pills to the two halves ("label_y": [620, 1290]).
 Rules: max 3 short words per line, text inside the middle square (y 420–1500) so it survives the 1:1 / 4:5 grid crop,
 the frame must show real gameplay (no menus, cards, desktop or Czech text).
 """
@@ -59,8 +61,17 @@ def main(p):
     c = json.load(open(p, encoding="utf-8"))
     fr = [grab(f["src"], f["t"]) for f in c["frames"]]
     if c.get("layout") == "split" and len(fr) >= 2:
-        top = ImageEnhance.Brightness(cover_fit(fr[0], W, H // 2, 1.25, c["frames"][0].get("focus"))).enhance(0.85)
-        bot = ImageEnhance.Brightness(cover_fit(fr[1], W, H // 2, 1.25, c["frames"][1].get("focus"))).enhance(1.05)
+        def half(i, bright):
+            f = c["frames"][i]
+            if f.get("fit"):   # whole frame visible (e.g. an old menu), on a blurred copy of itself
+                bg = cover_fit(fr[i], W, H // 2, 1.25).filter(ImageFilter.GaussianBlur(26))
+                bg = ImageEnhance.Brightness(bg).enhance(0.45)
+                fg = fr[i].resize((W, round(fr[i].height * W / fr[i].width)))
+                bg.paste(fg, (0, f.get("fit_y", (H // 2 - fg.height) // 2)))
+                return ImageEnhance.Brightness(bg).enhance(bright)
+            return ImageEnhance.Brightness(cover_fit(fr[i], W, H // 2, 1.25, f.get("focus"))).enhance(bright)
+        top = half(0, 0.85)
+        bot = half(1, 1.05)
         img = Image.new("RGB", (W, H))
         img.paste(top, (0, 0))
         img.paste(bot, (0, H // 2))
@@ -86,6 +97,15 @@ def main(p):
         tw = d.textlength(t, font=f)
         d.text(((W - tw) / 2, y - f.size * 0.08), t, font=f, fill=col, stroke_width=8, stroke_fill=(8, 4, 16, 255))
         y += h
+    # optional pills for a split cover, e.g. "labels": ["BEFORE", "NOW"] (kept inside the 1:1 grid crop, y 420-1500)
+    if c.get("labels") and c.get("layout") == "split":
+        fp = font(TAG_FONTS, 44)
+        for txt, yy, dot in ((c["labels"][0], c.get("label_y", [620, 1290])[0], (150, 150, 160)),
+                             (c["labels"][1], c.get("label_y", [620, 1290])[1], (61, 255, 139))):
+            tw = d.textlength(txt, font=fp)
+            d.rounded_rectangle([40, yy, 40 + tw + 62, yy + 70], 35, fill=(10, 6, 22, 215), outline=(255, 255, 255, 150), width=3)
+            d.ellipse([62, yy + 27, 78, yy + 43], fill=dot + (255,))
+            d.text((88, yy + 9), txt, font=fp, fill=(245, 245, 250, 255))
     tag = c.get("tag", "VOID SURVIVORS")
     ft = font(TAG_FONTS, 46)
     tw = d.textlength(tag, font=ft)

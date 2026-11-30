@@ -1,0 +1,159 @@
+{
+ "title": [
+  [
+   "3 WEEKS OF",
+   "#ffffff",
+   66
+  ],
+  [
+   "SOLO DEV",
+   "#ffd23f",
+   120
+  ]
+ ],
+ "labels": [
+  "BEFORE",
+  "NOW"
+ ],
+ "before_box": [
+  140,
+  362,
+  800,
+  450
+ ],
+ "now_box": [
+  0,
+  828,
+  1080,
+  608
+ ],
+ "shots": [
+  {
+   "dur": 3.9,
+   "before": {
+    "src": "/root/build/recC/ufon_sparse.mp4",
+    "ss": 12.0,
+    "freeze": true,
+    "push": 0.05
+   },
+   "now": {
+    "src": "/root/build/rec1130/rec1130_sparse.mp4",
+    "ss": 5.0,
+    "speed": 1.0,
+    "shake": [
+     1.5,
+     14
+    ]
+   },
+   "flash": [
+    [
+     1.5,
+     110
+    ]
+   ],
+   "accent": "#ffd23f"
+  },
+  {
+   "dur": 6.3,
+   "before": {
+    "src": "/root/build/recC/ufon_sparse.mp4",
+    "ss": 13.2,
+    "freeze": true,
+    "push": 0.05
+   },
+   "now": {
+    "src": "/root/build/rec1130/rec1130_sparse.mp4",
+    "ss": 14.2,
+    "speed": 1.0,
+    "push": 0.06,
+    "shake": [
+     2.8,
+     16
+    ]
+   },
+   "flash": [
+    [
+     2.8,
+     70
+    ]
+   ],
+   "accent": "#5ff2ff"
+  }
+ ],
+ "end_text": [
+  [
+   "WHAT SHOULD I",
+   "#ffffff",
+   70
+  ],
+  [
+   "REMAKE NEXT?",
+   "#5ff2ff",
+   116
+  ]
+ ],
+ "end_at": 7.3,
+ "kai": [
+  {
+   "t0": 0.05,
+   "t1": 1.48,
+   "expr": "smirk",
+   "text": "3 weeks of solo dev.",
+   "bubble": [
+    420,
+    1480,
+    640
+   ],
+   "fs": 43
+  },
+  {
+   "t0": 2.2,
+   "t1": 3.6,
+   "expr": "happy",
+   "text": "No more static cards.",
+   "bubble": [
+    420,
+    1480,
+    640
+   ],
+   "fs": 43
+  },
+  {
+   "t0": 4.1,
+   "t1": 5.5,
+   "expr": "smirk",
+   "text": "He drops in from space.",
+   "bubble": [
+    420,
+    1480,
+    640
+   ],
+   "fs": 43
+  },
+  {
+   "t0": 7.4,
+   "t1": 8.8,
+   "expr": "neutral",
+   "text": "What should I remake next?",
+   "bubble": [
+    420,
+    1480,
+    640
+   ],
+   "fs": 43
+  },
+  {
+   "t0": 9.05,
+   "t1": 9.9,
+   "expr": "smirk",
+   "text": "Tell me.",
+   "bubble": [
+    420,
+    1480,
+    640
+   ],
+   "fs": 43
+  }
+ ],
+ "_note": "REEL 18 = progression / before-now format (copied from the biggest indie-dev hits, e.g. Mortal Rite's 8.5M-view progression video). BEFORE = REC C old hero select (static cards; Seraphiel highlighted 11.6-12.4, alien 12.6-14.9). NOW = REC E (2026-11-30 00-25-45) new hero select: Seraphiel entrance 5.0-8.9 (lightning 6.5, scythe 8.5-8.8), Lone Wanderer drop 14.2-20.5 (landing ~17.0)."
+}

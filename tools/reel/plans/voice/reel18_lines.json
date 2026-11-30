@@ -1,0 +1,26 @@
+{
+ "voice": "am_michael",
+ "speed": 1.08,
+ "lines": [
+  [
+   0.05,
+   "Three weeks of solo dev."
+  ],
+  [
+   2.2,
+   "No more static cards."
+  ],
+  [
+   4.1,
+   "He drops in from space."
+  ],
+  [
+   7.4,
+   "What should I remake next?"
+  ],
+  [
+   9.05,
+   "Tell me."
+  ]
+ ]
+}

@@ -1,0 +1,100 @@
+{
+ "video": "/root/build/r18/reel18_noaudio.mp4",
+ "out": "/home/claude/voidsurvivors-media/v/2026-12-01_REEL18_3-weeks-solo-dev.mp4",
+ "work": "/root/build/r18/audio",
+ "sfx_dir": "/mnt/user-data/uploads/VOID_SURVIVORS_v0_6_3D_UNIVERSE/assets/audio/sfx",
+ "music": "/mnt/user-data/uploads/VOID_SURVIVORS_v0_6_3D_UNIVERSE/assets/audio/music/menu.ogg",
+ "music_start": 58.5,
+ "bed_lufs": -16,
+ "duck_db": 4,
+ "target": -14,
+ "fade_out": 1.0,
+ "music_dips": [
+  [
+   -0.1,
+   1.45,
+   -24,
+   0.06
+  ]
+ ],
+ "accents": [
+  [
+   0.0,
+   "zatmeni",
+   -5,
+   1.45
+  ],
+  [
+   0.1,
+   "srdce",
+   -3,
+   0.7
+  ],
+  [
+   0.8,
+   "srdce",
+   -3,
+   0.6
+  ],
+  [
+   1.45,
+   "blesk_1",
+   0,
+   1.5
+  ],
+  [
+   1.45,
+   "supernova_vybuch",
+   -3,
+   2.2
+  ],
+  [
+   1.8,
+   "nova",
+   -4,
+   2.0
+  ],
+  [
+   3.5,
+   "kosa_1",
+   -3,
+   1.2
+  ],
+  [
+   3.9,
+   "ui_hrdina",
+   -3,
+   1.2
+  ],
+  [
+   4.15,
+   "meteor_pad",
+   -3,
+   2.4
+  ],
+  [
+   6.68,
+   "meteor_dopad",
+   0,
+   2.0
+  ],
+  [
+   6.85,
+   "krystal",
+   -9,
+   1.0
+  ],
+  [
+   7.3,
+   "oznameni",
+   -6,
+   1.2
+  ]
+ ],
+ "action": [],
+ "seed": 118,
+ "voice": "/root/build/r18/voice/voice.json",
+ "voice_lufs": -15,
+ "voice_duck_db": 8,
+ "voice_duck_sfx_db": 4
+}

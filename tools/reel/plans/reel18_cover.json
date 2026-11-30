@@ -1,0 +1,35 @@
+{
+ "out": "v/2026-12-01_REEL18_3-weeks-solo-dev_cover.jpg",
+ "layout": "split",
+ "frames": [
+  {
+   "src": "/root/build/recC/ufon_sparse.mp4",
+   "t": 12.0,
+   "fit": true,
+   "fit_y": 110
+  },
+  {
+   "src": "/root/build/rec1130/rec1130_sparse.mp4",
+   "t": 8.1,
+   "focus": [
+    690,
+    300
+   ]
+  }
+ ],
+ "title": [
+  [
+   "3 WEEKS OF",
+   "#ffffff"
+  ],
+  [
+   "SOLO DEV",
+   "#ffd23f"
+  ]
+ ],
+ "tag": "VOID SURVIVORS",
+ "labels": [
+  "BEFORE",
+  "NOW"
+ ]
+}
