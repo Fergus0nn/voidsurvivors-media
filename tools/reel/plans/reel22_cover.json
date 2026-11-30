@@ -1,0 +1,33 @@
+{
+ "out": "v/2026-12-05_REEL22_lost-in-space_cover.jpg",
+ "layout": "split",
+ "frames": [
+  {
+   "src": "/root/build/rec1130/rec1130_sparse.mp4",
+   "t": 1497.5,
+   "focus": [
+    640,
+    330
+   ]
+  },
+  {
+   "src": "/root/build/rec1130/rec1130_sparse.mp4",
+   "t": 1508.5,
+   "focus": [
+    640,
+    184
+   ]
+  }
+ ],
+ "title": [
+  [
+   "16,217 KILLS",
+   "#ffffff"
+  ],
+  [
+   "THEN THIS.",
+   "#ff3b4f"
+  ]
+ ],
+ "tag": "VOID SURVIVORS"
+}

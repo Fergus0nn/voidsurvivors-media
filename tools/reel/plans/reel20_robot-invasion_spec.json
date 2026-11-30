@@ -1,0 +1,136 @@
+{
+ "shots": [
+  {
+   "src": "/root/build/rec1118/rec1118_sparse.mp4",
+   "ss": 1240.0,
+   "dur": 2.0,
+   "cx": 420,
+   "label": "DESTROY THE GATE IN",
+   "big": "60 SECONDS",
+   "color": "#ff3b4f",
+   "glow": true
+  },
+  {
+   "src": "/root/build/rec1118/rec1118_sparse.mp4",
+   "ss": 1242.1,
+   "dur": 1.8,
+   "cx": 360,
+   "label": "GATE HP",
+   "counter": [
+    100,
+    72
+   ],
+   "suffix": "%",
+   "color": "#ff3b4f"
+  },
+  {
+   "src": "/root/build/rec1118/rec1118_sparse.mp4",
+   "ss": 1245.9,
+   "dur": 2.0,
+   "cx": 200,
+   "label": "WAIT... IT HEALS ITSELF",
+   "counter": [
+    51,
+    70
+   ],
+   "suffix": "%",
+   "color": "#3dff8b"
+  },
+  {
+   "src": "/root/build/rec1118/rec1118_sparse.mp4",
+   "ss": 1248.2,
+   "dur": 1.8,
+   "cx": 260,
+   "label": "DON'T LET IT BREATHE",
+   "counter": [
+    70,
+    41
+   ],
+   "suffix": "%",
+   "color": "#ff3b4f"
+  },
+  {
+   "src": "/root/build/rec1118/rec1118_sparse.mp4",
+   "ss": 1250.0,
+   "dur": 2.2,
+   "speed": 0.5,
+   "cx": 288,
+   "label": "ONE LAST HIT",
+   "big": "THE GATE FALLS",
+   "color": "#ffd23f",
+   "glow": true,
+   "shake": [
+    0.5,
+    18
+   ]
+  },
+  {
+   "src": "/root/build/rec1118/rec1118_sparse.mp4",
+   "ss": 1251.1,
+   "dur": 2.2,
+   "cx": 288,
+   "push": 0.05,
+   "big": ""
+  }
+ ],
+ "masks": [
+  [
+   28,
+   86,
+   236,
+   28
+  ]
+ ],
+ "pop": true,
+ "end_glow": true,
+ "end_text": [
+  [
+   "BEAT",
+   "#ffffff"
+  ],
+  [
+   "9 SECONDS?",
+   "#ffd23f"
+  ]
+ ],
+ "end_at": 9.8,
+ "kai": [
+  {
+   "t0": 0.05,
+   "t1": 1.9,
+   "expr": "surprised",
+   "text": "60 seconds to destroy the gate."
+  },
+  {
+   "t0": 2.1,
+   "t1": 2.9,
+   "expr": "smirk",
+   "text": "Hit it hard."
+  },
+  {
+   "t0": 3.9,
+   "t1": 5.3,
+   "expr": "surprised",
+   "text": "Wait. It heals itself?"
+  },
+  {
+   "t0": 5.9,
+   "t1": 7.1,
+   "expr": "annoyed",
+   "text": "Don't let it breathe."
+  },
+  {
+   "t0": 8.7,
+   "t1": 9.7,
+   "expr": "happy",
+   "text": "The gate falls."
+  },
+  {
+   "t0": 10.0,
+   "t1": 11.6,
+   "expr": "smirk",
+   "text": "9 seconds. Beat that."
+  }
+ ],
+ "_note": "REEL 20 = REC D (2026-11-18) ROBOT INVASION event: banner 1239.9, HUD objective 'DESTROY THE GATE \u00b7 100 % \u00b7 60 s' (1240.0) -> 76 % (1243) -> 72 % (1244-45) -> 51 % (1246) -> regenerates 63 % (1247) / 70 % (1248) -> 48 % (1249) -> 41 % (1250.0) -> gate falls at 1250.25 ('YOU SURVIVED: ROBOT INVASION - The gate has fallen, the robots went dark'), timer 51 s left = 9 s. Part 50 (1255.7+) not staged; avoid > 1255.5. Mask = Czech [MEZERNIK] HUD readout."
+}

@@ -1,0 +1,25 @@
+{
+ "out": "v/2026-12-04_REEL21_solid-stars_cover.jpg",
+ "layout": "single",
+ "frames": [
+  {
+   "src": "/root/build/rec1130/rec1130_sparse.mp4",
+   "t": 1408.4,
+   "focus": [
+    505,
+    360
+   ]
+  }
+ ],
+ "title": [
+  [
+   "STARS ARE",
+   "#ffffff"
+  ],
+  [
+   "SOLID NOW",
+   "#5fc8ff"
+  ]
+ ],
+ "tag": "VOID SURVIVORS"
+}

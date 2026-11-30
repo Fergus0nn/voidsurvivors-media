@@ -1,0 +1,12 @@
+{
+ "voice": "am_michael",
+ "speed": 1.08,
+ "lines": [
+  [0.05, "Sixty seconds to destroy the gate."],
+  [2.1, "Hit it hard."],
+  [3.9, "Wait. It heals itself?"],
+  [5.9, "Don't let it breathe."],
+  [8.7, "The gate falls."],
+  [10.0, "Nine seconds. Beat that."]
+ ]
+}

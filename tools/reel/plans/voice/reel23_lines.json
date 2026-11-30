@@ -1,0 +1,34 @@
+{
+ "voice": "am_michael",
+ "speed": 1.08,
+ "lines": [
+  [
+   0.05,
+   "Minute five. He's back."
+  ],
+  [
+   2.1,
+   "Then time breaks."
+  ],
+  [
+   3.9,
+   "Enemies freeze. You decay."
+  ],
+  [
+   5.7,
+   "Now he's furious."
+  ],
+  [
+   7.5,
+   "Red lane? Run."
+  ],
+  [
+   9.5,
+   "And then the light dies."
+  ],
+  [
+   11.5,
+   "Him, or the dark?"
+  ]
+ ]
+}

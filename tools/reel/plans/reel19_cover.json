@@ -1,0 +1,25 @@
+{
+ "out": "v/2026-12-02_REEL19_ancient-leviathan_cover.jpg",
+ "layout": "single",
+ "frames": [
+  {
+   "src": "/root/build/rec1130/rec1130_sparse.mp4",
+   "t": 1211.3,
+   "focus": [
+    800,
+    320
+   ]
+  }
+ ],
+ "title": [
+  [
+   "THE ANCIENT",
+   "#ffffff"
+  ],
+  [
+   "LEVIATHAN",
+   "#b98cff"
+  ]
+ ],
+ "tag": "VOID SURVIVORS"
+}

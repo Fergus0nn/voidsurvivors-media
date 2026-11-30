@@ -1,0 +1,98 @@
+{
+ "video": "/root/build/r23/reel23_noaudio.mp4",
+ "out": "/home/claude/voidsurvivors-media/v/2026-12-06_REEL23_lord-of-darkness-returns.mp4",
+ "work": "/root/build/r23/audio",
+ "sfx_dir": "/mnt/user-data/uploads/VOID_SURVIVORS_v0_6_3D_UNIVERSE/assets/audio/sfx",
+ "music": "/mnt/user-data/uploads/VOID_SURVIVORS_v0_6_3D_UNIVERSE/assets/audio/music/boss.ogg",
+ "music_start": 0.0,
+ "bed_lufs": -16,
+ "duck_db": 4,
+ "target": -14,
+ "fade_out": 1.0,
+ "music_dips": [
+  [
+   9.4,
+   13.6,
+   -14,
+   0.3
+  ]
+ ],
+ "accents": [
+  [
+   0.0,
+   "boss_prichod",
+   -2,
+   1.9
+  ],
+  [
+   2.0,
+   "vakuum",
+   -3,
+   1.6
+  ],
+  [
+   3.8,
+   "mraz",
+   -4,
+   1.4
+  ],
+  [
+   5.6,
+   "boss_salva",
+   -3,
+   1.2
+  ],
+  [
+   5.9,
+   "temna_strela",
+   -5,
+   1.0
+  ],
+  [
+   7.4,
+   "boss_vypad",
+   -3,
+   1.5
+  ],
+  [
+   9.4,
+   "zatmeni",
+   -3,
+   1.8
+  ],
+  [
+   11.4,
+   "srdce",
+   -2,
+   0.7
+  ],
+  [
+   12.1,
+   "srdce",
+   -3,
+   0.7
+  ],
+  [
+   12.8,
+   "srdce",
+   -3,
+   0.7
+  ]
+ ],
+ "action": [
+  [
+   0.0,
+   2.0
+  ],
+  [
+   5.6,
+   9.4
+  ]
+ ],
+ "action_db": -14,
+ "seed": 123,
+ "voice": "/root/build/r23/voice/voice.json",
+ "voice_lufs": -15,
+ "voice_duck_db": 8,
+ "voice_duck_sfx_db": 4
+}

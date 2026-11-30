@@ -1,0 +1,66 @@
+{
+ "video": "/root/build/r21b/reel21_noaudio.mp4",
+ "out": "/home/claude/voidsurvivors-media/v/2026-12-04_REEL21_solid-stars.mp4",
+ "work": "/root/build/r21b/audio",
+ "sfx_dir": "/mnt/user-data/uploads/VOID_SURVIVORS_v0_6_3D_UNIVERSE/assets/audio/sfx",
+ "music": "/mnt/user-data/uploads/VOID_SURVIVORS_v0_6_3D_UNIVERSE/assets/audio/music/hra.ogg",
+ "music_start": 40.0,
+ "bed_lufs": -16,
+ "duck_db": 4,
+ "target": -14,
+ "fade_out": 1.0,
+ "accents": [
+  [
+   0.0,
+   "slunce_vystraha",
+   -4,
+   1.8
+  ],
+  [
+   3.3,
+   "zapaleni",
+   -2,
+   1.2
+  ],
+  [
+   3.3,
+   "zraneni",
+   -4,
+   0.8
+  ],
+  [
+   5.6,
+   "slunce_erupce",
+   -3,
+   2.0
+  ],
+  [
+   7.4,
+   "slunce_vystraha",
+   -7,
+   1.5
+  ],
+  [
+   9.4,
+   "udalost_konec",
+   -7,
+   1.5
+  ]
+ ],
+ "action": [
+  [
+   3.8,
+   5.6
+  ],
+  [
+   7.4,
+   9.4
+  ]
+ ],
+ "action_db": -14,
+ "seed": 121,
+ "voice": "/root/build/r21b/voice/voice.json",
+ "voice_lufs": -15,
+ "voice_duck_db": 8,
+ "voice_duck_sfx_db": 4
+}

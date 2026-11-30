@@ -1,0 +1,136 @@
+{
+ "shots": [
+  {
+   "src": "/root/build/rec1130/rec1130_sparse.mp4",
+   "ss": 605.3,
+   "dur": 2.0,
+   "cx": 420,
+   "label": "MINUTE 5.",
+   "big": "HE'S BACK.",
+   "color": "#ff3b4f",
+   "glow": true
+  },
+  {
+   "src": "/root/build/rec1130/rec1130_sparse.mp4",
+   "ss": 611.0,
+   "dur": 1.8,
+   "cx": 288,
+   "label": "THEN TIME BREAKS:",
+   "big": "FALSE VACUUM",
+   "color": "#cfe3ff",
+   "glow": true
+  },
+  {
+   "src": "/root/build/rec1130/rec1130_sparse.mp4",
+   "ss": 613.0,
+   "dur": 1.8,
+   "cx": 288,
+   "label": "ENEMIES FREEZE.",
+   "big": "YOU DECAY.",
+   "color": "#b98cff",
+   "glow": true
+  },
+  {
+   "src": "/root/build/rec1130/rec1130_sparse.mp4",
+   "ss": 646.4,
+   "dur": 1.8,
+   "cx": 420,
+   "label": "PHASE 2:",
+   "big": "FURY",
+   "color": "#ff3b4f",
+   "glow": true
+  },
+  {
+   "src": "/root/build/rec1130/rec1130_sparse.mp4",
+   "ss": 649.2,
+   "dur": 2.0,
+   "speed": 0.5,
+   "cx": 150,
+   "label": "RED LANE?",
+   "big": "RUN.",
+   "color": "#ff3b4f",
+   "glow": true,
+   "shake": [
+    1.7,
+    10
+   ]
+  },
+  {
+   "src": "/root/build/rec1130/rec1130_sparse.mp4",
+   "ss": 666.4,
+   "dur": 2.0,
+   "cx": 288,
+   "label": "AND THEN...",
+   "big": "ECLIPSE",
+   "color": "#ffffff",
+   "glow": true
+  },
+  {
+   "src": "/root/build/rec1130/rec1130_sparse.mp4",
+   "ss": 671.2,
+   "dur": 2.2,
+   "freeze": true,
+   "push": 0.08,
+   "cx": 288,
+   "big": ""
+  }
+ ],
+ "pop": true,
+ "end_glow": true,
+ "end_text": [
+  [
+   "HIM OR",
+   "#ffffff"
+  ],
+  [
+   "THE DARK?",
+   "#b98cff"
+  ]
+ ],
+ "end_at": 11.4,
+ "kai": [
+  {
+   "t0": 0.05,
+   "t1": 1.35,
+   "expr": "surprised",
+   "text": "Minute five. He's back."
+  },
+  {
+   "t0": 2.1,
+   "t1": 3.35,
+   "expr": "surprised",
+   "text": "Then time breaks."
+  },
+  {
+   "t0": 3.9,
+   "t1": 5.5,
+   "expr": "annoyed",
+   "text": "Enemies freeze. You decay."
+  },
+  {
+   "t0": 5.7,
+   "t1": 6.85,
+   "expr": "annoyed",
+   "text": "Now he's furious."
+  },
+  {
+   "t0": 7.5,
+   "t1": 8.6,
+   "expr": "surprised",
+   "text": "Red lane? Run."
+  },
+  {
+   "t0": 9.5,
+   "t1": 10.8,
+   "expr": "neutral",
+   "text": "And then the light dies."
+  },
+  {
+   "t0": 11.5,
+   "t1": 12.65,
+   "expr": "smirk",
+   "text": "Him, or the dark?"
+  }
+ ],
+ "_note": "REEL 23 = REC E (2026-11-30) LORD OF DARKNESS vs the Lone Wanderer: banner 605.5 'The heart of the Dark is coming. Survive.', FALSE VACUUM 611-614 'Time breaks here. Enemies freeze - but your matter decays.' (boss frozen next to the hero), weapon-perk cards 620-625 (avoid), DARK SPIRAL 639.5-642.5, FURY 646.5-649.5 'When a violet circle lights up on the ground, run.', red charge lanes 649.2-650.5 and 658-661, ECLIPSE 666.5 'The light is dying. You only see around yourself - and they see you.', level-up cards 672.4-675 (avoid), EVOLUTION: GUARDIAN SWARM 675.5, NEW THREAT: CRUSHERS 678.5. Boss kill not in staged parts (18-22)."
+}

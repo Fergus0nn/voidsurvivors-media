@@ -1,0 +1,30 @@
+{
+ "voice": "am_michael",
+ "speed": 1.08,
+ "lines": [
+  [
+   0.05,
+   "The last twenty seconds of my run."
+  ],
+  [
+   2.1,
+   "Phase fourteen."
+  ],
+  [
+   3.9,
+   "Fifteen thousand combo."
+  ],
+  [
+   5.7,
+   "One wrong move..."
+  ],
+  [
+   9.4,
+   "Lost in space."
+  ],
+  [
+   11.5,
+   "Where did I go wrong?"
+  ]
+ ]
+}

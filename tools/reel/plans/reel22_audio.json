@@ -1,0 +1,88 @@
+{
+ "video": "/root/build/r22/reel22_noaudio.mp4",
+ "out": "/home/claude/voidsurvivors-media/v/2026-12-05_REEL22_lost-in-space.mp4",
+ "work": "/root/build/r22/audio",
+ "sfx_dir": "/mnt/user-data/uploads/VOID_SURVIVORS_v0_6_3D_UNIVERSE/assets/audio/sfx",
+ "music": "/mnt/user-data/uploads/VOID_SURVIVORS_v0_6_3D_UNIVERSE/assets/audio/music/hra_boj.ogg",
+ "music_start": 30.0,
+ "bed_lufs": -16,
+ "duck_db": 4,
+ "target": -14,
+ "fade_out": 1.2,
+ "music_dips": [
+  [
+   9.15,
+   13.6,
+   -22,
+   0.12
+  ]
+ ],
+ "accents": [
+  [
+   0.0,
+   "udalost",
+   -5,
+   1.5
+  ],
+  [
+   2.0,
+   "prazdnota_septani",
+   -5,
+   1.8
+  ],
+  [
+   5.6,
+   "srdce",
+   -2,
+   0.6
+  ],
+  [
+   6.15,
+   "srdce",
+   -2,
+   0.6
+  ],
+  [
+   6.7,
+   "srdce",
+   -2,
+   0.6
+  ],
+  [
+   7.25,
+   "srdce",
+   -2,
+   0.6
+  ],
+  [
+   8.3,
+   "zraneni",
+   -1,
+   0.8
+  ],
+  [
+   9.2,
+   "smrt_hrdiny",
+   0,
+   2.6
+  ],
+  [
+   11.4,
+   "udalost_konec",
+   -9,
+   1.6
+  ]
+ ],
+ "action": [
+  [
+   0.0,
+   7.4
+  ]
+ ],
+ "action_db": -13,
+ "seed": 122,
+ "voice": "/root/build/r22/voice/voice.json",
+ "voice_lufs": -15,
+ "voice_duck_db": 8,
+ "voice_duck_sfx_db": 4
+}

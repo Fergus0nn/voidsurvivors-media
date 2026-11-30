@@ -1,0 +1,25 @@
+{
+ "out": "v/2026-12-03_REEL20_robot-invasion_cover.jpg",
+ "layout": "single",
+ "frames": [
+  {
+   "src": "/root/build/rec1118/rec1118_sparse.mp4",
+   "t": 1241.5,
+   "focus": [
+    880,
+    300
+   ]
+  }
+ ],
+ "title": [
+  [
+   "ROBOT INVASION",
+   "#ff3b4f"
+  ],
+  [
+   "9 SECONDS",
+   "#ffd23f"
+  ]
+ ],
+ "tag": "VOID SURVIVORS"
+}

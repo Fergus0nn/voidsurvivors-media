@@ -1,0 +1,30 @@
+{
+ "voice": "am_michael",
+ "speed": 1.08,
+ "lines": [
+  [
+   0.05,
+   "New rule: stars are solid."
+  ],
+  [
+   2.1,
+   "Too close? You burn."
+  ],
+  [
+   3.9,
+   "Enemies pass through. You don't."
+  ],
+  [
+   5.8,
+   "Then a red supergiant."
+  ],
+  [
+   7.5,
+   "Bigger. Hotter."
+  ],
+  [
+   9.5,
+   "How close would you fly?"
+  ]
+ ]
+}

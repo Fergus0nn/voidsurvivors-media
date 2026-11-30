@@ -1,0 +1,25 @@
+{
+ "out": "v/2026-12-06_REEL23_lord-of-darkness-returns_cover.jpg",
+ "layout": "single",
+ "frames": [
+  {
+   "src": "/root/build/rec1130/rec1130_sparse.mp4",
+   "t": 611.9,
+   "focus": [
+    740,
+    352
+   ]
+  }
+ ],
+ "title": [
+  [
+   "LORD OF",
+   "#ffffff"
+  ],
+  [
+   "DARKNESS",
+   "#ff3b4f"
+  ]
+ ],
+ "tag": "VOID SURVIVORS"
+}

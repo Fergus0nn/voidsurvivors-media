@@ -1,0 +1,140 @@
+{
+ "shots": [
+  {
+   "src": "/root/build/rec1130/rec1130_sparse.mp4",
+   "ss": 1210.3,
+   "dur": 2.0,
+   "cx": 420,
+   "label": "A SERPENT AS LONG AS",
+   "big": "A CONSTELLATION",
+   "color": "#b98cff",
+   "glow": true
+  },
+  {
+   "src": "/root/build/rec1130/rec1130_sparse.mp4",
+   "ss": 1216.1,
+   "dur": 1.8,
+   "cx": 420,
+   "label": "THEN IT",
+   "big": "SUBMERGES",
+   "color": "#5ff2ff",
+   "glow": true
+  },
+  {
+   "src": "/root/build/rec1130/rec1130_sparse.mp4",
+   "ss": 1219.9,
+   "dur": 2.2,
+   "cx": 150,
+   "label": "AND BURSTS OUT",
+   "big": "UNDER YOU",
+   "color": "#ff3b4f",
+   "glow": true,
+   "shake": [
+    0.4,
+    18
+   ]
+  },
+  {
+   "src": "/root/build/rec1130/rec1130_sparse.mp4",
+   "ss": 1224.4,
+   "dur": 1.8,
+   "cx": 420,
+   "label": "PHASE 2",
+   "big": "MAELSTROM",
+   "color": "#b98cff",
+   "glow": true
+  },
+  {
+   "src": "/root/build/rec1130/rec1130_sparse.mp4",
+   "ss": 1228.8,
+   "dur": 1.6,
+   "cx": 500,
+   "label": "STRIKE WHAT",
+   "big": "YOU CAN SEE",
+   "color": "#ffffff",
+   "tag": "BOSS FIGHT"
+  },
+  {
+   "src": "/root/build/rec1130/rec1130_sparse.mp4",
+   "ss": 1233.6,
+   "dur": 2.4,
+   "speed": 0.5,
+   "cx": 288,
+   "label": "SLOW MOTION",
+   "big": "IT FALLS",
+   "color": "#ffd23f",
+   "glow": true,
+   "shake": [
+    0.5,
+    16
+   ]
+  },
+  {
+   "src": "/root/build/rec1130/rec1130_sparse.mp4",
+   "ss": 1235.3,
+   "dur": 2.2,
+   "freeze": true,
+   "push": 0.08,
+   "cx": 288,
+   "big": ""
+  }
+ ],
+ "pop": true,
+ "end_glow": true,
+ "end_text": [
+  [
+   "NAME A",
+   "#ffffff"
+  ],
+  [
+   "BIGGER BOSS.",
+   "#ffd23f"
+  ]
+ ],
+ "end_at": 11.8,
+ "kai": [
+  {
+   "t0": 0.05,
+   "t1": 1.75,
+   "expr": "surprised",
+   "text": "It's as long as a constellation."
+  },
+  {
+   "t0": 2.1,
+   "t1": 3.35,
+   "expr": "smirk",
+   "text": "Then it dives under you."
+  },
+  {
+   "t0": 6.05,
+   "t1": 7.75,
+   "expr": "surprised",
+   "text": "Phase two. Don't stop moving."
+  },
+  {
+   "t0": 7.85,
+   "t1": 9.0,
+   "expr": "neutral",
+   "text": "Hit what you can see."
+  },
+  {
+   "t0": 10.25,
+   "t1": 11.35,
+   "expr": "happy",
+   "text": "And down it goes."
+  },
+  {
+   "t0": 11.9,
+   "t1": 13.0,
+   "expr": "smirk",
+   "text": "Name a bigger boss."
+  },
+  {
+   "t0": 13.05,
+   "t1": 13.9,
+   "expr": "smirk",
+   "text": "I'll wait."
+  }
+ ],
+ "_note": "REEL 19 = REC E (2026-11-30, Lone Wanderer run) THE ANCIENT LEVIATHAN full boss arc: banner 1209.6 'A serpent as long as a constellation has awoken', SUBMERGE 1215.7 'Where a circle lights up, it will burst out', burst 1220.3, MAELSTROM 1224.5 'Its whole body spins dark orbs. Don't stop moving.', kill flash 1233.85, HAS FALLEN 1234.2-1236.6 (golden loot), level-up cards from 1236.9 (avoid)."
+}

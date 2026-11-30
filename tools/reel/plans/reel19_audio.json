@@ -1,0 +1,112 @@
+{
+ "video": "/root/build/r19/reel19_noaudio.mp4",
+ "out": "/home/claude/voidsurvivors-media/v/2026-12-02_REEL19_ancient-leviathan.mp4",
+ "work": "/root/build/r19/audio",
+ "sfx_dir": "/mnt/user-data/uploads/VOID_SURVIVORS_v0_6_3D_UNIVERSE/assets/audio/sfx",
+ "music": "/mnt/user-data/uploads/VOID_SURVIVORS_v0_6_3D_UNIVERSE/assets/audio/music/boss.ogg",
+ "music_start": 20.0,
+ "bed_lufs": -16,
+ "duck_db": 4,
+ "target": -14,
+ "fade_out": 1.0,
+ "music_dips": [
+  [
+   9.85,
+   10.7,
+   -8,
+   0.05
+  ]
+ ],
+ "accents": [
+  [
+   0.0,
+   "leviatan_rev",
+   0,
+   2.0
+  ],
+  [
+   0.0,
+   "boss_prichod",
+   -5,
+   1.8
+  ],
+  [
+   2.05,
+   "vakuum",
+   -5,
+   1.6
+  ],
+  [
+   3.8,
+   "srdce",
+   -3,
+   0.6
+  ],
+  [
+   4.2,
+   "meteor_dopad",
+   0,
+   2.0
+  ],
+  [
+   4.2,
+   "leviatan_rev",
+   -2,
+   1.8
+  ],
+  [
+   6.0,
+   "cerna_dira",
+   -7,
+   1.6
+  ],
+  [
+   6.3,
+   "temna_strela",
+   -5,
+   1.0
+  ],
+  [
+   6.9,
+   "temna_strela",
+   -6,
+   1.0
+  ],
+  [
+   7.8,
+   "boss_salva",
+   -5,
+   1.2
+  ],
+  [
+   9.9,
+   "boss_smrt",
+   0,
+   1.9
+  ],
+  [
+   10.3,
+   "loot",
+   -3,
+   1.4
+  ],
+  [
+   11.8,
+   "udalost_konec",
+   -6,
+   1.6
+  ]
+ ],
+ "action": [
+  [
+   7.8,
+   9.4
+  ]
+ ],
+ "action_db": -14,
+ "seed": 119,
+ "voice": "/root/build/r19/voice/voice.json",
+ "voice_lufs": -15,
+ "voice_duck_db": 8,
+ "voice_duck_sfx_db": 4
+}
