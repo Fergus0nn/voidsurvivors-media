@@ -111,7 +111,7 @@ Split on the PC into `VOID_SURVIVORS_v0_6_3D_UNIVERSE\nahravky_casti\rec1118.par
 | 29:48–30:22 | 19:30–19:56 | PHASE 16, final horde, combo 17k → 18.4k (30:19.8 cards) |
 
 ## REC E – Desktop/nahrávky ze hry/2026-11-30 00-25-45.mp4 (1522 s, 1280x720@60, Lone Wanderer run, build of 29.–30. 11. – NEW hero select with entrances)
-Workspace: /root/build/rec1130/rec1130_sparse.mp4 (66 parts of 50,331,648 B; staged parts 0, 45, 50, 55, 60, 65 – others not staged).
+Workspace: /root/build/rec1130/rec1130_sparse.mp4 (66 parts of 50,331,648 B; staged parts 0, 18–22, 45–47, 50, 55–60, 64, 65 – others not staged; game time ≈ rec time only in the short high-bitrate parts, the long parts 5, 16–17, 23–24, 30–31 are mostly level-up cards).
 | rec time (s) | content |
 |---|---|
 | 0–4 | main menu (Saturn) |
@@ -123,7 +123,17 @@ Workspace: /root/build/rec1130/rec1130_sparse.mp4 (66 parts of 50,331,648 B; sta
 | 17.1–26 | Lone Wanderer idle, sash drifting |
 | 27 | Victor Hale card with an ADD TO WISHLIST button (avoid) |
 | 31–35 | Lone Wanderer intro text card; run starts 0:39 |
-| 1206–1220 | THE ANCIENT LEVIATHAN (banner 1209.6, serpent 1211–1219.8, red SUBMERGE banner 1215.7–1217; English) |
+| 582–607 | game 4:50–5:04, quasar glow + level-up cards 584–598 (avoid) |
+| 605.5–607 | THE LORD OF DARKNESS banner 'The heart of the Dark is coming. Survive.' + red demon |
+| 611–614 | FALSE VACUUM 'Time breaks here. Enemies freeze – but your matter decays.' (boss frozen right next to the hero) |
+| 620–625 | WEAPON PERK cards (avoid); PERK: DOUBLE STRIKE 626–628 |
+| 639.5–642.5 | LORD OF DARKNESS: DARK SPIRAL |
+| 646.5–650.5 | LORD OF DARKNESS: FURY 'When a violet circle lights up on the ground, run.', red charge lane 649.2–650.5 (more lanes 658–661) |
+| 666.5–671.5 | ECLIPSE 'The light is dying…' (spotlight darkness); level-up cards 672.4–675 (avoid); EVOLUTION: GUARDIAN SWARM 675.5; NEW THREAT: CRUSHERS 678.5 |
+| 1206–1236.6 | THE ANCIENT LEVIATHAN – whole fight: banner 1209.6 'A serpent as long as a constellation has awoken. Dodge its body – and strike what you can see.', SUBMERGE 1215.7 'Where a circle lights up, it will burst out.', burst out 1220.3, MAELSTROM 1224.5 'Its whole body spins dark orbs. Don't stop moving.', kill flash 1233.85, HAS FALLEN 1234.2–1236.6 (golden loot); level-up cards from 1236.9 (avoid) |
+| 1373–1401 | quasar glow, THE DARK CLOSES IN · PHASE 12 1391–1393 |
+| 1403–1427 | blue star (solid now): TOO CLOSE TO THE STAR! 1409 + 1412, red damage flash 1410.5, horde drawn over the star 1410–1413, RED SUPERGIANT banner 1417–1420, orange star 1423–1427 |
+| 1483–1496 | SUPERNOVA REMNANT 1486–1489, THE DARK CLOSES IN · PHASE 14 1491.4–1493.8, ring horde combo 15,568× → 15,776× |
 | 1286–1289 | Gravity Storm |
 | 1291, 1367–1371 | level-up cards (avoid) |
 | 1430–1442 | red supergiant, "THE DARK CLOSES IN · PHASE 13" banner 1442 |
@@ -152,6 +162,11 @@ Workspace: /root/build/rec1130/rec1130_sparse.mp4 (66 parts of 50,331,648 B; sta
 - REC D (reel 15 "BLOOD MOON"): 1630.2–1634.6, 1643.0–1644.6, 1660.0–1661.6, 1665.0–1683.0 (10× timelapse), 1696.4–1701.4, cover 1632.6 / 1676.0
 - REC D (reel 16 "INSIDE A BLACK HOLE"): 1224.5–1226.84, 1226.9–1231.9, 1232.45–1237.6, cover 1226.5 / 1229.0
 - REC D still unused: ROBOT INVASION 20:39.75 → red rift gate (20:40–20:49) → "YOU SURVIVED: ROBOT INVASION" 20:50–20:54 (parts 48–49), white burst 20:02 + PERK: BLOODY HARVEST 20:10, black hole approach 20:16–20:24 (Saturn + black hole), quasar 25:29–25:44 (part 62 = 25:09–25:28 not staged), Saturn + UNSTABLE STAR 25:54–25:57, PHASE 13 26:05, PHASE 14 banner 27:00–27:03, cyan crystal sea after the Blood Moon 28:22–29:06 (combo 14.7k → 16.6k), gravity storm 16:57, robots swarm 21:16–21:26 + 23:03–23:10, Lord of Darkness 13:42–13:54 (red supergiant) and 14:52–15:16, first-run blue supergiant 5:01–5:12 (English)
+- REC E (reel 19 "THE ANCIENT LEVIATHAN"): 1210.3–1212.3, 1216.1–1217.9, 1219.9–1222.1, 1224.4–1226.2, 1228.8–1230.4, 1233.6–1234.8 (0.5×), freeze 1235.3, cover 1211.3
+- REC D (reel 20 "ROBOT INVASION"): 1240.0–1242.0, 1242.1–1243.9, 1245.9–1247.9, 1248.2–1250.0, 1250.0–1251.1 (0.5×), 1251.1–1253.3, cover 1241.5
+- REC E (reel 21 "STARS ARE SOLID"): 1407.4–1409.4, 1409.2–1411.0, 1411.2–1413.0, 1416.9–1418.7, 1424.0–1426.0, freeze 1426.0, cover 1408.4
+- REC E (reel 22 "LOST IN SPACE"): 1486.8–1488.8, 1491.3–1493.1, 1497.0–1498.8, 1503.6–1505.4, 1505.0–1505.9 (0.5×), 1506.9–1511.1, cover 1497.5 / 1508.5
+- REC E (reel 23 "LORD OF DARKNESS RETURNS"): 605.3–607.3, 611.0–612.8, 613.0–614.8, 646.4–648.2, 649.2–650.2 (0.5×), 666.4–668.4, freeze 671.2, cover 611.9
 - REC E + REC C (reel 18 "3 WEEKS OF SOLO DEV"): E 5.0–8.9 (Seraphiel entrance), E 14.2–20.5 (Lone Wanderer drop), C freeze 12.0 / 13.2 (old select), cover C 12.0 / E 8.1
 - Engine: rb_gore 1–130 (EP5)
 - REC C: 569.6–572.2, 587.5–589.1, 593.0–593.6, 601.8–604.6, 985.2–988.4, 1000.0–1000.6, 1002.4–1004.65, 1337.0–1341.6, 1344.0–1345.5, 1347.7–1349.3, 1664.0–1666.6, title still 1689.5 (reel 3 "3 BOSSES. 1 RUN."); 787–791, 794.5–801.5, 802.3–808.6, 864.3–871.3 (short horde_01 "THEY CAME FROM EVERYWHERE")
