@@ -1,0 +1,123 @@
+{
+ "shots": [
+  {
+   "src": "/root/build/r17/hf_seraphiel_entrance.mp4",
+   "ss": 1.32,
+   "dur": 1.22,
+   "cx": 288,
+   "label": "DEMONS TOOK",
+   "big": "HER TEMPLE",
+   "color": "#ff3b4f"
+  },
+  {
+   "src": "/root/build/r17/hf_seraphiel_entrance.mp4",
+   "ss": 2.54,
+   "dur": 2.41,
+   "cx": 300,
+   "label": "THE FALLEN ANGEL",
+   "big": "SERAPHIEL",
+   "color": "#ffd23f",
+   "glow": true,
+   "shake": [
+    0.0,
+    18
+   ]
+  },
+  {
+   "src": "/root/build/rec1118/rec1118_sparse.mp4",
+   "ss": 1713.4,
+   "dur": 2.0,
+   "cx": 288,
+   "label": "NOW SHE",
+   "big": "HUNTS THEM",
+   "color": "#ffd23f",
+   "glow": true,
+   "tag": "GAMEPLAY"
+  },
+  {
+   "src": "/root/build/r17/hf_wanderer_entrance.mp4",
+   "ss": 0.6,
+   "dur": 1.7,
+   "cx": 288,
+   "label": "THEN HE FELL",
+   "big": "FROM THE SKY",
+   "color": "#5ff2ff",
+   "glow": true
+  },
+  {
+   "src": "/root/build/r17/hf_wanderer_entrance.mp4",
+   "ss": 2.2,
+   "dur": 2.0,
+   "cx": 288,
+   "label": "FROM BEYOND THE STARS",
+   "big": "LONE WANDERER",
+   "color": "#5ff2ff",
+   "glow": true,
+   "shake": [
+    1.13,
+    16
+   ]
+  },
+  {
+   "src": "/root/build/recC/ufon_sparse.mp4",
+   "ss": 1421.0,
+   "dur": 2.0,
+   "cx": 288,
+   "label": "BUILT LIKE",
+   "big": "A TANK",
+   "color": "#5ff2ff",
+   "glow": true,
+   "tag": "GAMEPLAY"
+  },
+  {
+   "src": "/root/build/r17/vs_src.mp4",
+   "ss": 0.0,
+   "dur": 2.6,
+   "cx": 288,
+   "freeze": true,
+   "push": 0.06,
+   "vs": true,
+   "big": ""
+  }
+ ],
+ "masks": [
+  [
+   28,
+   86,
+   236,
+   28
+  ]
+ ],
+ "pop": true,
+ "end_text": [
+  [
+   "ANGEL",
+   "#ffd23f"
+  ],
+  [
+   "OR ALIEN?",
+   "#5ff2ff"
+  ]
+ ],
+ "end_glow": true,
+ "end_at": 11.33,
+ "vs_colors": [
+  "#ffd23f",
+  "#5ff2ff"
+ ],
+ "kai": [
+  {
+   "t0": 1.95,
+   "t1": 3.2,
+   "expr": "smirk",
+   "text": "Big mistake."
+  },
+  {
+   "t0": 11.33,
+   "t1": 13.93,
+   "expr": "smirk",
+   "text": "Angel or alien?"
+  }
+ ],
+ "_note": "Hero select entrances (in the game since demo v1.5.4/v1.5.5, hero select screen): Seraphiel = Downloads/hf_20261129_145118_...mp4 (lightning 2.54, scythe drawn 4.6), Lone Wanderer = Downloads/hf_20261129_013717_...mp4 (shooting star 1.75, landing 3.33). Gameplay: REC D 1713.4-1715.4 (Seraphiel nova burst 28:33 rec), REC C 1421.0-1423.0 (alien tank build, crystal spray, 23:41 rec). End card = vs_src.png (B 4.95 | A 4.95)."
+}

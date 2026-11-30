@@ -1,0 +1,33 @@
+{
+ "out": "v/2026-11-30_REEL17_angel-or-alien_cover.jpg",
+ "layout": "split",
+ "frames": [
+  {
+   "src": "/root/build/r17/hf_seraphiel_entrance.mp4",
+   "t": 3.95,
+   "focus": [
+    640,
+    330
+   ]
+  },
+  {
+   "src": "/root/build/r17/a_cover_padded.png",
+   "t": 0,
+   "focus": [
+    636,
+    470
+   ]
+  }
+ ],
+ "title": [
+  [
+   "ANGEL",
+   "#ffd23f"
+  ],
+  [
+   "OR ALIEN?",
+   "#5ff2ff"
+  ]
+ ],
+ "tag": "VOID SURVIVORS"
+}
