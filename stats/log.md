@@ -553,3 +553,27 @@ TikTok account daily views (TKEV12): 11-25 690 · 11-26 704 · **11-27 287** · 
 Followers: TikTok 204 (Δ 0 on 11-28), Instagram 5 (gained 0 / lost 0 on 11-29), YouTube 3 (11-28). **Total follower change since start: +6** (since last log: 0).
 
 Scheduled ahead: **nothing** – REEL 16 (11-29) was the last scheduled post. No changes made today. **0 future days left → new reels needed from Mon 11-30.**
+
+## 2026-11-30 (run 21:42 CET)
+Metricool timestamps are UTC → converted to CET. All posts went out, **no ERROR anywhere**:
+- REEL 17 "Angel or Alien" went out **today 18:00** on TikTok ([link](https://www.tiktok.com/@void.survivors/video/7714013781344406817)), Instagram ([link](https://www.instagram.com/reel/DgX6WvxKT3B/)), YouTube ([Short](https://www.youtube.com/shorts/KDh6wRuEkUQ)) – all PUBLISHED (not in analytics yet, ~3.7 h).
+
+Numbers are lifetime totals at run time. TikTok avg watch = total time watched / views. Posts not listed are unchanged vs 11-29 (stalled).
+
+| Network | Post | Style | Age | Views | Δ vs 11-29 | Likes | Comments | Shares | Saves | Reach | Avg watch | View rate >3 s / skip rate | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| TikTok | **REEL 16 Inside a Black Hole** | Kai voice, event topic, 5 s countdown, cover 1300 ms, Sun | ~27.6 h | **262** | new | 1 | 0 | 0 | – | 0 (not synced) | **3.0 s** (787 s) | – | 100 % For You; 3rd event-topic reel in a row at ~230–290 day 1; best hold since REEL 6 |
+| TikTok | REEL 15 Blood Moon | Kai voice | ~51.6 h | 355 | **+84** | 3 | 0 | 0 | – | 262 | 3.0 s (1,053 s) | – | small day-2 growth, no wave |
+| TikTok | REEL 14 / 13 / 12 / 11 / 10 / 9 / 6 | Kai voice | – | 293 / 645 / 629 / 548 / 667 / 672 / 1,620 | 0 | 3 / 2 / 1 / 1 / 1 / 5 / 15 | 0 | 0 | – | 293 / 634 / 629 / 539 / 658 / 672 / 1,620 | 2.4 / 1.9 / 1.9 / 2.0 / 2.6 / 2.6 / 2.7 s | – | final |
+| Instagram | **REEL 16 Inside a Black Hole** ([link](https://www.instagram.com/reel/DgVVKaPByM6/)) | Kai voice, custom cover, 18:08 | ~27.6 h | **29** | new | 0 | 0 | 0 | 0 | **28** | 3.1 s | 25.0 % / 75.0 % | **weakest IG day 1 ever** (prev. low REEL 12 40, which caught up to 99 on day 2) |
+| Instagram | REEL 15 Blood Moon | Kai voice | ~51.6 h | 124 | +1 | 1 | 0 | 0 | 0 | 113 (+1) | 2.8 s | 26.1 % / 73.9 % | final-ish |
+| Instagram | REEL 14 / 13 / 12 / 11 / 10 | Kai voice | – | 118 / 116 / 107 / 114 / 113 | 0 | 1 / 2 / 2 / 1 / 1 | 0 | 0 | 0 | 112 / 101 / 99 / 98 / 98 | 3.0 / 2.9 / 2.4 / 3.4 / 2.7 s | – | final |
+| YouTube | **REEL 15 Blood Moon** | Kai voice | ~2 days | **129** | first data | 0 | 0 | 0 | – | – | 2 s | – | best ~2-day start of the week (REEL 13 108) |
+| YouTube | REEL 14 Quasar Slingshot | Kai voice | ~3 days | 71 | first data | 0 | 0 | 0 | – | – | 2 s | – | |
+| YouTube | REEL 13 / 12 / 11 / 10 / 8 / 6 / 9 / 7 | Kai voice | – | 112 / 72 / 92 / 218 / 138 / 136 / 54 / 38 | +4 / +1 / 0 / 0 / 0 / 0 / +1 / 0 | 1 / 0 / 1 / 1 / 1 / 1 / 2 / 1 | 0 | 0 | – | – | 3 / 2 / 2 / 2 / 5 / 3 / 2 / 1 s | – | stickman EP 1–3 still 1,101–1,155; REEL 16/17 not listed yet |
+
+TikTok account daily views (TKEV12): 11-25 690 · 11-26 704 · 11-27 287 · **11-28 357** · 11-29+ not synced; profile views 0–1/day. YouTube channel daily views: 11-25 93 · 11-26 144 · 11-27 58 (11-28+ not synced).
+
+Followers: TikTok 204 (Δ 0 on 11-29), Instagram 5 (gained 0 / lost 0 on 11-30), YouTube 3 (11-30). **Total follower change since start: +6** (since last log: 0).
+
+Scheduled ahead: **nothing** – REEL 17 (11-30) was the last scheduled post. No changes made today. **0 future days left → new reels needed from Tue 12-01.**
