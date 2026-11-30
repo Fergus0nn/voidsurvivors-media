@@ -55,6 +55,13 @@ Cíl: zjistit, co udělalo z podobných her hity, a co z toho použít pro VOID 
 
 Návrhy e-mailů (CZ s demem, CZ se Steamem, EN pro zahraniční) jsou v konverzaci z 15. 11.; vždy doplnit odkaz na demo/klíč. Nikdy nepsat, že je hra zdarma; nezmiňovat AI.
 
+## Jak vývojáři dosahují virálních krátkých videí (doplněno 30. 11. 2026)
+- **Video pokroku (before / after)** je nejsilnější doložený formát: Mortal Rite – jedno progression video 8,5 mil. zhlédnutí, celkem 126 mil. zhlédnutí a 61,7 tis. wishlistů z TikToku; vývojář ukazuje tvář s titulky, ptá se diváků na názor, odpovídá na komentáře dalšími videi a postuje zhruba každé 2 dny.
+- **Háček do ~1,5 s** se samotnou fantazií hry a **skutečný gameplay místo filmového traileru** – gameplay podle Indie Game Joe vyhrává „skoro vždycky“.
+- **Jedna myšlenka na video**, háčky, které fungují, opakovat, zkoušet varianty, méně a cílenější hashtagy (The Hive: 10 tis. wishlistů za 10 dní).
+- **Streameři a memy** (Megabonk, CloverPit); **eskalující chaos** jako „Brick Breaker Brainrot“ (41 mil. zhlédnutí).
+- Použito v REEL 18 „3 WEEKS OF SOLO DEV“ (1. 12. 2026): starý vs nový výběr hrdiny, skutečné záběry, na konci otázka „What should I remake next?“. Podrobně v `stats/viral_playbook.md`, sekce 11.
+
 ## Zdroje
 - How To Market A Game – 2026 State of Bullet Heavens: How Vital Shell succeeded: https://howtomarketagame.com/2026/05/19/2026-state-of-bullet-heavens-how-vital-shell-succeeded/
 - VICE – How Vampire Survivors went from obscurity to 27,000 people playing at once: https://www.vice.com/en/article/how-vampire-survivors-went-from-obscurity-to-27000-people-playing-at-once
@@ -73,3 +80,8 @@ Návrhy e-mailů (CZ s demem, CZ se Steamem, EN pro zahraniční) jsou v konverz
 - GameDiscoverCo – How devs should reach out to top YouTubers: https://newsletter.gamediscover.co/p/summer-special-how-devs-should-reach
 - presskit.gg – Next Fest content creator outreach: https://presskit.gg/field-guides/next-fest-content-creator-outreach
 - Yoloco – Top gaming YouTubers Czechia: https://yoloco.io/top-youtubers-gaming-czechia
+- Game Developer – This game used TikTok to get 120M views & 60K Steam wishlists (Mortal Rite): https://www.gamedeveloper.com/game-platforms/this-game-used-tiktok-to-get-120m-views-60k-steam-wishlists-
+- 80.lv – The secrets to viral success in game marketing according to Indie Game Joe: https://80.lv/articles/the-secrets-to-viral-success-in-game-marketing-according-to-indie-game-joe
+- The Hive devlog – 10,000 wishlists in 10 days: https://skydome.itch.io/thehive/devlog/1164902/10000-wishlists-in-10-days-what-changed-for-the-hive
+- Outlook Respawn – How viral indies of 2025 succeeded: https://respawn.outlookindia.com/gaming/gaming-news/creativity-over-cost-how-viral-indies-of-2025-succeeded
+- Know Your Meme – Brick Breaker Brainrot: https://knowyourmeme.com/memes/brick-breaker-brainrot

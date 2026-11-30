@@ -33,3 +33,5 @@ Profily: [TikTok](https://www.tiktok.com/@void.survivors) · [Instagram](https:/
 | 27. 11. 18:00 | REEL 14 – Quasar Slingshot (+30 % → +160 %, hlas Kaie) | [2026-11-27_REEL14_quasar-slingshot.mp4](2026-11-27_REEL14_quasar-slingshot.mp4) | naplánováno v Metricoolu |
 | 28. 11. 18:00 | REEL 15 – Blood Moon (3 465 zabití za 50 s, hlas Kaie) | [2026-11-28_REEL15_blood-moon.mp4](2026-11-28_REEL15_blood-moon.mp4) | naplánováno v Metricoolu |
 | 29. 11. 18:00 | REEL 16 – Inside a Black Hole (5 s ticha, hlas Kaie) | [2026-11-29_REEL16_black-hole.mp4](2026-11-29_REEL16_black-hole.mp4) | naplánováno v Metricoolu |
+| 30. 11. 18:00 | REEL 17 – Angel or Alien (vstupy hrdinů ve výběru, hlas Kaie) | [2026-11-30_REEL17_angel-or-alien.mp4](2026-11-30_REEL17_angel-or-alien.mp4) | [YouTube](https://www.youtube.com/shorts/KDh6wRuEkUQ) · [TikTok](https://www.tiktok.com/@void.survivors/video/7714013781344406817) · [Instagram](https://www.instagram.com/reel/DgX6WvxKT3B/) |
+| 1. 12. 18:00 | REEL 18 – 3 Weeks of Solo Dev (před / teď: výběr hrdiny, nahrávka 30. 11., hlas Kaie) | [2026-12-01_REEL18_3-weeks-solo-dev.mp4](2026-12-01_REEL18_3-weeks-solo-dev.mp4) | naplánováno v Metricoolu |

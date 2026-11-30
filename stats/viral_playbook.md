@@ -64,6 +64,21 @@ Platí pro TikTok, Instagram Reels i YouTube Shorts. Každé nové video projde 
 - Nejlepší shorty po čase **nahrát znovu** s novým háčkem – stejné video může jednou udělat 10 tis. a podruhé miliony zhlédnutí.
 - Ptát se diváků na nápady („help me name this boss“) – komentáře + nápady zdarma.
 
+## 11. Jak to dělají vývojáři, kterým videa opravdu vystřelila (rešerše 30. 11. 2026)
+- **Video „pokroku“ (before / after, „3 weeks of solo dev“)** – nejsilnější doložený formát. Mortal Rite: progression video 8,5 mil. zhlédnutí, celkem 126 mil. zhlédnutí na TikToku a 61,7 tis. wishlistů; vývojář ukazuje svou tvář s titulky, ptá se diváků na názor a odpovídá na komentáře dalšími videi, přidává trendy, postuje zhruba každé 2 dny.
+- **Háček do ~1,5 s se samotnou fantazií hry** a **skutečný gameplay místo filmových trailerů** – podle Indie Game Joe gameplay vyhrává „skoro vždycky“.
+- **Jedna myšlenka na video**, háčky, které fungují, opakovat a zkoušet varianty, **méně a cílenější hashtagy** (The Hive: 10 tis. wishlistů za 10 dní).
+- **Streameři a memy** nakopli Megabonk i CloverPit; **eskalující chaos** („Brick Breaker Brainrot“, 41 mil. zhlédnutí) – každá vteřina víc než ta předchozí.
+- Co jsme z toho převzali v REEL 18 („3 WEEKS OF SOLO DEV“, 1. 12.): formát pokroku (starý výběr hrdiny nahoře, nový pod ním), skutečné záběry ze hry, háček v první vteřině + blesk v 1,5 s, jedna myšlenka (výběr hrdiny), na konci otázka na názor („What should I remake next?“). **Na komentáře odpovídat** – nejlíp dalším videem („you asked, I remade it“).
+- Další kandidáti na pokrok: mateřská loď stará vs nová, Seraphiel starý vs nový model, HUD s „[MEZERNÍK]“ vs „[SPACE]“ (vtipné), menu → hra.
+
+Zdroje rešerše 30. 11.:
+- Game Developer – This game used TikTok to get 120M views & 60K Steam wishlists: https://www.gamedeveloper.com/game-platforms/this-game-used-tiktok-to-get-120m-views-60k-steam-wishlists-
+- 80.lv – The secrets to viral success in game marketing according to Indie Game Joe: https://80.lv/articles/the-secrets-to-viral-success-in-game-marketing-according-to-indie-game-joe
+- The Hive devlog – 10,000 wishlists in 10 days: https://skydome.itch.io/thehive/devlog/1164902/10000-wishlists-in-10-days-what-changed-for-the-hive
+- Outlook Respawn – How viral indies of 2025 succeeded: https://respawn.outlookindia.com/gaming/gaming-news/creativity-over-cost-how-viral-indies-of-2025-succeeded
+- Know Your Meme – Brick Breaker Brainrot: https://knowyourmeme.com/memes/brick-breaker-brainrot
+
 ## Zdroje
 - How To Market A Game – Seven great tips for marketing your indie game on TikTok: https://howtomarketagame.com/2022/02/07/seven-great-tips-for-marketing-your-indie-game-on-tiktok/
 - presskit.gg – TikTok indie game marketing field guide: https://presskit.gg/field-guides/tiktok-indie-game-marketing

@@ -110,6 +110,28 @@ Split on the PC into `VOID_SURVIVORS_v0_6_3D_UNIVERSE\nahravky_casti\rec1118.par
 | 29:09–29:47 | 18:53–19:29 | TITAN THE OBSERVER: banner 29:09, red tentacled eye 29:12–29:13 / 29:30–29:33, teleport (white ghost) 29:14–29:16, SPLIT GAZE 29:20–29:22, TRIPLE PUPIL 29:36–29:38, RED LIGHTHOUSE 29:39–29:42, kill flash 29:47 |
 | 29:48–30:22 | 19:30–19:56 | PHASE 16, final horde, combo 17k → 18.4k (30:19.8 cards) |
 
+## REC E – Desktop/nahrávky ze hry/2026-11-30 00-25-45.mp4 (1522 s, 1280x720@60, Lone Wanderer run, build of 29.–30. 11. – NEW hero select with entrances)
+Workspace: /root/build/rec1130/rec1130_sparse.mp4 (66 parts of 50,331,648 B; staged parts 0, 45, 50, 55, 60, 65 – others not staged).
+| rec time (s) | content |
+|---|---|
+| 0–4 | main menu (Saturn) |
+| 4.2–6.4 | Seraphiel hero select: dark temple, red portal, demon hounds |
+| 6.45–6.6 | lightning strikes the altar (first bolt 6.45) |
+| 6.8–7.5 | angel rises from the light, demons burn |
+| 7.8–13.6 | gold temple, scythe drawn 8.5–8.8, then idle |
+| 13.8–17.0 | Lone Wanderer select: empty cyan temple → he falls from the sky 14.4 → lands ~17.0 (light/dust ring, camera shake) |
+| 17.1–26 | Lone Wanderer idle, sash drifting |
+| 27 | Victor Hale card with an ADD TO WISHLIST button (avoid) |
+| 31–35 | Lone Wanderer intro text card; run starts 0:39 |
+| 1206–1220 | THE ANCIENT LEVIATHAN (banner 1209.6, serpent 1211–1219.8, red SUBMERGE banner 1215.7–1217; English) |
+| 1286–1289 | Gravity Storm |
+| 1291, 1367–1371 | level-up cards (avoid) |
+| 1430–1442 | red supergiant, "THE DARK CLOSES IN · PHASE 13" banner 1442 |
+| 1496–1504 | mega horde ring, combo 15,770× |
+| 1507–1512 | death screen LOST IN SPACE (15:08 survived, 16,217 kills, level 32) |
+| 1517–1522 | main menu, then desktop (avoid) |
+- Old hero select for before/after: REC C 11.6–12.4 (Seraphiel card highlighted), 12.6–14.9 (alien card highlighted), static cards + 2 locked FULL VERSION; REC B HUD shows the Czech "[MEZERNÍK]" bug (fixed since 24. 11.).
+
 ## Engine renders (cloud)
 - /root/build/dev/rb_gore (one-tap explosion, portrait), rb_robots, mv0/mv1/mv3 hero clips, st_oko_*/st_zrout_* Observer & Star Devourer stills, hero_*_t_* hero portraits.
 
@@ -130,6 +152,7 @@ Split on the PC into `VOID_SURVIVORS_v0_6_3D_UNIVERSE\nahravky_casti\rec1118.par
 - REC D (reel 15 "BLOOD MOON"): 1630.2–1634.6, 1643.0–1644.6, 1660.0–1661.6, 1665.0–1683.0 (10× timelapse), 1696.4–1701.4, cover 1632.6 / 1676.0
 - REC D (reel 16 "INSIDE A BLACK HOLE"): 1224.5–1226.84, 1226.9–1231.9, 1232.45–1237.6, cover 1226.5 / 1229.0
 - REC D still unused: ROBOT INVASION 20:39.75 → red rift gate (20:40–20:49) → "YOU SURVIVED: ROBOT INVASION" 20:50–20:54 (parts 48–49), white burst 20:02 + PERK: BLOODY HARVEST 20:10, black hole approach 20:16–20:24 (Saturn + black hole), quasar 25:29–25:44 (part 62 = 25:09–25:28 not staged), Saturn + UNSTABLE STAR 25:54–25:57, PHASE 13 26:05, PHASE 14 banner 27:00–27:03, cyan crystal sea after the Blood Moon 28:22–29:06 (combo 14.7k → 16.6k), gravity storm 16:57, robots swarm 21:16–21:26 + 23:03–23:10, Lord of Darkness 13:42–13:54 (red supergiant) and 14:52–15:16, first-run blue supergiant 5:01–5:12 (English)
+- REC E + REC C (reel 18 "3 WEEKS OF SOLO DEV"): E 5.0–8.9 (Seraphiel entrance), E 14.2–20.5 (Lone Wanderer drop), C freeze 12.0 / 13.2 (old select), cover C 12.0 / E 8.1
 - Engine: rb_gore 1–130 (EP5)
 - REC C: 569.6–572.2, 587.5–589.1, 593.0–593.6, 601.8–604.6, 985.2–988.4, 1000.0–1000.6, 1002.4–1004.65, 1337.0–1341.6, 1344.0–1345.5, 1347.7–1349.3, 1664.0–1666.6, title still 1689.5 (reel 3 "3 BOSSES. 1 RUN."); 787–791, 794.5–801.5, 802.3–808.6, 864.3–871.3 (short horde_01 "THEY CAME FROM EVERYWHERE")
 
