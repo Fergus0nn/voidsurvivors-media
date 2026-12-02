@@ -1,0 +1,84 @@
+{
+ "video": "/root/build/meme/meme22_noaudio.mp4",
+ "out": "/root/build/meme/meme22_lost-in-space.mp4",
+ "work": "/root/build/meme/audio",
+ "sfx_dir": "/root/build/meme/sfx_all",
+ "music": "/mnt/user-data/uploads/VOID_SURVIVORS_v0_6_3D_UNIVERSE/assets/audio/music/hra_boj.ogg",
+ "music_start": 30.0,
+ "bed_lufs": -16,
+ "duck_db": 3,
+ "target": -14,
+ "fade_out": 0.6,
+ "music_dips": [
+  [
+   4.27,
+   8.0,
+   -70,
+   0.01
+  ]
+ ],
+ "accents": [
+  [
+   0.3,
+   "airhorn",
+   -2,
+   1.6
+  ],
+  [
+   2.45,
+   "slide_down",
+   -3,
+   0.6
+  ],
+  [
+   3.8,
+   "srdce",
+   -2,
+   0.6
+  ],
+  [
+   4.25,
+   "zraneni",
+   -2,
+   0.8
+  ],
+  [
+   4.3,
+   "record_scratch",
+   0,
+   0.4
+  ],
+  [
+   5.3,
+   "boom",
+   -1,
+   2.4
+  ],
+  [
+   5.55,
+   "sad_trombone",
+   -3,
+   3.3
+  ],
+  [
+   8.0,
+   "pop",
+   -4,
+   0.2
+  ],
+  [
+   8.0,
+   "ding",
+   -9,
+   1.0
+  ]
+ ],
+ "action": [
+  [
+   0.0,
+   3.8
+  ]
+ ],
+ "action_db": -13,
+ "seed": 222
+}

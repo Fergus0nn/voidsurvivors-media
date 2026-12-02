@@ -1,0 +1,175 @@
+{
+ "src": "/root/build/rec1130/rec1130_sparse.mp4",
+ "emoji_dir": "/root/build/meme/emoji",
+ "shots": [
+  {
+   "ss": 1496.8,
+   "dur": 2.2,
+   "cx": 370,
+   "zoom": 0.1
+  },
+  {
+   "ss": 1503.2,
+   "dur": 1.6,
+   "cx": 370,
+   "zoom": 0.08,
+   "punch": true
+  },
+  {
+   "ss": 1505.2,
+   "dur": 0.5,
+   "speed": 0.5,
+   "cx": 370,
+   "punch": true
+  },
+  {
+   "ss": 1505.45,
+   "dur": 1.0,
+   "freeze": true,
+   "cx": 370,
+   "zoom": 0.18,
+   "deepfry": true,
+   "rgbsplit": true,
+   "shake": [
+    0.0,
+    22
+   ]
+  },
+  {
+   "ss": 1506.95,
+   "dur": 4.5,
+   "cx": 370,
+   "zoom": 0.06,
+   "punch": true,
+   "shake": [
+    0.0,
+    16
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "t0": 0.0,
+   "t1": 2.2,
+   "text": "ME 15 MINUTES IN:",
+   "y": 300,
+   "size": 100,
+   "color": "#ffffff"
+  },
+  {
+   "t0": 0.35,
+   "t1": 2.2,
+   "text": "UNSTOPPABLE",
+   "y": 1480,
+   "size": 150,
+   "color": "#ffd23f"
+  },
+  {
+   "t0": 2.2,
+   "t1": 3.8,
+   "text": "ONE WRONG MOVE...",
+   "y": 300,
+   "size": 108,
+   "color": "#ffffff"
+  },
+  {
+   "t0": 4.3,
+   "t1": 5.3,
+   "text": "COMBO: 15,776 → 6",
+   "y": 300,
+   "size": 112,
+   "color": "#ff3b4f"
+  },
+  {
+   "t0": 5.3,
+   "t1": 8.0,
+   "text": "IT WAS ALL GOING SO WELL",
+   "y": 1235,
+   "size": 86,
+   "color": "#ffffff"
+  },
+  {
+   "t0": 8.0,
+   "t1": 9.8,
+   "text": "RATE THIS DEATH",
+   "y": 1215,
+   "size": 110,
+   "color": "#ffffff"
+  },
+  {
+   "t0": 8.0,
+   "t1": 9.8,
+   "text": "1–10",
+   "y": 1345,
+   "size": 180,
+   "color": "#ffd23f"
+  }
+ ],
+ "stickers": [
+  {
+   "t0": 0.3,
+   "t1": 2.2,
+   "img": "smiling-face-with-sunglasses",
+   "x": 820,
+   "y": 1150,
+   "size": 300,
+   "rot": -12
+  },
+  {
+   "t0": 2.45,
+   "t1": 3.8,
+   "img": "eyes",
+   "x": 250,
+   "y": 1250,
+   "size": 260,
+   "rot": 8
+  },
+  {
+   "t0": 4.3,
+   "t1": 5.3,
+   "img": "skull",
+   "x": 540,
+   "y": 1150,
+   "size": 420,
+   "rot": -6
+  },
+  {
+   "t0": 5.9,
+   "t1": 8.0,
+   "img": "loudly-crying-face",
+   "x": 540,
+   "y": 1480,
+   "size": 230,
+   "rot": 10
+  },
+  {
+   "t0": 8.05,
+   "t1": 9.8,
+   "img": "skull",
+   "x": 215,
+   "y": 1440,
+   "size": 220,
+   "rot": -14
+  },
+  {
+   "t0": 8.15,
+   "t1": 9.8,
+   "img": "loudly-crying-face",
+   "x": 865,
+   "y": 1440,
+   "size": 220,
+   "rot": 12
+  }
+ ],
+ "flashes": [
+  [
+   4.3,
+   170
+  ],
+  [
+   5.3,
+   120
+  ]
+ ],
+ "_note": "Meme test (REC E 30. 11.): last seconds before death. Combo reset to 6x at 1505.45, LOST IN SPACE 1506.95 (15:08, 16,217 kills, level 32). Sound: game music cut by a record scratch at the freeze, synthesized airhorn / slide whistle / boom / sad trombone from meme_sfx.py."
+}
