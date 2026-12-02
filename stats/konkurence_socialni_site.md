@@ -28,7 +28,7 @@ Cíl: zjistit, co udělalo z podobných her hity, a co z toho použít pro VOID 
 ## Co z toho pro VOID SURVIVORS (podle priority)
 
 1. **Steam stránka co nejdřív** (Steam Direct poplatek 100 $). Na TikToku v bio už je „Soon on Steam“, ale stránka zatím není – všichni, koho videa zaujmou, teď odcházejí bez wishlistu. Jakmile bude, výzva na konci videí = „WISHLIST ON STEAM“.
-2. **Steam Next Fest únor 2027 (22. 2. – 1. 3.)**: přihláška do **10. 1. 2027**, stránka musí být **veřejná**, demo hratelné od začátku festivalu, vydání až po 1. 3. 2027. Demo už máme (v1.5.x) – ideální kandidát. Demo cílit na střední délku hraní 38+ minut.
+2. **Steam Next Fest – únorový ročník 2027 Valve 30. 11. 2026 ZRUŠILO** (zahlcené schvalování her a dem, noví vývojáři přes Steam Direct čekají na založení déle než dřív). **Další Next Fest je 14.–21. 6. 2027**, přihlásit se dá hned; hra musí být v té době ještě nevydaná a mít hratelné demo. Demo už máme (v1.5.x). Kvůli pomalejšímu schvalování založit Steam stránku co nejdřív. Demo cílit na střední délku hraní 38+ minut.
 3. **Streameři a YouTubeři**: připravit press kit + klíče k demu. Seznam: žánroví YouTubeři (SplatterCat, Wanderbot, Northernlion, Retromation, Olexa…), velcí němečtí (HandOfBlood hraje survivor-like rád) a čeští (Wedry, Agraelus…). Počítat s tím, že většina neodpoví – rozhoduje, aby hra byla vidět jinde a oni ji našli sami.
 4. **Reddit 1× týdně**: nejlepší shorty + příběh vývojáře do r/godot (hra je v Godotu), r/IndieDev, r/indiegaming, r/roguelites. Megabonk si takhle vybudoval komunitu ještě před vydáním.
 5. **Krátký YouTube devlog 1× měsíčně** (2–5 min, vtipně, „solo dev z Česka“) – formát, který lidi u Megabonku přivedl ke koupi.
@@ -39,7 +39,7 @@ Cíl: zjistit, co udělalo z podobných her hity, a co z toho použít pro VOID 
 
 ## Oslovení streamerů a YouTuberů (plán Daniela: Wedry atd.)
 
-**Kdy:** nejlépe až bude veřejná Steam stránka – diváci pak mají kde dát wishlist; video bez stránky nadšení „vyplýtvá“. Před Next Festem posílat ~1 týden předem (Next Fest 22. 2. 2027 → rozeslat ~15. 2.).
+**Kdy:** nejlépe až bude veřejná Steam stránka – diváci pak mají kde dát wishlist; video bez stránky nadšení „vyplýtvá“. Před Next Festem posílat ~1 týden předem (Next Fest 14. 6. 2027 → rozeslat ~7. 6.).
 
 **Jak (podle GameDiscoverCo / presskit.gg):**
 - **E-mailem** (obchodní e-mail v sekci „Informace“ na kanálu), ne přes DM nebo jejich Discord.
@@ -76,7 +76,9 @@ Návrhy e-mailů (CZ s demem, CZ se Steamem, EN pro zahraniční) jsou v konverz
 - How To Market A Game – Deep Rock Galactic: Survivor: https://howtomarketagame.com/2024/04/08/how-creating-a-spinoff-for-a-hot-genre-lead-to-success-for-deep-rock-galactic-survivor/
 - Axios – Survivor.io a TikTok reklamy: https://www.axios.com/2022/08/26/survivorio-habby-tiktok-ios-android
 - Game Developer – From 400 to 20,000 wishlists with 1 TikTok video: https://www.gamedeveloper.com/game-platforms/from-400-to-20-000-wishlists-with-1-video-how-tiktok-can-make-your-game-go-viral
-- Steamworks – Steam Next Fest February 2027: https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest/feb_2027
+- Steamworks – Steam Next Fest February 2027 (CANCELLED): https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest/feb_2027
+- Steamworks – An update on February 2027 Next Fest: https://steamcommunity.com/groups/steamworks/announcements/detail/696530069632320392
+- GGRecon – Valve cancels February's Steam Next Fest: https://www.ggrecon.com/articles/steam-next-fest-february-2027-cancelled/
 - GameDiscoverCo – How devs should reach out to top YouTubers: https://newsletter.gamediscover.co/p/summer-special-how-devs-should-reach
 - presskit.gg – Next Fest content creator outreach: https://presskit.gg/field-guides/next-fest-content-creator-outreach
 - Yoloco – Top gaming YouTubers Czechia: https://yoloco.io/top-youtubers-gaming-czechia
