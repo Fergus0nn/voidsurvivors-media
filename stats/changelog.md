@@ -10,7 +10,7 @@ Pravidla:
 ## Unreleased (Update #4 – pátek 4. 12. 2026)
 Sem zapisovat všechny změny ve hře od 27. 11. večer (anglicky, ve stejném stylu jako níže).
 
-Pozn.: všechno z Update #4 výše je v demu v1.5.5 (29. 11. 2026 večer, `Downloads\VOID_SURVIVORS_DEMO_v1.5.5.zip`) – i video příchodu Seraphiela ve výběru hrdiny. Do v1.5.4 se dostalo všechno kromě tohohle videa. Co přibude od 30. 11., v demu ještě není.
+Pozn.: všechno z Update #4 výše je v demu v1.5.6 (3. 12. 2026 v 15:00, `Downloads\VOID_SURVIVORS_DEMO_v1.5.6.zip`) – i čas u černé díry, skok do budoucnosti a boss YOUR OTHER SELF se všemi vylepšeními. Předchozí demo v1.5.5 (29. 11. večer) mělo jen to, co přibylo do 29. 11. (včetně videa příchodu Seraphiela ve výběru hrdiny). Co přibude po 3. 12. 15:00, v demu ještě není.
 
 ### 🐛 Fixes
 - Seraphiel's cloak no longer flaps along with the wings – the side panels of the feathered skirt now hang naturally while the wings beat.
