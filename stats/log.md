@@ -648,3 +648,27 @@ TikTok account daily views (TKEV12): 11-29 386 · 11-30 466 · **12-01 320** · 
 Followers: TikTok **203 (−1 on 12-02)**, Instagram 5 (gained 0 / lost 0 on 12-03), YouTube 3 (12-03). **Total follower change since start: +5** (TT −3, IG +5, YT +3; since last log: −1).
 
 Scheduled ahead (autoPublish=true, 3 separate posts per reel, covers unchanged, all 18:00): Fri 12-04 REEL 21 Stars Are Solid (TT 448613408 cover 1000 ms / IG 448613422 custom cover / YT 448613434 no thumbnail) · Sat 12-05 REEL 22 Lost in Space (448613458 / 448613468 / 448613479) · Sun 12-06 REEL 23 Lord of Darkness Returns (448613502 / 448613512 / 448613526). No changes made today. **3 future days left (through Sun 12-06) → new reels needed from Mon 12-07.**
+
+## 2026-12-04 (run 21:45 CET)
+Metricool timestamps are UTC → converted to CET. All posts went out, **no ERROR anywhere**:
+- REEL 21 "Stars Are Solid" went out **today 18:00** on TikTok ([link](https://www.tiktok.com/@void.survivors/video/7715496685006277921)), Instagram ([link](https://www.instagram.com/reel/DgiNCHFTKak/)), YouTube ([Short](https://www.youtube.com/shorts/vsMgWgauhsY)) – all PUBLISHED (not in analytics yet, ~3.7 h).
+
+Numbers are lifetime totals at run time. TikTok avg watch = total time watched / views. Posts not listed are unchanged vs 12-03 (stalled).
+
+| Network | Post | Style | Age | Views | Δ vs 12-03 | Likes | Comments | Shares | Saves | Reach | Avg watch | View rate >3 s / skip rate | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| TikTok | **REEL 20 Robot Invasion** | Kai voice, HUD objective/gate-HP counter, cover 1000 ms, Thu | ~27.6 h | **259** | new | 3 | 0 | 0 | – | 0 (not synced) | **1.6 s** (426 s) | – | 99.6 % For You; low ~230–300 day-1 level (7th in a row) |
+| TikTok | **REEL 19 The Ancient Leviathan** | Kai voice, boss | ~52.6 h | **606** | **+330** | 4 | 0 | 0 | – | 247 (partial sync) | 3.0 s (1,809 s) | – | **day-2 wave: 276 → 606 (+120 %)** – best day 2 since REEL 6; ends in the 475–646 range |
+| TikTok | REEL 18 / 17 / 16 / 15 / 14 / 13 | – | – | 300 / 276 / 432 / 355 / 293 / 646 | 0 | 2 / 2 / 2 / 3 / 3 / 2 | 0 | 0 | – | 279 / 275 / 428 / 353 / 293 / 635 | 1.4 / 2.6 / 2.8 / 3.0 / 2.4 / 2.0 s | – | final (REEL 6 1,620 still the top post) |
+| Instagram | **REEL 20 Robot Invasion** ([link](https://www.instagram.com/reel/DgfoRTVKy9O/)) | Kai voice, custom cover, 18:11 | ~27.6 h | 23 | new | 1 | 0 | 0 | 0 | **20** | 1.9 s | **10.0 % / 90.0 %** | weakest IG day 1 ever and worst skip rate ever |
+| Instagram | **REEL 19 The Ancient Leviathan** | Kai voice | ~52.5 h | **116** | **+69** | 2 | 0 | 0 | 0 | **103** (+60) | 3.7 s | **36.8 % / 63.2 %** | caught up on day 2; best skip rate since REEL 7 (51 %), best avg watch since REEL 6 |
+| Instagram | REEL 18 / 17 / 16 / 15 / 14 / 13 | – | – | 77 / 89 / 117 / 125 / 118 / 116 | 0 | 1 / 1 / 0 / 1 / 1 / 2 | 0 | 0 | 0 | 67 / 76 / 110 / 114 / 112 / 101 | 2.3 / 3.0 / 3.0 / 2.9 / 3.0 / 2.9 s | – | final |
+| YouTube | **REEL 19 The Ancient Leviathan** (keyword title "A Boss as Long as a Constellation – The Ancient Leviathan") | Kai voice, boss | ~2 days | **389** | first data | 1 | 0 | 0 | – | – | 4 s | – | **best Kai/gameplay Short ever** (prev. best Combo 298) – 2nd keyword-title Short in a row with the best start |
+| YouTube | REEL 18 3 Weeks of Solo Dev (keyword title) | progression | ~3 days | 188 | **+66** | 2 | 1 | 0 | – | – | 3 s | – | still growing |
+| YouTube | REEL 17 / 16 / 15 / 14 / 13 / 12 / 11 / 10 / 8 / 6 | – | – | 10 / 94 / 147 / 73 / 117 / 73 / 92 / 218 / 138 / 136 | 0 / −1 / +3 / +1 / 0 / 0 / 0 / 0 / 0 / 0 | 0 / 1 / 1 / 0 / 1 / 0 / 1 / 1 / 1 / 1 | 0 | 0 | – | – | 6 / 2 / 2 / 2 / 3 / 2 / 2 / 2 / 5 / 3 s | – | stickman EP 1–3 still 1,101–1,155; REEL 20/21 not listed yet |
+
+TikTok account daily views (TKEV12): 11-30 466 · 12-01 320 · **12-02 295** · 12-03+ not synced; profile views 3 (12-02). YouTube channel daily views: 11-30 27 · **12-01 123** (12-02+ not synced). Instagram reel views per day (IGEV23): 12-01 77 · 12-02 116 · **12-03 23**.
+
+Followers: TikTok 203 (Δ 0 on 12-03), Instagram 5 (gained 0 / lost 0 on 12-04), **YouTube 4 (+1 on 12-04)**. **Total follower change since start: +6** (TT −3, IG +5, YT +4; since last log: +1).
+
+Scheduled ahead (autoPublish=true, 3 separate posts per reel, covers unchanged, all 18:00): Sat 12-05 REEL 22 Lost in Space (TT 448613458 cover 1000 ms / IG 448613468 custom cover / YT 448613479 no thumbnail) · Sun 12-06 REEL 23 Lord of Darkness Returns (448613502 / 448613512 / 448613526). No changes made today. **Only 2 future days left (through Sun 12-06) → new reels needed from Mon 12-07.**
