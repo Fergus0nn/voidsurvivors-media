@@ -8,7 +8,7 @@ Time itself breaks this week – fly too close to the Black Hole and you might m
 
 **🎨 Visuals**
 • **YOUR OTHER SELF is a broken mirror** – your hero's real model turned to cracked glass with red light pulsing through, moving and fighting like you do. Six shards circle it, snap into an arrowhead before a lunge, and it leaves frozen echoes of itself in time before it explodes into a rain of glass.
-• **New hero select screen** – the hero fills the whole screen with a living background. The Lone Wanderer drops into his ancient temple; Seraphiel rises from a lightning-struck altar as the demons burn away. Sleek stat bars, face portraits (or Q / E) and one big PLAY button.
+• **New hero select screen** – the hero fills the whole screen with a living background. The Lone Wanderer drops into his ancient temple; Seraphiel rises from a lightning-struck altar as the demons burn away. Plus one big glowing PLAY button.
 • **Seraphiel, scythe master** – a brand-new gold-and-silver scythe with fluttering ribbons and a three-hit combo: sweeping cut, backhand return and a full 360° spin. Blocks with the shaft and shields with the wings.
 • The Lone Wanderer now fights bare-handed – he hurls his orbiting crystals and forges new ones from dark matter.
 
