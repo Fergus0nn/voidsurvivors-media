@@ -672,3 +672,25 @@ TikTok account daily views (TKEV12): 11-30 466 · 12-01 320 · **12-02 295** · 
 Followers: TikTok 203 (Δ 0 on 12-03), Instagram 5 (gained 0 / lost 0 on 12-04), **YouTube 4 (+1 on 12-04)**. **Total follower change since start: +6** (TT −3, IG +5, YT +4; since last log: +1).
 
 Scheduled ahead (autoPublish=true, 3 separate posts per reel, covers unchanged, all 18:00): Sat 12-05 REEL 22 Lost in Space (TT 448613458 cover 1000 ms / IG 448613468 custom cover / YT 448613479 no thumbnail) · Sun 12-06 REEL 23 Lord of Darkness Returns (448613502 / 448613512 / 448613526). No changes made today. **Only 2 future days left (through Sun 12-06) → new reels needed from Mon 12-07.**
+
+## 2026-12-05 (run 21:45 CET)
+Metricool timestamps are UTC → converted to CET. All posts went out, **no ERROR anywhere**:
+- REEL 22 "Lost in Space" went out **today 18:00** on TikTok ([link](https://www.tiktok.com/@void.survivors/video/7715867986464083239)), Instagram ([link](https://www.instagram.com/reel/Dgkx8zxNwqe/)), YouTube ([Short](https://www.youtube.com/shorts/UfwolcOCNeA)) – all PUBLISHED (not in analytics yet, ~3.7 h).
+
+Numbers are lifetime totals at run time. TikTok avg watch = total time watched / views. Posts not listed are unchanged vs 12-04 (stalled).
+
+| Network | Post | Style | Age | Views | Δ vs 12-04 | Likes | Comments | Shares | Saves | Reach | Avg watch | View rate >3 s / skip rate | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| TikTok | **REEL 21 Stars Are Solid** | Kai voice, world event (solid stars), cover 1000 ms, Fri | ~27.6 h | **579** | new | 1 | 0 | 0 | – | 0 (not synced) | 2.8 s (1,611 s) | – | 99.3 % For You; **first high TikTok day 1 (≥ 475) since REEL 13 (11-26)** |
+| TikTok | **REEL 20 Robot Invasion** | Kai voice, HUD objective / "beat 9 seconds" challenge | ~51.6 h | **1,359** | **+1,100** | 6 | 0 | 0 | – | 256 (partial sync) | 2.2 s (3,001 s) | – | **day-2 wave 259 → 1,359 (+425 %) – 2nd-best TikTok post ever** (REEL 6 1,620) |
+| TikTok | REEL 19 / 18 / 17 / 16 / 15 / 14 / 13 | – | – | 607 / 305 / 276 / 432 / 355 / 293 / 646 | +1 / +5 / 0 / 0 / 0 / 0 / 0 | 4 / 2 / 2 / 2 / 3 / 3 / 2 | 0 | 0 | – | 571 / 279 / 275 / 428 / 353 / 293 / 635 | 3.0 / 1.5 / 2.6 / 2.8 / 3.0 / 2.4 / 2.0 s | – | final |
+| Instagram | **REEL 21 Stars Are Solid** ([link](https://www.instagram.com/reel/DgiNCHFTKak/)) | Kai voice, custom cover, 18:07 | ~27.6 h | 23 | new | 1 | 0 | 0 | 0 | **19** | 4.1 s | 30.0 % / 70.0 % | **weakest IG day 1 ever** (prev. REEL 20 20); hold OK |
+| Instagram | REEL 20 Robot Invasion | Kai voice | ~51.6 h | 40 | +17 | 1 | 0 | 0 | 0 | 36 (+16) | 2.8 s | 22.2 % / 77.8 % | **no real day-2 catch-up** (2nd time after REEL 17) |
+| Instagram | REEL 19 / 18 / 17 / 16 / 15 / 14 / 13 | – | – | 116 / 77 / 89 / 117 / 125 / 118 / 116 | 0 | 2 / 1 / 1 / 0 / 1 / 1 / 2 | 0 | 0 | 0 | 103 / 67 / 76 / 110 / 114 / 112 / 101 | 3.7 / 2.3 / 3.0 / 3.0 / 2.9 / 3.0 / 2.9 s | – | final |
+| YouTube | all Shorts | – | – | unchanged vs 12-04 (REEL 19 389, REEL 10 218, REEL 18 188, REEL 15 147, REEL 8 138, REEL 6 136, REEL 13 117, REEL 16 94, REEL 11 92, REEL 14 73, REEL 12 73, REEL 9 54, REEL 7 38, REEL 17 10; stickman EP 1–3 1,101–1,155) | 0 | – | – | – | – | – | – | – | per-video YT not refreshed; REEL 20–22 not listed yet |
+
+TikTok account daily views (TKEV12): 12-01 320 · 12-02 295 · **12-03 620** · 12-04+ not synced; profile views 0–3/day. YouTube channel daily views: 12-01 123 · **12-02 459** (best day since 11-08; 12-03+ not synced). Instagram reel views per day (IGEV23): 12-02 116 · 12-03 40 · 12-04 23.
+
+Followers: TikTok 203 (Δ 0 on 12-03, 12-04+ not synced), Instagram 5 (gained 0 / lost 0 on 12-05), YouTube 4 (12-05). **Total follower change since start: +6** (TT −3, IG +5, YT +4; since last log: 0).
+
+Scheduled ahead (autoPublish=true, 3 separate posts per reel, covers unchanged, 18:00): Sun 12-06 REEL 23 Lord of Darkness Returns (TT 448613502 cover 1000 ms / IG 448613512 custom cover / YT 448613526 no thumbnail). No changes made today. **Only 1 future day left (Sun 12-06) → new reels needed from Mon 12-07.**
