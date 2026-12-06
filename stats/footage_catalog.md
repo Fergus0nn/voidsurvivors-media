@@ -168,6 +168,7 @@ Workspace: /root/build/rec1130/rec1130_sparse.mp4 (66 parts of 50,331,648 B; sta
 - REC E (reel 22 "LOST IN SPACE"): 1486.8–1488.8, 1491.3–1493.1, 1497.0–1498.8, 1503.6–1505.4, 1505.0–1505.9 (0.5×), 1506.9–1511.1, cover 1497.5 / 1508.5
 - REC E (reel 23 "LORD OF DARKNESS RETURNS"): 605.3–607.3, 611.0–612.8, 613.0–614.8, 646.4–648.2, 649.2–650.2 (0.5×), 666.4–668.4, freeze 671.2, cover 611.9
 - REC E + REC C (reel 18 "3 WEEKS OF SOLO DEV"): E 5.0–8.9 (Seraphiel entrance), E 14.2–20.5 (Lone Wanderer drop), C freeze 12.0 / 13.2 (old select), cover C 12.0 / E 8.1
+- Engine + Blender (reel 24 "700K POLYGONS. ONE SCYTHE" – scythe making-of, 6. 12. 2026, not published yet): Blender scythe turntable passes (wireframe / clay / color / light), vertical temple scene with Seraphiel (anim_svisle frames 0–59), in-game close fight recording `kosaklip` (Seraphiel vs shadows) 7.2–9.9 s, cover = temple scene frame 45
 - Engine: rb_gore 1–130 (EP5)
 - REC C: 569.6–572.2, 587.5–589.1, 593.0–593.6, 601.8–604.6, 985.2–988.4, 1000.0–1000.6, 1002.4–1004.65, 1337.0–1341.6, 1344.0–1345.5, 1347.7–1349.3, 1664.0–1666.6, title still 1689.5 (reel 3 "3 BOSSES. 1 RUN."); 787–791, 794.5–801.5, 802.3–808.6, 864.3–871.3 (short horde_01 "THEY CAME FROM EVERYWHERE")
 
