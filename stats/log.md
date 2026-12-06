@@ -694,3 +694,28 @@ TikTok account daily views (TKEV12): 12-01 320 · 12-02 295 · **12-03 620** · 
 Followers: TikTok 203 (Δ 0 on 12-03, 12-04+ not synced), Instagram 5 (gained 0 / lost 0 on 12-05), YouTube 4 (12-05). **Total follower change since start: +6** (TT −3, IG +5, YT +4; since last log: 0).
 
 Scheduled ahead (autoPublish=true, 3 separate posts per reel, covers unchanged, 18:00): Sun 12-06 REEL 23 Lord of Darkness Returns (TT 448613502 cover 1000 ms / IG 448613512 custom cover / YT 448613526 no thumbnail). No changes made today. **Only 1 future day left (Sun 12-06) → new reels needed from Mon 12-07.**
+
+## 2026-12-06 (run 21:45 CET)
+Metricool timestamps are UTC → converted to CET. All posts went out, **no ERROR anywhere**:
+- REEL 23 "Lord of Darkness Returns" went out **today 18:00** on TikTok ([link](https://www.tiktok.com/@void.survivors/video/7716238180629925159)), Instagram ([link](https://www.instagram.com/reel/DgnWZdBuZCI/)), YouTube ([Short](https://www.youtube.com/shorts/SaVUhimMx8Y)) – all PUBLISHED (not in analytics yet, ~3.7 h).
+
+Numbers are lifetime totals at run time. TikTok avg watch = total time watched / views. Posts not listed are unchanged vs 12-05 (stalled).
+
+| Network | Post | Style | Age | Views | Δ vs 12-05 | Likes | Comments | Shares | Saves | Reach | Avg watch | View rate >3 s / skip rate | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| TikTok | **REEL 22 Lost in Space** | Kai voice, fail format "Where did I go wrong?", cover 1000 ms, Sat | ~27.6 h | **495** | new | 2 | 0 | 0 | – | 0 (not synced) | 2.0 s (993 s) | – | 99.8 % For You; 2nd high day 1 in a row; 0 comments on the advice question |
+| TikTok | REEL 21 Stars Are Solid | Kai voice | ~51.6 h | 584 | +5 | 1 | 0 | 0 | – | 555 | 2.8 s (1,631 s) | – | no day-2 wave |
+| TikTok | REEL 20 / 19 / 18 / 17 / 16 / 15 | – | – | 1,359 / 607 / 305 / 276 / 432 / 355 | 0 | 6 / 4 / 2 / 2 / 2 / 3 | 0 | 0 | – | 1,321 / 573 / 279 / 275 / 428 / 353 | 2.2 / 3.0 / 1.5 / 2.6 / 2.8 / 3.0 s | – | final |
+| Instagram | **REEL 22 Lost in Space** ([link](https://www.instagram.com/reel/Dgkx8zxNwqe/)) | Kai voice, custom cover, 18:11 | ~27.5 h | 15 | new | 1 | 0 | 0 | 0 | **16** | 1.7 s | 13.3 % / **86.7 %** | weakest IG day 1 ever (prev. REEL 21 19) |
+| Instagram | REEL 21 Stars Are Solid | Kai voice | ~51.6 h | 50 | +27 | 2 | 0 | 0 | 0 | 40 (+21) | **4.5 s** | 26.8 % / 73.2 % | small catch-up; best IG avg watch ever, still low reach |
+| Instagram | REEL 20 / 19 / 18 / 17 / 16 / 15 | – | – | 40 / 116 / 77 / 89 / 117 / 125 | 0 | 1 / 2 / 1 / 1 / 0 / 1 | 0 | 0 | 0 | 36 / 103 / 67 / 76 / 110 / 114 | 2.8 / 3.7 / 2.3 / 3.0 / 3.0 / 2.9 s | – | final |
+| YouTube | **REEL 19 The Ancient Leviathan** (keyword title) | boss | ~4 days | **918** | **+529** | 1 | 0 | 0 | – | – | 4 s | – | **best Kai Short ever by far**, near stickman EP 1–3 (1,101–1,155) |
+| YouTube | **REEL 21 Stars Are Solid** (keyword title) | event | ~2 days | **176** | first data | 0 | 0 | 0 | – | – | 2 s | – | 2nd-best 2-day start |
+| YouTube | **REEL 20 Robot Invasion** (keyword title) | HUD objective | ~3 days | 89 | first data | 0 | 0 | 0 | – | – | 2 s | – | weakest keyword-title Short |
+| YouTube | REEL 18 / 17 / 16 / 15 / 14 / 13 / 12 / 11 / 10 / 8 / 6 | – | – | 186 / 10 / 94 / 147 / 75 / 118 / 73 / 92 / 218 / 138 / 136 | −2 / 0 / 0 / 0 / +2 / +1 / 0 / 0 / 0 / 0 / 0 | 2 / 0 / 1 / 1 / 0 / 1 / 0 / 1 / 1 / 1 / 1 | 1 / 0 / 0 / 0 / 0 / 0 / 0 / 0 / 0 / 0 / 0 | 0 | – | – | 3 / 6 / 2 / 2 / 2 / 3 / 2 / 2 / 2 / 5 / 3 s | – | stickman EP 1–3 1,101 / 1,127 / 1,155; REEL 22/23 not listed yet |
+
+TikTok account daily views (TKEV12): 12-02 295 · 12-03 620 · **12-04 1,772** (best since 11-20) · 12-05+ not synced; profile views 0–5/day. YouTube channel daily views: 12-02 459 · **12-03 590** (12-04+ not synced). Instagram reel views per day (IGEV23): 12-03 40 · 12-04 50 · **12-05 15**.
+
+Followers: TikTok 203 (Δ 0 on 12-04/05), Instagram 5 (gained 0 / lost 0 on 12-06), YouTube 4 (12-05). **Total follower change since start: +6** (TT −3, IG +5, YT +4; since last log: 0).
+
+Scheduled ahead (autoPublish=true, 3 separate posts per reel, covers unchanged, 18:00): Mon 12-07 REEL 24 How the Angel's Scythe Was Made (TT 456330191 cover 1000 ms / IG 456330219 custom cover / YT 456330242 no thumbnail). No changes made today. **Only 1 future day left (Mon 12-07) → new reels needed from Tue 12-08.**
