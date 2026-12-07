@@ -719,3 +719,25 @@ TikTok account daily views (TKEV12): 12-02 295 · 12-03 620 · **12-04 1,772** (
 Followers: TikTok 203 (Δ 0 on 12-04/05), Instagram 5 (gained 0 / lost 0 on 12-06), YouTube 4 (12-05). **Total follower change since start: +6** (TT −3, IG +5, YT +4; since last log: 0).
 
 Scheduled ahead (autoPublish=true, 3 separate posts per reel, covers unchanged, 18:00): Mon 12-07 REEL 24 How the Angel's Scythe Was Made (TT 456330191 cover 1000 ms / IG 456330219 custom cover / YT 456330242 no thumbnail). No changes made today. **Only 1 future day left (Mon 12-07) → new reels needed from Tue 12-08.**
+
+## 2026-12-07 (run 21:45 CET)
+Metricool timestamps are UTC → converted to CET. All posts went out, **no ERROR anywhere**:
+- REEL 24 "How the Angel's Scythe Was Made" went out **today 18:00** on TikTok ([link](https://www.tiktok.com/@void.survivors/video/7716614086791826721)), Instagram ([link](https://www.instagram.com/reel/Dgp-EibhLdo/)), YouTube ([Short](https://www.youtube.com/shorts/x3ggo_4GMCs)) – all PUBLISHED (not in analytics yet, ~3.7 h).
+
+Numbers are lifetime totals at run time. TikTok avg watch = total time watched / views. Posts not listed are unchanged vs 12-06 (stalled).
+
+| Network | Post | Style | Age | Views | Δ vs 12-06 | Likes | Comments | Shares | Saves | Reach | Avg watch | View rate >3 s / skip rate | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| TikTok | **REEL 23 Lord of Darkness Returns** | Kai voice, boss (repeat of REEL 13's boss), "Him or the dark?", cover 1000 ms, Sun | ~27.6 h | **491** | new | 2 | 0 | 0 | – | 0 (not synced) | 2.5 s (1,226 s) | – | 99.6 % For You; 3rd high day 1 in a row (579 / 495 / 491) |
+| TikTok | REEL 22 Lost in Space | fail format | ~51.6 h | 495 | **0** | 2 | 0 | 0 | – | 483 | 2.0 s | – | **no day-2 wave** (like REEL 21 +5) |
+| TikTok | REEL 21 / 20 / 19 / 18 / 17 / 16 / 15 | – | – | 584 / 1,359 / 607 / 305 / 276 / 432 / 355 | 0 | 1 / 6 / 4 / 2 / 2 / 2 / 3 | 0 | 0 | – | 561 / 1,321 / 573 / 279 / 275 / 428 / 353 | 2.8 / 2.2 / 3.0 / 1.5 / 2.6 / 2.8 / 3.0 s | – | final |
+| Instagram | **REEL 23 Lord of Darkness Returns** ([link](https://www.instagram.com/reel/DgnWZdBuZCI/)) | Kai voice, custom cover, 18:07 | ~27.6 h | 29 | new | 1 | 0 | 0 | 0 | **27** | 2.8 s | 27.6 % / 72.4 % | best IG day 1 since REEL 19 (43), still low |
+| Instagram | REEL 22 Lost in Space | Kai voice | ~51.5 h | 22 | +7 | 1 | 0 | 0 | 0 | 22 (+6) | 1.8 s | 14.3 % / 85.7 % | no day-2 catch-up – weakest IG reel ever |
+| Instagram | REEL 21 / 20 / 19 / 18 / 17 / 16 / 15 | – | – | 50 / 40 / 117 / 77 / 89 / 117 / 125 | 0 / 0 / +1 / 0 / 0 / 0 / 0 | 2 / 1 / 2 / 1 / 1 / 0 / 1 | 0 | 0 | 0 | 40 / 36 / 104 / 67 / 76 / 110 / 114 | 4.5 / 2.8 / 3.7 / 2.3 / 3.0 / 3.0 / 2.9 s | – | final |
+| YouTube | all Shorts | – | – | unchanged vs 12-06 (REEL 19 918, REEL 10 218, REEL 18 186, REEL 21 176, REEL 15 147, REEL 8 138, REEL 6 136, REEL 13 118, REEL 16 94, REEL 11 92, REEL 20 89, REEL 14 75, REEL 12 73, REEL 9 54, REEL 7 38, REEL 17 10; stickman EP 1–3 1,101–1,155) | 0 | – | – | – | – | – | – | – | per-video YT not refreshed; REEL 22–24 not listed yet |
+
+TikTok account daily views (TKEV12): 12-03 620 · 12-04 1,772 · **12-05 514** · 12-06+ not synced; profile views 0–5/day. YouTube channel daily views: 12-02 459 · 12-03 590 · **12-04 233** (12-05+ not synced). Instagram reel views per day (IGEV23): 12-04 50 · 12-05 22 · **12-06 29**.
+
+Followers: TikTok 203 (Δ 0 on 12-05), Instagram 5 (gained 0 / lost 0 on 12-07), YouTube 4 (12-07). **Total follower change since start: +6** (TT −3, IG +5, YT +4; since last log: 0).
+
+Scheduled ahead: **nothing** after REEL 24 (published today). No changes made today. **0 future days left → new reels needed from Tue 12-08** (12-08 18:00 will have no post unless a new reel is scheduled).
