@@ -106,6 +106,28 @@ func setup() -> void:
 			game.spawn_enemy("stin", c0 + Vector3(cos(aa), 0, sin(aa)) * 9.0)
 		st["c0"] = c0
 		cam_zoom = st["zoom"]
+	if mode == "white":
+		var Wc: Vector3 = flat(game.Z_WHITE)
+		var wdir := Vector3(0, 0, 1)
+		if OS.get_environment("HDIR") != "":
+			var wd2 := OS.get_environment("HDIR").split(",")
+			wdir = Vector3(float(wd2[0]), 0, float(wd2[1])).normalized()
+		game.player.position = Wc + wdir * 44.0
+		game.velocity = -wdir * 4.0
+		st["wdir"] = wdir
+		cam_zoom = float(OS.get_environment("ZOOM")) if OS.get_environment("ZOOM") != "" else 1.15
+		for i in 14:
+			var a3 := TAU * float(i) / 14.0
+			game.spawn_enemy("stin", Wc + Vector3(cos(a3), 0, sin(a3)) * randf_range(14.0, 24.0))
+	if mode == "levi":
+		var c0 := Vector3.ZERO
+		if OS.get_environment("C0") != "":
+			var cc0 := OS.get_environment("C0").split(",")
+			c0 = Vector3(float(cc0[0]), 0, float(cc0[1]))
+		game.player.position = c0
+		game.velocity = Vector3.ZERO
+		st["c0"] = c0
+		cam_zoom = float(OS.get_environment("ZOOM")) if OS.get_environment("ZOOM") != "" else 1.9
 	if mode == "hole":
 		var Hh: Vector3 = flat(game.Z_HOLE)
 		var dir := Vector3(0.55, 0, -0.835).normalized()
@@ -136,7 +158,11 @@ func find_boss() -> Dictionary:
 	return {}
 
 func drive(t: float) -> void:
-	if mode == "hole":
+	if mode == "white":
+		drive_white(t)
+	elif mode == "levi":
+		drive_levi(t)
+	elif mode == "hole":
 		drive_hole(t)
 	elif mode == "boss":
 		drive_boss(t)
@@ -154,6 +180,88 @@ func drive(t: float) -> void:
 				(st["dash_done"] as Array).append(d)
 				game.try_dash()
 				st["dash_at"] = t
+
+## White hole: fly into its centre against the push, get fired out (velocity 42, max slingshot), come back for a second shot.
+func drive_white(t: float) -> void:
+	var p: Vector3 = flat(game.player.position)
+	var W: Vector3 = flat(game.Z_WHITE)
+	var rel := p - W
+	var r := rel.length()
+	var cd := float(game.white_cd)
+	if cd > 2.9 and float(st.get("cd_prev", 0.0)) <= 2.9:
+		var n := int(st.get("launches", 0)) + 1
+		st["launches"] = n
+		st["launch%d" % n] = t
+	st["cd_prev"] = cd
+	var n2 := int(st.get("launches", 0))
+	var d := Vector3.ZERO
+	if n2 == 0:
+		d = -rel
+	elif n2 == 1:
+		var since := t - float(st["launch1"])
+		if since > 1.8:
+			d = -rel                      # turn around, second shot
+			if since < 2.6:
+				d = d.normalized() * 0.6 + Vector3(-rel.z, 0, rel.x).normalized() * 0.8
+	game.test_input = d.normalized() if d.length() > 0.01 else Vector3.ZERO
+	if game.foes.size() < 16 and t > 0.4:
+		var aa := randf() * TAU
+		game.spawn_enemy("stin", W + Vector3(cos(aa), 0, sin(aa)) * randf_range(12.0, 20.0))
+	st["dist"] = r
+
+## Ancient Leviathan (titan with a real skeleton): spawn it, let it come, force a coil (p1 s) and a dive-and-burst (p2 s).
+func find_levi() -> Variant:
+	for e in game.foes:
+		if typeof(e) == TYPE_DICTIONARY and String(e.get("variant", "")) == "levi" and e.has("skel"):
+			return e
+	return null
+
+func force_levi_special(e, kind: String) -> void:
+	var node: Node3D = e["node"]
+	var to_p: Vector3 = game.player.position - node.position
+	to_p.y = 0.0
+	e["shark"] = kind
+	e["last_spec"] = kind
+	e["st"] = 0.0
+	e["vy"] = 0.0
+	e["orb"] = atan2(-to_p.z, -to_p.x)
+	e["coil_warn"] = false
+	e["br_set"] = false
+	e["lunge"] = 0.0
+	if kind == "coil":
+		var c: Vector3 = game.player.position
+		e["coil_c"] = c
+		var rel := node.position - c
+		e["orb"] = atan2(rel.z, rel.x)
+		var tang := Vector3(-sin(float(e["orb"])), 0.0, cos(float(e["orb"])))
+		e["coil_s"] = 1.0 if (e["dir"] as Vector3).dot(tang) >= 0.0 else -1.0
+
+func drive_levi(t: float) -> void:
+	var c0: Vector3 = st["c0"]
+	if not st.has("spawned") and t > 0.3:
+		st["spawned"] = t
+		game.spawn_titan("levi", 1.0)
+		var e0 = find_levi()
+		if e0 != null:
+			e0["shark_t"] = 1e9          # specials only when the script says so
+	var e = find_levi()
+	if e != null:
+		e["shark_t"] = maxf(float(e.get("shark_t", 0.0)), 50.0) if String(e.get("shark", "")) == "" else float(e.get("shark_t", 0.0))
+		var ct := p1 if p1 > 0.0 else 5.0
+		var dt_ := p2 if p2 > 0.0 else 12.0
+		if t >= ct and not st.has("coil"):
+			st["coil"] = t
+			force_levi_special(e, "coil")
+		if t >= dt_ and not st.has("down"):
+			st["down"] = t
+			force_levi_special(e, "down")
+		e["hp"] = maxf(float(e["hp"]), float(e["hp_max"]) * 0.8)
+	# the hero drifts slowly around the start point (the coil closes around him)
+	var p: Vector3 = flat(game.player.position)
+	var rel := p - c0
+	var want := c0 + Vector3(cos(t * 0.5), 0, sin(t * 0.5)) * 4.0
+	var d := want - p
+	game.test_input = d.normalized() * clampf(d.length() / 3.0, 0.0, 1.0) if d.length() > 0.4 else Vector3.ZERO
 
 ## Black hole time: approach from far away, orbit at radius p1 (default 12) for p2 seconds (default 6), escape;
 ## the clock jump (time debt paid after leaving the slow zone) is logged as "jump" / "jump_s".
@@ -255,6 +363,18 @@ func cam_update(dt: float) -> void:
 	if mode == "hero":
 		want_f = p
 		want_z = st["zoom"]
+	if mode == "white":
+		var Wc2: Vector3 = flat(game.Z_WHITE)
+		var dw := p.distance_to(Wc2)
+		want_f = p
+		want_z = cam_zoom
+	if mode == "levi":
+		var el = find_levi()
+		want_f = p
+		if el != null:
+			var hp_: Vector3 = flat((el["node"] as Node3D).position)
+			want_f = p.lerp(hp_, 0.3 if p.distance_to(hp_) < 60.0 else 0.0)
+		want_z = st.get("zoom_want", cam_zoom)
 	if mode == "hole":
 		var Hc: Vector3 = flat(game.Z_HOLE)
 		var dd := p.distance_to(Hc)
@@ -274,7 +394,7 @@ func cam_update(dt: float) -> void:
 		else:
 			want_f = p.lerp(H, 0.22 if t < 2.0 else 0.0)
 			want_z = 1.15
-	var s := clampf(dt * (5.0 if mode == "hero" or mode == "hole" else 2.4), 0.0, 1.0)
+	var s := clampf(dt * (5.0 if mode == "hero" or mode == "hole" else (9.0 if mode == "white" else 2.4)), 0.0, 1.0)
 	cam_focus = cam_focus.lerp(want_f, s)
 	cam_zoom = lerpf(cam_zoom, want_z, clampf(dt * 1.8, 0.0, 1.0))
 	var cam: Camera3D = game.camera
@@ -284,6 +404,59 @@ func cam_update(dt: float) -> void:
 	var rec := {"f": frame, "t": snappedf(t, 0.0001), "px": p.x, "pz": p.z, "hx": snappedf(pp.x, 0.1), "hy": snappedf(pp.y, 0.1),
 		"cfx": cam_focus.x, "cfz": cam_focus.z, "cz": cam_zoom, "gt": snappedf(game.t, 0.01), "warp": snappedf(game.hole_warp, 0.001),
 		"future": game.future_on, "foes": game.foes.size(), "ts": Engine.time_scale}
+	if mode == "white":
+		var ws := cam.unproject_position(flat(game.Z_WHITE))
+		rec["wx"] = snappedf(ws.x, 0.1)
+		rec["wy"] = snappedf(ws.y, 0.1)
+		rec["wwx"] = snappedf(float(game.Z_WHITE.x), 0.01)
+		rec["wwz"] = snappedf(float(game.Z_WHITE.z), 0.01)
+		rec["sling"] = snappedf(100.0 * float(game.sling) / maxf(float(game.speed), 1.0), 0.1)
+		rec["kms"] = roundi(float(game.real_speed) * float(game.KMS_PER_UNIT))
+		rec["vel"] = snappedf(Vector3(game.velocity.x, 0, game.velocity.z).length(), 0.01)
+		rec["wcd"] = snappedf(float(game.white_cd), 0.01)
+		rec["dist"] = snappedf(float(st.get("dist", 0.0)), 0.01)
+		for k in ["launch1", "launch2"]:
+			if st.has(k):
+				rec[k] = st[k]
+	if mode == "levi":
+		var el2 = find_levi()
+		if el2 != null:
+			var skel: Skeleton3D = el2["skel"]
+			var bl := []
+			for i in skel.get_bone_count():
+				var gp: Vector3 = (skel.global_transform * skel.get_bone_global_pose(i)).origin
+				if cam.is_position_behind(gp):
+					bl.append([-9999, -9999])
+				else:
+					var sp := cam.unproject_position(gp)
+					bl.append([snappedf(sp.x, 0.1), snappedf(sp.y, 0.1)])
+			rec["bones"] = bl
+			# skull outline points in model space (z grows to the tail, snout at z = 0): snout, skull back, jaw tip
+			var flip := Basis.from_scale(Vector3(1, 1, -1))
+			var bind := Transform3D(flip, Vector3(0, 0, 2.9))
+			var sk_g := skel.global_transform
+			var pts := {"snout": [0, Vector3(0, 0.3, 0.6)], "skull": [0, Vector3(0, 0.5, 13.0)], "brow": [0, Vector3(0, 2.2, 6.0)],
+				"jawtip": [1, Vector3(0, -1.8, 1.2)], "jawpiv": [1, Vector3(0, -1.56, 14.65)]}
+			for k in pts:
+				var bi: int = pts[k][0]
+				var wp: Vector3 = sk_g * skel.get_bone_global_pose(bi) * bind * (pts[k][1] as Vector3)
+				if cam.is_position_behind(wp):
+					continue
+				var s2 := cam.unproject_position(wp)
+				rec[k + "x"] = snappedf(s2.x, 0.1)
+				rec[k + "y"] = snappedf(s2.y, 0.1)
+			var ln: Node3D = el2["node"]
+			var hsp := cam.unproject_position(ln.global_position)
+			rec["lx"] = snappedf(hsp.x, 0.1)
+			rec["ly"] = snappedf(hsp.y, 0.1)
+			rec["lyw"] = snappedf(ln.global_position.y, 0.01)
+			rec["shark"] = String(el2.get("shark", ""))
+			rec["lunge"] = snappedf(float(el2.get("lunge", 0.0)), 0.01)
+			if el2.has("jaw"):
+				rec["jaw"] = snappedf(float((el2["jaw"] as Node3D).rotation.x), 0.001)
+		for k in ["spawned", "coil", "down"]:
+			if st.has(k):
+				rec[k] = st[k]
 	if mode == "hole":
 		var hs2 := cam.unproject_position(flat(game.Z_HOLE))
 		rec["holex"] = snappedf(hs2.x, 0.1)
@@ -321,6 +494,10 @@ func cam_update(dt: float) -> void:
 		end_t = p2 if p2 > 0.0 else 6.0
 	if mode == "hole":
 		end_t = float(st["jump"]) + 3.0 if st.has("jump") else 40.0
+	if mode == "levi":
+		end_t = float(OS.get_environment("DUR")) if OS.get_environment("DUR") != "" else 18.0
+	if mode == "white":
+		end_t = float(st["launch2"]) + 2.8 if st.has("launch2") else 30.0
 	if mode == "boss" and st.has("dead"):
 		end_t = float(st["dead"]) + 3.2
 	if t > end_t:

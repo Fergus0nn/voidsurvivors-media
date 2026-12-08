@@ -1,0 +1,348 @@
+{
+ "fps": 60,
+ "takes": {
+  "levi": {
+   "frames": "/root/build/rec/out_levi/f%08d.png",
+   "log": "/root/build/rec/out_levi/levi_log.jsonl"
+  }
+ },
+ "segments": [
+  {
+   "name": "hook",
+   "take": "levi",
+   "dur": 2.6,
+   "map": [
+    [
+     0,
+     9.55
+    ],
+    [
+     2.6,
+     10.85
+    ]
+   ],
+   "fx": {
+    "xray": {
+     "t0": 0.85,
+     "t1": 2.6,
+     "scan": [
+      0.85,
+      1.5
+     ],
+     "hl": "jaw",
+     "badge": false
+    },
+    "tags": [
+     [
+      0.2,
+      2.6,
+      "hero",
+      "0 BONES",
+      "#5ff2ff"
+     ]
+    ],
+    "punch": [
+     [
+      0.0,
+      0.05
+     ]
+    ]
+   }
+  },
+  {
+   "name": "anatomy",
+   "take": "levi",
+   "dur": 6.8,
+   "map": [
+    [
+     0,
+     6.3
+    ],
+    [
+     6.8,
+     9.6
+    ]
+   ],
+   "fx": {
+    "xray": {
+     "t0": 0.0,
+     "t1": 6.8,
+     "count": [
+      2.5,
+      4.5
+     ],
+     "hl": [
+      [
+       0.3,
+       1.4,
+       "skull"
+      ],
+      [
+       1.4,
+       2.6,
+       "jaw"
+      ]
+     ]
+    },
+    "callouts": [
+     [
+      0.3,
+      2.0,
+      "skc",
+      "1 SKULL",
+      "#ffd23f",
+      "l",
+      760
+     ],
+     [
+      1.3,
+      2.7,
+      "jawtip",
+      "1 JAW",
+      "#ff6b6b",
+      "r",
+      860
+     ],
+     [
+      2.5,
+      6.6,
+      "b14",
+      "26 VERTEBRAE",
+      "#8fe9ff",
+      "l",
+      1260
+     ]
+    ]
+   }
+  },
+  {
+   "name": "dive",
+   "take": "levi",
+   "dur": 3.0,
+   "map": [
+    [
+     0,
+     12.0
+    ],
+    [
+     3.0,
+     16.2
+    ]
+   ],
+   "fx": {
+    "xray": {
+     "t0": 0.0,
+     "t1": 3.0,
+     "amt": 0.85
+    }
+   }
+  },
+  {
+   "name": "burst",
+   "take": "levi",
+   "dur": 3.2,
+   "map": [
+    [
+     0,
+     16.2
+    ],
+    [
+     0.6,
+     16.75
+    ],
+    [
+     2.2,
+     17.45
+    ],
+    [
+     3.2,
+     18.6
+    ]
+   ],
+   "fx": {
+    "flash": [
+     [
+      1.29,
+      150
+     ]
+    ],
+    "punch": [
+     [
+      1.29,
+      0.07
+     ]
+    ],
+    "shake": [
+     [
+      1.29,
+      18
+     ]
+    ],
+    "aberr": [
+     [
+      1.29,
+      1.9,
+      12
+     ]
+    ]
+   }
+  },
+  {
+   "name": "end",
+   "take": "levi",
+   "dur": 2.5,
+   "map": [
+    [
+     0,
+     18.6
+    ],
+    [
+     2.5,
+     20.0
+    ]
+   ],
+   "fx": {
+    "dim": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.4,
+      0.35
+     ]
+    ]
+   }
+  }
+ ],
+ "texts": [
+  {
+   "t0": 0.05,
+   "t1": 2.6,
+   "lines": [
+    [
+     "MY HERO: 0 BONES",
+     "#ffffff",
+     88
+    ],
+    [
+     "THIS BOSS: 28",
+     "#c07bff",
+     140
+    ]
+   ],
+   "y": 140
+  },
+  {
+   "t0": 2.6,
+   "t1": 6.9,
+   "lines": [
+    [
+     "A REAL",
+     "#ffffff",
+     100
+    ],
+    [
+     "SKELETON",
+     "#8fe9ff",
+     150
+    ]
+   ],
+   "y": 140
+  },
+  {
+   "t0": 7.0,
+   "t1": 9.4,
+   "lines": [
+    [
+     "EVERY JOINT",
+     "#ffffff",
+     100
+    ],
+    [
+     "BENDS",
+     "#ffd23f",
+     150
+    ]
+   ],
+   "y": 140
+  },
+  {
+   "t0": 9.45,
+   "t1": 12.4,
+   "lines": [
+    [
+     "IT HUNTS YOU",
+     "#ffffff",
+     100
+    ],
+    [
+     "FROM BELOW",
+     "#c07bff",
+     140
+    ]
+   ],
+   "y": 140
+  },
+  {
+   "t0": 12.9,
+   "t1": 15.6,
+   "lines": [
+    [
+     "AND BURSTS",
+     "#ffffff",
+     100
+    ],
+    [
+     "OUT",
+     "#ff6b6b",
+     170
+    ]
+   ],
+   "y": 140
+  }
+ ],
+ "stamps": [],
+ "kai": {
+  "voice": "/root/build/r29/voice/voice.json",
+  "lines": [
+   [
+    0.1,
+    "My hero has zero bones. This boss has twenty-eight.",
+    4
+   ],
+   [
+    3.5,
+    "A skull, a jaw that snaps, and twenty-six vertebrae.",
+    2
+   ],
+   [
+    7.0,
+    "Every joint bends, so it can wrap around you.",
+    2
+   ],
+   [
+    9.9,
+    "Then it dives under the floor...",
+    4
+   ],
+   [
+    12.9,
+    "...and bursts out, jaws first.",
+    3
+   ],
+   [
+    15.8,
+    "So, bones or shader?",
+    1
+   ]
+  ]
+ },
+ "pill": "HOW IT'S MADE",
+ "endcard": {
+  "t0": 15.6,
+  "a": "BONES",
+  "b": "SHADER",
+  "q": "YOUR PICK?"
+ }
+}

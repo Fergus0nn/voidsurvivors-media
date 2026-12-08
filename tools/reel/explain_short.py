@@ -20,7 +20,7 @@ Audio is added afterwards with clean_audio.py (game music + SFX + Kai's voice on
 """
 import bisect, json, math, os, random, subprocess, sys
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ANTON = "/usr/share/fonts/truetype/google-fonts/ofl/anton/Anton-Regular.ttf"
@@ -82,6 +82,13 @@ class Take:
                 self.log.append(json.loads(l))
             except ValueError:
                 pass                       # a log still being written ends with a partial line
+        for r in self.log:                 # skeleton bones (scene_rec.gd levi mode) -> b0x/b0y ... for callouts
+            for i, b in enumerate(r.get("bones", [])):
+                if b[0] > -9000:
+                    r["b%dx" % i], r["b%dy" % i] = b[0], b[1]
+            if "snoutx" in r and "skullx" in r:  # skull centre for callouts
+                r["skcx"] = r["snoutx"] * 0.6 + r["skullx"] * 0.4
+                r["skcy"] = r["snouty"] * 0.6 + r["skully"] * 0.4
         self.ts = [r["t"] for r in self.log]
         self.fs = [r["f"] for r in self.log]
         self.C = C
@@ -212,6 +219,22 @@ class Comp:
                 arr[:wipe_y] = oa[:wipe_y]
                 band = slice(wipe_y, min(H, wipe_y + 70))
             arr[band] = arr[band] * 1.2 + np.array([3.0, 14.0, 16.0])
+        xr = fx.get("xray")
+        xr_y = None
+        if xr and xr["t0"] <= u <= xr["t1"]:
+            k = min(1.0, (u - xr["t0"]) / 0.25, (xr["t1"] - u) / 0.25) * xr.get("amt", 1.0)
+            lum = arr.mean(axis=2, keepdims=True)
+            xarr = arr * 0.18 + lum * np.array([0.30, 0.52, 0.70]) + np.array([4.0, 10.0, 18.0])
+            if xr.get("scan"):
+                s0, s1 = xr["scan"]
+                xr_y = int(H * ease_in_out((u - s0) / (s1 - s0))) if u < s1 else H
+                if u < s0:
+                    xr_y = 0
+                m = np.zeros((H, 1, 1), np.float32)
+                m[:xr_y] = 1.0
+            else:
+                m = 1.0
+            arr = arr * (1 - k * m) + xarr * (k * m)
         if s.get("bg") and self.bd is not None:
             a_ = np.clip((arr.max(axis=2, keepdims=True) - 4.0) / 22.0, 0.0, 1.0)
             arr = arr + self.backdrop(T) * (1.0 - a_)
@@ -252,6 +275,11 @@ class Comp:
             self.draw_field(ov, r, u - fi[0], min(1.0, (u - fi[0]) / 0.35, (fi[1] - u) / 0.3))
         if wipe_y is not None:
             self.draw_scan(ov, wipe_y, fx["wipe"].get("color", "#7ff6ff"))
+        if xr and xr["t0"] <= u <= xr["t1"]:
+            k = min(1.0, (u - xr["t0"]) / 0.25, (xr["t1"] - u) / 0.25)
+            self.draw_skeleton(ov, r, xr, u, k, xr_y)
+            if xr_y is not None and 0 < xr_y < H:
+                self.draw_scan(ov, xr_y, "#8fe9ff")
         img = Image.alpha_composite(img, ov)
         # ---- camera-ish effects: punch + shake
         k = 1.0
@@ -289,6 +317,15 @@ class Comp:
         bb = fx.get("bossbar")
         if bb and bb[0] <= u <= bb[1] and "bhp" in r:
             self.draw_bossbar(ui, r, min(1.0, (u - bb[0]) / 0.3, (bb[1] - u) / 0.2), T)
+        if xr and xr["t0"] <= u <= xr["t1"] and xr.get("badge", True):
+            dB = ImageDraw.Draw(ui)
+            on = int(T * 3) % 2 == 0
+            dB.rounded_rectangle([60, 452, 330, 506], 26, fill=(6, 20, 32, 220), outline=(143, 233, 255, 255), width=3)
+            dB.ellipse([80, 470, 98, 488], fill=(255, 70, 70, 255 if on else 90))
+            dB.text((112, 479), "X-RAY VIEW", font=font(SYNC, 26), fill=(190, 240, 255, 255), anchor="lm")
+        sg = fx.get("speedgauge")
+        if sg and sg[0] <= u <= sg[1]:
+            self.draw_speedgauge(ui, r, min(1.0, (u - sg[0]) / 0.3, (sg[1] - u) / 0.25), T, sg[2] if len(sg) > 2 else 1300.0)
         tg_ = fx.get("timegauge")
         if tg_ and tg_[0] <= u <= tg_[1]:
             self.draw_timegauge(ui, r, min(1.0, (u - tg_[0]) / 0.3, (tg_[1] - u) / 0.25), T)
@@ -358,6 +395,79 @@ class Comp:
             off = int(T * (10 + 14 * i)) % 600
             out += st[600 - off:600 - off + self.H] * (0.75 + 0.25 * math.sin(T * (2.1 + i)))
         return out
+
+    def draw_skeleton(self, ov, r, xr, u, a, ycut=None):
+        """X-ray skeleton from logged bone screen positions: skull outline, jaw, spine with vertebrae (+ optional count-up)."""
+        bones = r.get("bones")
+        if not bones:
+            return
+        lay = Image.new("RGBA", ov.size, (0, 0, 0, 0))
+        d = ImageDraw.Draw(lay)
+        col = (215, 245, 255, int(255 * a))
+        hot = hexc(xr.get("hot", "#ffd23f"), int(255 * a))
+        spine = ([[r["skullx"], r["skully"]]] if "skullx" in r else [bones[0]]) + bones[2:]
+        n_show = len(spine)
+        if xr.get("count"):
+            c0, c1 = xr["count"]
+            n_show = 1 + int(max(0.0, min(1.0, (u - c0) / (c1 - c0))) * (len(spine) - 1) + 0.0001)
+        ok = lambda b: b[0] > -9000 and -400 < b[0] < self.W + 400 and -400 < b[1] < self.H + 400
+        for i in range(1, n_show):
+            p0, p1 = spine[i - 1], spine[i]
+            if ok(p0) and ok(p1):
+                d.line([tuple(p0), tuple(p1)], fill=col, width=7)
+        for i in range(1, n_show):
+            b = spine[i]
+            if not ok(b):
+                continue
+            rr = 15 - 9 * i / len(spine)
+            # rib-like spikes across the spine
+            pa = spine[i - 1] if ok(spine[i - 1]) else b
+            dx, dy = b[0] - pa[0], b[1] - pa[1]
+            ln = math.hypot(dx, dy) or 1.0
+            nx, ny = -dy / ln, dx / ln
+            sl = rr * 2.2
+            d.line([(b[0] - nx * sl, b[1] - ny * sl), (b[0] + nx * sl, b[1] + ny * sl)], fill=col, width=4)
+            fresh = xr.get("count") and i == n_show - 1 and u < xr["count"][1] + 0.05
+            d.ellipse([b[0] - rr, b[1] - rr, b[0] + rr, b[1] + rr], fill=(10, 20, 30, int(200 * a)), outline=hot if fresh else col, width=4)
+        # skull + jaw: outline built along the snout -> skull-back axis (top-down camera)
+        g = lambda k: (r[k + "x"], r[k + "y"]) if k + "x" in r else None
+        sn, sk, jt = g("snout"), g("skull"), g("jawtip")
+        hl = xr.get("hl", "")
+        if isinstance(hl, list):
+            hl = next((h[2] for h in hl if h[0] <= u <= h[1]), "")
+        if sn and sk:
+            ax_, ay_ = sk[0] - sn[0], sk[1] - sn[1]
+            L = math.hypot(ax_, ay_) or 1.0
+            ux, uy = ax_ / L, ay_ / L
+            nx, ny = -uy, ux
+            P = lambda s_, w_: (sn[0] + ux * L * s_ + nx * L * w_, sn[1] + uy * L * s_ + ny * L * w_)
+            prof = [(0.0, 0.07), (0.12, 0.15), (0.32, 0.22), (0.55, 0.2), (0.8, 0.17), (1.0, 0.1)]
+            outline = [P(s_, w_) for s_, w_ in prof] + [P(s_, -w_) for s_, w_ in reversed(prof)]
+            c2 = hot if hl == "skull" else col
+            d.polygon(outline, fill=(170, 230, 255, int(45 * a)), outline=c2, width=6)
+            for sd in (1, -1):
+                ex, ey = P(0.36, 0.11 * sd)
+                er = max(8.0, L * 0.07)
+                d.ellipse([ex - er, ey - er, ex + er, ey + er], fill=(5, 12, 22, int(230 * a)), outline=c2, width=5)
+            for i in range(1, 5):              # teeth along the snout
+                tx, ty = P(0.04 + i * 0.045, 0.0)
+                d.line([P(0.04 + i * 0.045, 0.09), P(0.04 + i * 0.045, -0.09)], fill=c2, width=3)
+            if jt:
+                c3 = hot if hl == "jaw" else col
+                for sd in (1, -1):
+                    d.line([P(0.9, 0.12 * sd), jt], fill=c3, width=7)
+        if ycut is not None:
+            cut = Image.new("L", ov.size, 0)
+            ImageDraw.Draw(cut).rectangle([0, 0, self.W, ycut], fill=255)
+            lay.putalpha(ImageChops.multiply(lay.getchannel("A"), cut))
+        ov.alpha_composite(glow(lay, 10, 1.8))
+        ov.alpha_composite(lay)
+        cn = xr.get("count")
+        if cn and cn[0] <= u:
+            last = spine[n_show - 1]
+            if ok(last) and n_show > 1:
+                dd = ImageDraw.Draw(ov)
+                dd.text((last[0] + 22, last[1] - 30), str(n_show - 1), font=font(CHAKRA, 54), fill=hot, anchor="lm", stroke_width=5, stroke_fill=(0, 0, 0, int(255 * a)))
 
     def draw_scan(self, ov, y, colr):
         """Bright scan line of a wipe between two passes."""
@@ -541,6 +651,38 @@ class Comp:
             y = min(max(top[1], 480), self.H - 420)
             dl.rounded_rectangle([x - tw / 2 - 22, y - 30, x + tw / 2 + 22, y + 30], 28, fill=(10, 4, 24, int(215 * a)), outline=c, width=3)
             dl.text((x, y), label, font=f, fill=c, anchor="mm")
+
+    def draw_speedgauge(self, ui, r, a, T, vmax):
+        """Speed dial in km/s (HUD units: 1 game unit/s = 30 km/s), with the multiple of normal flight speed."""
+        W = self.W
+        cx, cy, R = W / 2, 1470, 205
+        v = max(0.0, float(r.get("kms", 0)))
+        k = min(1.0, v / vmax)
+        lay = Image.new("RGBA", ui.size, (0, 0, 0, 0))
+        d = ImageDraw.Draw(lay)
+        d.rounded_rectangle([cx - R - 46, cy - R - 40, cx + R + 46, cy + 96], 44, fill=(6, 8, 22, int(175 * a)))
+        a0, a1 = 180, 360
+        d.arc([cx - R, cy - R, cx + R, cy + R], a0, a1, fill=(255, 255, 255, int(55 * a)), width=26)
+        segs = 48
+        for i in range(int(segs * k)):
+            kk = i / segs
+            col = (int(lerp(150, 255, kk)), int(lerp(220, 255, kk)), 255, int(255 * a))
+            s0 = a0 + (a1 - a0) * i / segs
+            d.arc([cx - R, cy - R, cx + R, cy + R], s0, s0 + (a1 - a0) / segs * 0.8, fill=col, width=26)
+        ang = math.radians(a0 + (a1 - a0) * k)
+        d.line([(cx, cy), (cx + math.cos(ang) * (R - 20), cy + math.sin(ang) * (R - 20))], fill=(255, 255, 255, int(255 * a)), width=8)
+        d.ellipse([cx - 16, cy - 16, cx + 16, cy + 16], fill=(255, 255, 255, int(255 * a)))
+        ui.alpha_composite(glow(lay, 9, 1.0 + 1.5 * k))
+        ui.alpha_composite(lay)
+        t2 = Image.new("RGBA", ui.size, (0, 0, 0, 0))
+        dt = ImageDraw.Draw(t2)
+        mult = v / 315.0
+        hot = mult > 2.5
+        col = ((255, 255, 255, int(255 * a)) if int(T * 8) % 2 == 0 else (150, 230, 255, int(255 * a))) if hot else (255, 255, 255, int(255 * a))
+        stroke_text(dt, (cx, cy - 70), f"{int(round(v)):,} KM/S", font(CHAKRA, 92), col, 6)
+        dt.text((cx, cy + 30), "SPEED", font=font(SYNC, 27), fill=(200, 235, 255, int(235 * a)), anchor="mm")
+        dt.text((cx, cy + 70), f"\u00d7{mult:.1f} NORMAL", font=font(CHAKRA, 40), fill=(255, 255, 255, int(220 * a)), anchor="mm")
+        ui.alpha_composite(t2)
 
     def draw_timegauge(self, ui, r, a, T):
         """Time speed dial: x1.0 (full) -> x0.5 near the black hole (r["warp"])."""
