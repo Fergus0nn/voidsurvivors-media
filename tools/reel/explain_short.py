@@ -246,7 +246,7 @@ class Comp:
             self.draw_path(ov, take, cam, g, pa, u)
         for rg in fx.get("rings", []):
             if rg[0] <= u <= rg[1]:
-                self.draw_ring(ov, take, cam, rg, u - rg[0], min(1.0, (u - rg[0]) / 0.35, (rg[1] - u) / 0.3))
+                self.draw_ring(ov, take, cam, rg, u - rg[0], min(1.0, (u - rg[0]) / 0.35, (rg[1] - u) / 0.3), r)
         fi = fx.get("field")
         if fi and fi[0] <= u <= fi[1]:
             self.draw_field(ov, r, u - fi[0], min(1.0, (u - fi[0]) / 0.35, (fi[1] - u) / 0.3))
@@ -308,6 +308,9 @@ class Comp:
         self.draw_stamps(ui, T)
         if fx.get("rewind"):
             self.rewind_badge(ui, T)
+        ff = fx.get("ffwd")
+        if ff and ff[0] <= u <= ff[1]:
+            self.ffwd_badge(ui, T, ff[2] if len(ff) > 2 else "FAST FORWARD")
         self.draw_end(ui, img, T)
         self.draw_kai(ui, T)
         self.draw_top(ui, T)
@@ -504,7 +507,7 @@ class Comp:
         ui.alpha_composite(glow(lay, 12, 1.2))
         ui.alpha_composite(lay)
 
-    def draw_ring(self, ov, take, cam, rg, el, a):
+    def draw_ring(self, ov, take, cam, rg, el, a, r=None):
         """Dashed circle on the flight plane (world x/z, radius R) with a label pill at its top."""
         t0, t1, cx, cz, R, colr = rg[:6]
         label = rg[6] if len(rg) > 6 else ""
@@ -521,11 +524,21 @@ class Comp:
         ov.alpha_composite(glow(lay, 9, 1.5))
         ov.alpha_composite(lay)
         if label:
-            top = min(pts, key=lambda q: q[1] if 0 < q[0] < self.W else 1e9)
-            x, y = min(max(top[0], 200), self.W - 200), max(top[1], 480)
+            at = rg[7] if len(rg) > 7 else "top"
+            if at == "hero" and r is not None:  # visible ring point nearest to the hero
+                vis = [q for q in pts if 60 < q[0] < self.W - 60 and 470 < q[1] < self.H - 470]
+                if not vis:
+                    return
+                top = min(vis, key=lambda q: (q[0] - r["hx"]) ** 2 + (q[1] - r["hy"]) ** 2)
+            elif isinstance(at, list):          # ring point nearest to a screen position
+                top = min(pts, key=lambda q: (q[0] - at[0]) ** 2 + (q[1] - at[1]) ** 2)
+            else:
+                top = min(pts, key=lambda q: q[1] if 0 < q[0] < self.W else 1e9)
             dl = ImageDraw.Draw(ov)
             f = font(SYNC, 30)
             tw = dl.textlength(label, font=f)
+            x = min(max(top[0], tw / 2 + 50), self.W - tw / 2 - 50)
+            y = min(max(top[1], 480), self.H - 420)
             dl.rounded_rectangle([x - tw / 2 - 22, y - 30, x + tw / 2 + 22, y + 30], 28, fill=(10, 4, 24, int(215 * a)), outline=c, width=3)
             dl.text((x, y), label, font=f, fill=c, anchor="mm")
 
@@ -803,6 +816,15 @@ class Comp:
             d.polygon([(70, 300), (110, 276), (110, 324)], fill=(255, 255, 255, 255))
             d.polygon([(110, 300), (150, 276), (150, 324)], fill=(255, 255, 255, 255))
         d.text((170, 300), "REWIND", font=font(SYNC, 46), fill=(255, 255, 255, 255), anchor="lm", stroke_width=4, stroke_fill=(0, 0, 0, 255))
+
+    def ffwd_badge(self, ui, T, label):
+        d = ImageDraw.Draw(ui)
+        x, y = 70, 478
+        on = int(T * 6) % 2 == 0
+        for k in range(2):
+            xx = x + k * 40
+            d.polygon([(xx, y - 24), (xx + 40, y), (xx, y + 24)], fill=(255, 255, 255, 255 if on else 150))
+        d.text((x + 100, y), label, font=font(SYNC, 40), fill=(255, 255, 255, 255), anchor="lm", stroke_width=4, stroke_fill=(0, 0, 0, 255))
 
     def draw_top(self, ui, T):
         d = ImageDraw.Draw(ui)

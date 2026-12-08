@@ -185,9 +185,9 @@ func drive_hole(t: float) -> void:
 		if not st.has("escape"):
 			st["escape"] = t
 		d = radial
-	if game.foes.size() < 9 and t > 0.4:
+	if game.foes.size() < 12 and t > 0.4 and not st.has("escape"):
 		var aa := randf() * TAU
-		game.spawn_enemy("stin", game.player.position + Vector3(cos(aa), 0, sin(aa)) * 12.0)
+		game.spawn_enemy("stin", game.player.position + Vector3(cos(aa), 0, sin(aa)) * 8.0)
 	var gt := float(game.t)
 	if st.has("gt_prev") and gt - float(st["gt_prev"]) > 1.0 and not st.has("jump"):
 		st["jump"] = t
@@ -258,7 +258,7 @@ func cam_update(dt: float) -> void:
 	if mode == "hole":
 		var Hc: Vector3 = flat(game.Z_HOLE)
 		var dd := p.distance_to(Hc)
-		want_f = p.lerp(Hc, 0.18)
+		want_f = p.lerp(Hc, 0.18 * clampf(20.0 / maxf(dd, 1.0), 0.0, 1.0))
 		want_z = clampf(0.55 + dd * 0.012, 0.68, 1.2)
 	if mode == "boss":
 		b = find_boss()
@@ -274,7 +274,7 @@ func cam_update(dt: float) -> void:
 		else:
 			want_f = p.lerp(H, 0.22 if t < 2.0 else 0.0)
 			want_z = 1.15
-	var s := clampf(dt * (5.0 if mode == "hero" else 2.4), 0.0, 1.0)
+	var s := clampf(dt * (5.0 if mode == "hero" or mode == "hole" else 2.4), 0.0, 1.0)
 	cam_focus = cam_focus.lerp(want_f, s)
 	cam_zoom = lerpf(cam_zoom, want_z, clampf(dt * 1.8, 0.0, 1.0))
 	var cam: Camera3D = game.camera
@@ -289,6 +289,8 @@ func cam_update(dt: float) -> void:
 		rec["holex"] = snappedf(hs2.x, 0.1)
 		rec["holey"] = snappedf(hs2.y, 0.1)
 		rec["debt"] = snappedf(float(game.hole_debt), 0.01)
+		rec["hwx"] = snappedf(float(game.Z_HOLE.x), 0.01)
+		rec["hwz"] = snappedf(float(game.Z_HOLE.z), 0.01)
 		rec["dist"] = snappedf(float(st.get("dist", 0.0)), 0.01)
 		for k in ["orbit", "escape", "jump", "jump_s"]:
 			if st.has(k):

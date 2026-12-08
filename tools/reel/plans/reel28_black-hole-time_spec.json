@@ -1,0 +1,347 @@
+{
+ "fps": 60,
+ "takes": {
+  "hole": {
+   "frames": "/root/build/rec/out_hole/f%08d.png",
+   "log": "/root/build/rec/out_hole/hole_log.jsonl"
+  }
+ },
+ "segments": [
+  {
+   "name": "hook",
+   "take": "hole",
+   "dur": 2.4,
+   "map": [
+    [
+     0,
+     7.0
+    ],
+    [
+     2.4,
+     9.4
+    ]
+   ],
+   "fx": {
+    "dualclock": [
+     0.15,
+     2.4
+    ],
+    "zoom": [
+     [
+      0,
+      1.08
+     ],
+     [
+      2.4,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "name": "rewind",
+   "take": "hole",
+   "dur": 0.5,
+   "map": [
+    [
+     0,
+     9.4
+    ],
+    [
+     0.5,
+     0.6
+    ]
+   ],
+   "fx": {
+    "rewind": true,
+    "flash": [
+     [
+      0.0,
+      70
+     ]
+    ]
+   }
+  },
+  {
+   "name": "approach",
+   "take": "hole",
+   "dur": 3.4,
+   "map": [
+    [
+     0,
+     0.6
+    ],
+    [
+     3.4,
+     4.0
+    ]
+   ],
+   "fx": {
+    "timegauge": [
+     0.2,
+     3.4
+    ],
+    "rings": [
+     [
+      0.1,
+      2.2,
+      183.7096,
+      158.164,
+      30.0,
+      "#b48cff",
+      "TIME SLOWS DOWN",
+      "hero"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "orbit",
+   "take": "hole",
+   "dur": 4.2,
+   "map": [
+    [
+     0,
+     4.0
+    ],
+    [
+     2.0,
+     6.0
+    ],
+    [
+     3.0,
+     10.0
+    ],
+    [
+     4.2,
+     11.2
+    ]
+   ],
+   "fx": {
+    "dualclock": [
+     0.0,
+     4.2
+    ],
+    "ffwd": [
+     2.0,
+     3.0,
+     "FAST FORWARD ×4"
+    ]
+   }
+  },
+  {
+   "name": "escape",
+   "take": "hole",
+   "dur": 3.7,
+   "map": [
+    [
+     0,
+     11.2
+    ],
+    [
+     3.7,
+     14.9
+    ]
+   ],
+   "fx": {
+    "dualclock": [
+     0.0,
+     3.7
+    ],
+    "flash": [
+     [
+      1.33,
+      120
+     ]
+    ],
+    "punch": [
+     [
+      1.33,
+      0.06
+     ]
+    ],
+    "shake": [
+     [
+      1.33,
+      14
+     ]
+    ],
+    "aberr": [
+     [
+      1.33,
+      1.8,
+      10
+     ]
+    ]
+   }
+  },
+  {
+   "name": "end",
+   "take": "hole",
+   "dur": 2.5,
+   "map": [
+    [
+     0,
+     14.9
+    ],
+    [
+     0.6,
+     15.5
+    ],
+    [
+     2.5,
+     15.5
+    ]
+   ],
+   "fx": {
+    "dim": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.4,
+      0.35
+     ]
+    ]
+   }
+  }
+ ],
+ "texts": [
+  {
+   "t0": 0.05,
+   "t1": 2.4,
+   "lines": [
+    [
+     "BLACK HOLES",
+     "#ffffff",
+     100
+    ],
+    [
+     "SLOW DOWN TIME",
+     "#c9a6ff",
+     130
+    ]
+   ],
+   "y": 140
+  },
+  {
+   "t0": 2.95,
+   "t1": 6.3,
+   "lines": [
+    [
+     "THE CLOSER YOU GET",
+     "#ffffff",
+     92
+    ],
+    [
+     "THE SLOWER IT RUNS",
+     "#c9a6ff",
+     112
+    ]
+   ],
+   "y": 140
+  },
+  {
+   "t0": 6.3,
+   "t1": 10.5,
+   "lines": [
+    [
+     "BUT OUT THERE",
+     "#ffffff",
+     100
+    ],
+    [
+     "TIME KEEPS GOING",
+     "#ffd23f",
+     122
+    ]
+   ],
+   "y": 140
+  },
+  {
+   "t0": 10.5,
+   "t1": 11.83,
+   "lines": [
+    [
+     "NOW FLY",
+     "#ffffff",
+     100
+    ],
+    [
+     "AWAY",
+     "#5ff2ff",
+     150
+    ]
+   ],
+   "y": 140
+  },
+  {
+   "t0": 11.83,
+   "t1": 14.15,
+   "lines": [
+    [
+     "TIME SLOWED DOWN",
+     "#ffffff",
+     92
+    ],
+    [
+     "FOR YOU",
+     "#c9a6ff",
+     140
+    ]
+   ],
+   "y": 140
+  }
+ ],
+ "stamps": [
+  {
+   "t0": 11.9,
+   "t1": 14.1,
+   "kind": "text",
+   "text": "+12 SECONDS",
+   "color": "#ffd23f",
+   "size": 130,
+   "sub": "PASSED OUT THERE",
+   "x": 540,
+   "y": 1010
+  }
+ ],
+ "kai": {
+  "voice": "/root/build/r28/voice/voice.json",
+  "lines": [
+   [
+    0.1,
+    "In my game, black holes slow down time.",
+    2
+   ],
+   [
+    2.95,
+    "The closer you fly, the slower everything runs.",
+    2
+   ],
+   [
+    6.3,
+    "But out there, the clock keeps running.",
+    4
+   ],
+   [
+    10.5,
+    "Fly away, and the clock jumps forward.",
+    3
+   ],
+   [
+    14.2,
+    "Would you fly in?",
+    1
+   ]
+  ]
+ },
+ "pill": "HOW IT WORKS  #2",
+ "endcard": {
+  "t0": 14.2,
+  "a": "YES",
+  "b": "NO",
+  "q": "WOULD YOU FLY IN?"
+ }
+}
