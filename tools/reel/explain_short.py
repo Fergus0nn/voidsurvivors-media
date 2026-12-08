@@ -323,6 +323,12 @@ class Comp:
             dB.rounded_rectangle([60, 452, 330, 506], 26, fill=(6, 20, 32, 220), outline=(143, 233, 255, 255), width=3)
             dB.ellipse([80, 470, 98, 488], fill=(255, 70, 70, 255 if on else 90))
             dB.text((112, 479), "X-RAY VIEW", font=font(SYNC, 26), fill=(190, 240, 255, 255), anchor="lm")
+        pt = fx.get("pulsetimer")
+        if pt and pt[0] <= u <= pt[1]:
+            self.draw_pulsetimer(ui, r, min(1.0, (u - pt[0]) / 0.3, (pt[1] - u) / 0.25), T, pt[2] if len(pt) > 2 else 6.5)
+        cn_ = fx.get("counter")
+        if cn_ and cn_[0] <= u <= cn_[1]:
+            self.draw_counter(ui, take, g, cn_, min(1.0, (u - cn_[0]) / 0.25, (cn_[1] - u) / 0.25), T)
         sg = fx.get("speedgauge")
         if sg and sg[0] <= u <= sg[1]:
             self.draw_speedgauge(ui, r, min(1.0, (u - sg[0]) / 0.3, (sg[1] - u) / 0.25), T, sg[2] if len(sg) > 2 else 1300.0)
@@ -651,6 +657,46 @@ class Comp:
             y = min(max(top[1], 480), self.H - 420)
             dl.rounded_rectangle([x - tw / 2 - 22, y - 30, x + tw / 2 + 22, y + 30], 28, fill=(10, 4, 24, int(215 * a)), outline=c, width=3)
             dl.text((x, y), label, font=f, fill=c, anchor="mm")
+
+    def draw_pulsetimer(self, ui, r, a, T, period):
+        """Countdown ring to the next magnetar pulse (r["mt"] seconds left); flashes PULSE! while the wave runs."""
+        cx, cy, R = self.W / 2, 1470, 150
+        left = max(0.0, float(r.get("mt", period)))
+        live = float(r.get("mprog", -1.0)) >= 0.0
+        k = 1.0 - min(1.0, left / period)
+        lay = Image.new("RGBA", ui.size, (0, 0, 0, 0))
+        d = ImageDraw.Draw(lay)
+        d.ellipse([cx - R - 34, cy - R - 34, cx + R + 34, cy + R + 34], fill=(6, 12, 26, int(190 * a)))
+        d.arc([cx - R, cy - R, cx + R, cy + R], 0, 360, fill=(255, 255, 255, int(45 * a)), width=22)
+        col = (143, 233, 255, int(255 * a))
+        if live:
+            col = (255, 255, 255, int(255 * a))
+            d.arc([cx - R, cy - R, cx + R, cy + R], 0, 360, fill=col, width=22)
+        elif k > 0.002:
+            d.arc([cx - R, cy - R, cx + R, cy + R], -90, -90 + 360 * k, fill=col, width=22)
+        ui.alpha_composite(glow(lay, 10, 1.2 + (1.5 if live else 0.0)))
+        ui.alpha_composite(lay)
+        d2 = ImageDraw.Draw(ui)
+        if live:
+            stroke_text(d2, (cx, cy - 6), "PULSE!", font(ANTON, 96), (255, 255, 255, int(255 * a)), 6)
+        else:
+            stroke_text(d2, (cx, cy - 22), f"{left:.1f}s", font(CHAKRA, 92), (220, 245, 255, int(255 * a)), 6)
+            d2.text((cx, cy + 52), "NEXT PULSE", font=font(SYNC, 24), fill=(160, 220, 255, int(235 * a)), anchor="mm")
+
+    def draw_counter(self, ui, take, g, cn, a, T):
+        """Big live number from the log (e.g. enemies alive) with a label; drops flash red."""
+        key, label = cn[2], cn[3]
+        y = cn[4] if len(cn) > 4 else 640
+        r = take.rec(g)
+        v = int(r.get(key, 0))
+        r0 = take.rec(g - 0.25)
+        drop = v < int(r0.get(key, v))
+        d = ImageDraw.Draw(ui)
+        cx = self.W / 2
+        d.rounded_rectangle([cx - 250, y - 86, cx + 250, y + 86], 30, fill=(10, 6, 24, int(205 * a)), outline=(255, 90, 110, int(255 * a)) if drop else (190, 170, 255, int(255 * a)), width=4)
+        col = (255, 90, 110, int(255 * a)) if drop else (255, 255, 255, int(255 * a))
+        stroke_text(d, (cx - 70, y), str(v), font(CHAKRA, 130), col, 6)
+        d.text((cx + 40, y), label, font=font(SYNC, 30), fill=(220, 210, 255, int(240 * a)), anchor="lm")
 
     def draw_speedgauge(self, ui, r, a, T, vmax):
         """Speed dial in km/s (HUD units: 1 game unit/s = 30 km/s), with the multiple of normal flight speed."""

@@ -14,6 +14,6 @@ EOC
 cd $P
 export VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/lvp_icd.json
 xvfb-run -a -s "-screen 0 ${W}x${H}x24" /root/build/godot/Godot_v4.7.2-stable_linux.x86_64 --path . --rendering-driver vulkan \
-  --write-movie $OUT/f.png --fixed-fps $FPS --script /root/build/rec/turntable.gd -- $OUT $TAG ufon $PASS $T0 $T1 $MOT > $OUT/godot.log 2>&1 || true
+  --write-movie $OUT/f.png --fixed-fps $FPS --script /root/build/rec/turntable.gd -- $OUT $TAG ${MODEL:-ufon} $PASS $T0 $T1 $MOT > $OUT/godot.log 2>&1 || true
 rm -f $P/override.cfg
 ls $OUT/*.png | wc -l

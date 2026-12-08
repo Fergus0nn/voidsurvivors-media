@@ -106,6 +106,28 @@ func setup() -> void:
 			game.spawn_enemy("stin", c0 + Vector3(cos(aa), 0, sin(aa)) * 9.0)
 		st["c0"] = c0
 		cam_zoom = st["zoom"]
+	if mode == "worm":
+		var Aw: Vector3 = flat(game.Z_PORTAL_A)
+		var wd3 := Vector3(0, 0, 1)
+		if OS.get_environment("HDIR") != "":
+			var hd3 := OS.get_environment("HDIR").split(",")
+			wd3 = Vector3(float(hd3[0]), 0, float(hd3[1])).normalized()
+		game.player.position = Aw + wd3 * 26.0
+		game.velocity = Vector3.ZERO
+		st["wd"] = wd3
+		cam_zoom = float(OS.get_environment("ZOOM")) if OS.get_environment("ZOOM") != "" else 0.95
+		for i in 10:
+			var a5 := TAU * float(i) / 10.0
+			game.spawn_enemy("stin", Aw + wd3 * 26.0 + Vector3(cos(a5), 0, sin(a5)) * randf_range(9.0, 14.0))
+	if mode == "ship":
+		var c1 := Vector3.ZERO
+		if OS.get_environment("C0") != "":
+			var cc1 := OS.get_environment("C0").split(",")
+			c1 = Vector3(float(cc1[0]), 0, float(cc1[1]))
+		game.player.position = c1
+		game.velocity = Vector3.ZERO
+		st["c0"] = c1
+		cam_zoom = float(OS.get_environment("ZOOM")) if OS.get_environment("ZOOM") != "" else 1.3
 	if mode == "mag":
 		var Mc: Vector3 = flat(game.Z_MAGNETAR)
 		var mdir := Vector3(0, 0, 1)
@@ -167,7 +189,11 @@ func find_boss() -> Dictionary:
 	return {}
 
 func drive(t: float) -> void:
-	if mode == "mag":
+	if mode == "worm":
+		drive_worm(t)
+	elif mode == "ship":
+		drive_ship(t)
+	elif mode == "mag":
 		drive_mag(t)
 	elif mode == "white":
 		drive_white(t)
@@ -191,6 +217,67 @@ func drive(t: float) -> void:
 				(st["dash_done"] as Array).append(d)
 				game.try_dash()
 				st["dash_at"] = t
+
+## Wormholes: fly into A (teleport to B), fly on, turn around, fly back into B (teleport to A).
+func drive_worm(t: float) -> void:
+	var p: Vector3 = flat(game.player.position)
+	var A: Vector3 = flat(game.Z_PORTAL_A)
+	var B: Vector3 = flat(game.Z_PORTAL_B)
+	if st.has("p_prev") and p.distance_to(st["p_prev"]) > 40.0:
+		var n := int(st.get("jumps", 0)) + 1
+		st["jumps"] = n
+		st["jump%d" % n] = t
+		st["snap"] = true
+	st["p_prev"] = p
+	var n2 := int(st.get("jumps", 0))
+	var d := Vector3.ZERO
+	if n2 == 0:
+		d = A - p
+	elif n2 == 1:
+		var since := t - float(st["jump1"])
+		if since < 1.4:
+			d = Vector3(1, 0, 0.2)
+		elif since < 2.2:
+			d = Vector3(0, 0, 1)
+		else:
+			d = B - p
+	game.test_input = d.normalized() if d.length() > 0.01 else Vector3.ZERO
+	if game.foes.size() < 12 and t > 0.4 and n2 == 0:
+		var aa := randf() * TAU
+		game.spawn_enemy("stin", p + Vector3(cos(aa), 0, sin(aa)) * 12.0)
+
+## Mothership boss: jump the clock to minute 15 so the boss rotation picks the ship, spawn it, let it hunt the hero.
+func find_ship() -> Variant:
+	for e in game.foes:
+		if typeof(e) == TYPE_DICTIONARY and String(e.get("kind", "")) == "boss" and String(e.get("variant", "")) == "lod":
+			return e
+	return null
+
+func drive_ship(t: float) -> void:
+	var c0: Vector3 = st["c0"]
+	if not st.has("spawned") and t > 0.3:
+		st["spawned"] = t
+		game.t = 900.0
+		game.boss_spawn()
+	var e = find_ship()
+	if e != null:
+		e["hp"] = maxf(float(e["hp"]), float(e["max_hp"]) * 0.9)
+		e["spec_t"] = maxf(float(e.get("spec_t", 11.0)), 30.0)     # specials only when the script says so
+		var spec := String(e.get("spec", ""))
+		if spec != "" and not st.has("spec_" + spec):
+			st["spec_" + spec] = t
+		var k1 := p1 if p1 > 0.0 else 6.0
+		var k2 := p2 if p2 > 0.0 else 14.0
+		if t >= k1 and not st.has("forced1") and spec == "":
+			st["forced1"] = t
+			game.ship_special_start(e, "kryt")
+		if t >= k2 and not st.has("forced2") and spec == "":
+			st["forced2"] = t
+			game.ship_special_start(e, "skok")
+	var p: Vector3 = flat(game.player.position)
+	var want := c0 + Vector3(cos(t * 0.45), 0, sin(t * 0.45)) * 5.0
+	var d := want - p
+	game.test_input = d.normalized() * clampf(d.length() / 3.0, 0.0, 1.0) if d.length() > 0.4 else Vector3.ZERO
 
 ## Magnetar: circle it at ~20 among a crowd while its pulses blast the enemies away; at p1 s dive into the core (shock).
 func drive_mag(t: float) -> void:
@@ -217,9 +304,15 @@ func drive_mag(t: float) -> void:
 		st["pulse%d" % n] = t
 	st["mp_prev"] = mp
 	game.test_input = d.normalized() if d.length() > 0.01 else Vector3.ZERO
-	if game.foes.size() < 26 and t > 0.3:
+	var lastp := 0.0
+	for k2 in ["pulse1", "pulse2", "pulse3"]:
+		if st.has(k2):
+			lastp = float(st[k2])
+	var quiet := lastp > 0.0 and t - lastp < 2.6
+	if game.foes.size() < 26 and t > 0.3 and not quiet and t - float(st.get("spawn_t", 0.0)) > 0.12:
+		st["spawn_t"] = t
 		var aa := randf() * TAU
-		game.spawn_enemy("stin", M + Vector3(cos(aa), 0, sin(aa)) * randf_range(16.0, 32.0))
+		game.spawn_enemy("stin", M + Vector3(cos(aa), 0, sin(aa)) * randf_range(30.0, 44.0))
 	st["dist"] = r
 
 ## White hole: fly into its centre against the push, get fired out (velocity 42, max slingshot), come back for a second shot.
@@ -404,6 +497,19 @@ func cam_update(dt: float) -> void:
 	if mode == "hero":
 		want_f = p
 		want_z = st["zoom"]
+	if mode == "worm":
+		want_f = p
+		want_z = cam_zoom
+		if st.get("snap", false):
+			st["snap"] = false
+			cam_focus = p
+	if mode == "ship":
+		var es = find_ship()
+		want_f = p
+		if es != null:
+			var sp_: Vector3 = flat((es["node"] as Node3D).position)
+			want_f = p.lerp(sp_, 0.35 if p.distance_to(sp_) < 50.0 else 0.0)
+		want_z = cam_zoom
 	if mode == "mag":
 		want_f = p.lerp(flat(game.Z_MAGNETAR), 0.5)
 		want_z = cam_zoom
@@ -448,6 +554,34 @@ func cam_update(dt: float) -> void:
 	var rec := {"f": frame, "t": snappedf(t, 0.0001), "px": p.x, "pz": p.z, "hx": snappedf(pp.x, 0.1), "hy": snappedf(pp.y, 0.1),
 		"cfx": cam_focus.x, "cfz": cam_focus.z, "cz": cam_zoom, "gt": snappedf(game.t, 0.01), "warp": snappedf(game.hole_warp, 0.001),
 		"future": game.future_on, "foes": game.foes.size(), "ts": Engine.time_scale}
+	if mode == "worm":
+		var sa := cam.unproject_position(flat(game.Z_PORTAL_A) + Vector3(0, 2.6, 0))
+		var sb := cam.unproject_position(flat(game.Z_PORTAL_B) + Vector3(0, 2.6, 0))
+		rec["ax"] = snappedf(sa.x, 0.1)
+		rec["ay"] = snappedf(sa.y, 0.1)
+		rec["bx"] = snappedf(sb.x, 0.1)
+		rec["by"] = snappedf(sb.y, 0.1)
+		rec["awx"] = snappedf(float(game.Z_PORTAL_A.x), 0.01)
+		rec["awz"] = snappedf(float(game.Z_PORTAL_A.z), 0.01)
+		rec["bwx"] = snappedf(float(game.Z_PORTAL_B.x), 0.01)
+		rec["bwz"] = snappedf(float(game.Z_PORTAL_B.z), 0.01)
+		rec["ab"] = snappedf(flat(game.Z_PORTAL_A).distance_to(flat(game.Z_PORTAL_B)), 0.1)
+		for k in ["jump1", "jump2"]:
+			if st.has(k):
+				rec[k] = st[k]
+	if mode == "ship":
+		var es2 = find_ship()
+		if es2 != null:
+			var sn: Node3D = es2["node"]
+			var ss := cam.unproject_position(sn.global_position)
+			rec["sx"] = snappedf(ss.x, 0.1)
+			rec["sy"] = snappedf(ss.y, 0.1)
+			rec["spec"] = String(es2.get("spec", ""))
+			rec["cloak"] = snappedf(float(es2.get("cloak", 0.0)), 0.01)
+			rec["phase_s"] = int(es2.get("phase", 1))
+		for k in st:
+			if String(k).begins_with("spec_") or k == "spawned":
+				rec[k] = st[k]
 	if mode == "mag":
 		var ms := cam.unproject_position(flat(game.Z_MAGNETAR))
 		rec["mx"] = snappedf(ms.x, 0.1)
@@ -558,6 +692,10 @@ func cam_update(dt: float) -> void:
 		end_t = float(st["launch2"]) + 2.8 if st.has("launch2") else 30.0
 	if mode == "mag":
 		end_t = float(st["shock"]) + 2.5 if st.has("shock") else 30.0
+	if mode == "ship":
+		end_t = float(OS.get_environment("DUR")) if OS.get_environment("DUR") != "" else 20.0
+	if mode == "worm":
+		end_t = float(st["jump2"]) + 2.6 if st.has("jump2") else 30.0
 	if mode == "boss" and st.has("dead"):
 		end_t = float(st["dead"]) + 3.2
 	if t > end_t:

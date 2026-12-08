@@ -57,7 +57,7 @@ void fragment(){
 	METALLIC = 0.0;
 	NORMAL_MAP = texture(normal_tex, UV).rgb;
 	float fres = pow(1.0 - clamp(abs(dot(NORMAL, VIEW)), 0.0, 1.0), 3.0);
-	EMISSION = rim_color * fres * 0.22;
+	EMISSION = vec3(0.33, 0.95, 0.92) * fres * 0.22;
 }
 """,
 "color": """
@@ -95,7 +95,7 @@ func _initialize() -> void:
 	if a.size() > 6: motion = a[6]
 	clock = t0
 	w0 = (SPIN - W1 * (DEC_B - DEC_A) * 0.5) / (DEC_A + (DEC_B - DEC_A) * 0.5)
-	var mod = load("res://scripts/ufon.gd")
+	var mod = load("res://scripts/ufon.gd")  # (lod: see setup_lod)
 	H = mod.HEIGHT
 	var world := Node3D.new()
 	root.add_child(world)
@@ -170,6 +170,9 @@ func _initialize() -> void:
 	world.add_child(pivot)
 	holder = Node3D.new()
 	pivot.add_child(holder)
+	if model_name == "lod":
+		setup_lod(world, cm, tm, disc)
+		return
 	var model: Node3D = (load(mod.DIR + mod.FILE) as PackedScene).instantiate()
 	var meshes := model.find_children("*", "MeshInstance3D", true, false)
 	mesh_i = meshes[0] as MeshInstance3D
@@ -197,6 +200,56 @@ func _initialize() -> void:
 		disc.visible = false
 	logf = FileAccess.open(out + "/" + tag + "_log.jsonl", FileAccess.WRITE)
 	print("INFO pass ", pass_name, " t0 ", t0, " t1 ", t1, " w0 ", w0, " scale ", sc)
+
+var lod_deco := {}
+const LOD_ANCHORS := {"nose": Vector3(0.0, 0.05, 0.94), "wingl": Vector3(1.0, -0.2, -0.48), "wingr": Vector3(-1.0, -0.2, -0.46),
+	"engine": Vector3(0.0, 0.12, -0.92), "cockpit": Vector3(0.0, 0.18, 0.25), "top": Vector3(0.0, 0.2, 0.0)}
+
+## Mothership (lod_model.gd): wide flat ship, camera higher, bigger pedestal; instance uniforms drive the shader demos.
+func setup_lod(world: Node3D, cm: CylinderMesh, tm: TorusMesh, disc: MeshInstance3D) -> void:
+	var lm = load("res://scripts/lod_model.gd")
+	cm.top_radius = 1.4
+	cm.bottom_radius = 1.5
+	tm.inner_radius = 1.43
+	tm.outer_radius = 1.5
+	var cpos := Vector3(0, 7.0, 10.0)
+	cam.transform = Transform3D(Basis.looking_at(Vector3(0, 1.1, 0) - cpos, Vector3.UP), cpos)
+	mesh_i = MeshInstance3D.new()
+	mesh_i.mesh = lm.mesh()
+	var code: String = lm.SHADER
+	if pass_name != "lit" and FRAG.has(pass_name):
+		code = code.substr(0, code.find("void fragment(){")) + FRAG[pass_name]
+	mat = Vfx.material("lod_tt_" + pass_name, code, lm.params())
+	mesh_i.material_override = mat
+	mesh_i.extra_cull_margin = 4.0
+	holder.add_child(mesh_i)
+	var sc := 1.6
+	mesh_i.scale = Vector3(sc, sc, sc)
+	mesh_i.set_instance_shader_parameter("seed", 0.3)
+	if pass_name == "lit" and OS.get_environment("LOD_DECO") == "1":
+		lod_deco = lm.add_deco(mesh_i)
+	if pass_name == "wire":
+		root.debug_draw = Viewport.DEBUG_DRAW_WIREFRAME
+		disc.visible = false
+	logf = FileAccess.open(out + "/" + tag + "_log.jsonl", FileAccess.WRITE)
+	print("INFO lod pass ", pass_name, " t0 ", t0, " t1 ", t1)
+
+func lod_motion(t: float) -> Dictionary:
+	var thr := ramp(t, 8.0, 8.6) * (1.0 - ramp(t, 10.0, 10.6))
+	var clk := ramp(t, 10.8, 11.8) * (1.0 - ramp(t, 12.3, 13.2))
+	var ph := ramp(t, 13.8, 14.2) * (1.0 - ramp(t, 14.4, 14.9))
+	var wr := ramp(t, 15.2, 15.8)
+	if motion != "demo":
+		thr = 0.0; clk = 0.0; ph = 0.0; wr = 0.0
+	mesh_i.set_instance_shader_parameter("thrust", thr)
+	mesh_i.set_instance_shader_parameter("cloak", clk)
+	mesh_i.set_instance_shader_parameter("phase", ph)
+	mesh_i.set_instance_shader_parameter("wreck", wr)
+	for n in lod_deco.get("thrust", []):
+		(n as GeometryInstance3D).set_instance_shader_parameter("power", thr)
+	for n in lod_deco.get("all", []):
+		(n as Node3D).visible = clk < 0.5 and ph < 0.5
+	return {"thrust": thr, "cloak": clk, "phase": ph, "wreck": wr}
 
 func ang_at(t: float) -> float:
 	var a := A0 + w0 * minf(t, DEC_A)
@@ -262,6 +315,19 @@ func _process(dt: float) -> bool:
 	clock += dt
 	frame += 1
 	pivot.rotation.y = deg_to_rad(ang_at(clock))
+	if model_name == "lod":
+		holder.position.y = 1.15 + sin(clock * 1.3) * 0.08
+		var st2 := lod_motion(clock)
+		var rec2 := {"f": frame, "t": snappedf(clock, 0.0001), "cfx": 0.0, "cfz": 0.0, "cz": 1.0, "ang": snappedf(ang_at(clock), 0.01)}
+		var xf2 := mesh_i.global_transform
+		for k in LOD_ANCHORS:
+			var s3 := cam.unproject_position(xf2 * (LOD_ANCHORS[k] as Vector3))
+			rec2[k + "x"] = snappedf(s3.x, 0.1)
+			rec2[k + "y"] = snappedf(s3.y, 0.1)
+		for k in st2:
+			rec2[k] = snappedf(float(st2[k]), 0.001)
+		logf.store_line(JSON.stringify(rec2))
+		return clock >= t1
 	holder.position.y = 0.5 + sin(clock * 1.6) * 0.07          # he never stands: always hovering
 	var st := apply_motion(clock)
 	var rec := {"f": frame, "t": snappedf(clock, 0.0001), "cfx": 0.0, "cfz": 0.0, "cz": 1.0, "ang": snappedf(ang_at(clock), 0.01)}
