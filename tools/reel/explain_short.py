@@ -77,9 +77,16 @@ class Take:
             except ValueError:
                 pass                       # a log still being written ends with a partial line
         self.ts = [r["t"] for r in self.log]
+        self.fs = [r["f"] for r in self.log]
         self.C = C
         self.W, self.H = W, H
         self.fpx = (H / 2) / math.tan(math.radians(d.get("fov", 34.0)) / 2)
+
+    def rec_f(self, fno):
+        """record by frame number (keeps the game's own slow motion, where t barely moves)"""
+        fno = int(round(fno))
+        i = bisect.bisect_left(self.fs, fno)
+        return self.log[min(max(i, 0), len(self.log) - 1)]
 
     def rec(self, g):
         i = bisect.bisect_left(self.ts, g)
@@ -93,7 +100,9 @@ class Take:
         return Image.open(self.pat % r["f"]).convert("RGB"), r
 
     def cam(self, r):
-        """Solve the game camera (focus x/z + zoom) from the planet's logged screen centre and radius."""
+        """Camera focus x/z + zoom: logged directly by scene_rec.gd, else solved from the planet's screen centre/radius."""
+        if "cfx" in r:
+            return r["cfx"], r["cfz"], r["cz"]
         D = self.fpx * 9.5 / max(r["sr"], 1e-3)
         e = (r["sy"] - self.H / 2) * D / (self.fpx * CA)
         fz = self.C[1] - e
@@ -135,7 +144,7 @@ class Comp:
         self.sp = spec
         self.W, self.H = W, H
         self.fps = spec.get("fps", 30)
-        self.takes = {k: Take(v, spec["C"], W, H) for k, v in spec["takes"].items()}
+        self.takes = {k: Take(v, spec.get("C", [0.0, 0.0]), W, H) for k, v in spec["takes"].items()}
         self.segs, t = [], 0.0
         for s in spec["segments"]:
             self.segs.append((t, t + s["dur"], s))
@@ -170,7 +179,12 @@ class Comp:
         u = T - a
         take = self.takes[s["take"]]
         g = interp(s["map"], u)
-        img, r = take.frame(g)
+        if s.get("by") == "frame":
+            r = take.rec_f(g)
+            img = Image.open(take.pat % r["f"]).convert("RGB")
+            g = r["t"]
+        else:
+            img, r = take.frame(g)
         fx = s.get("fx", {})
         cam = take.cam(r)
         W, H = self.W, self.H
@@ -178,6 +192,9 @@ class Comp:
         arr = np.asarray(img).astype(np.float32)
         if fx.get("rewind"):
             arr = self.vhs(arr, T)
+        gl = fx.get("glitch")
+        if gl and gl[0] <= u <= gl[1]:
+            arr = self.glitch(arr, T, gl[2] if len(gl) > 2 else 1.0)
         ab = 0.0
         for t0, t1, px in fx.get("aberr", []):
             if t0 <= u <= t1:
@@ -239,6 +256,15 @@ class Comp:
         ga = fx.get("gauge")
         if ga and ga[0] <= u <= ga[1]:
             self.draw_gauge(ui, r, min(1.0, (u - ga[0]) / 0.3), T)
+        bb = fx.get("bossbar")
+        if bb and bb[0] <= u <= bb[1] and "bhp" in r:
+            self.draw_bossbar(ui, r, min(1.0, (u - bb[0]) / 0.3, (bb[1] - u) / 0.2), T)
+        ck = fx.get("clock")
+        if ck and ck[0] <= u <= ck[1]:
+            self.draw_clock(ui, take, g, u - ck[0], min(1.0, (u - ck[0]) / 0.25, (ck[1] - u) / 0.25))
+        for tg in fx.get("tags", []):
+            if tg[0] <= u <= tg[1]:
+                self.draw_tag(ui, r, tg[2], tg[3], tg[4] if len(tg) > 4 else "#ffffff", min(1.0, (u - tg[0]) / 0.2, (tg[1] - u) / 0.2))
         self.draw_texts(ui, T)
         self.draw_stamps(ui, T)
         if fx.get("rewind"):
@@ -294,6 +320,80 @@ class Comp:
             al = int(min(255, 60 + 150 * k) * (0.35 + 0.65 * w0))
             d.line([(x0, y0), (x1, y1)], fill=(235, 245, 255, al), width=int(2 + 5 * w0 * (0.5 + k)))
         return lay
+
+    def glitch(self, arr, T, k):
+        """Time-tear: bands of the frame jump sideways, colour channels split, a few frames tint magenta/cyan."""
+        H, W = arr.shape[:2]
+        rnd = np.random.default_rng(int(T * 997))
+        out = arr.copy()
+        y = 0
+        while y < H:
+            h = int(rnd.integers(12, 140))
+            if rnd.random() < 0.55 * k:
+                off = int(rnd.normal(0, 60 * k))
+                out[y:y + h] = np.roll(out[y:y + h], off, axis=1)
+            y += h
+        sh = int(14 * k)
+        out[..., 0] = np.roll(out[..., 0], sh, axis=1)
+        out[..., 2] = np.roll(out[..., 2], -sh, axis=1)
+        if rnd.random() < 0.35 * k:
+            out = out * np.array([1.15, 0.75, 1.2])
+        return np.clip(out, 0, 255)
+
+    def draw_bossbar(self, ui, r, a, T):
+        d = ImageDraw.Draw(ui)
+        x0, x1, y = 110, self.W - 110, 540
+        hp = max(0.0, min(1.0, r["bhp"]))
+        d.text((self.W / 2, y - 38), "YOUR OTHER SELF", font=font(SYNC, 34), fill=(255, 90, 120, int(255 * a)), anchor="mm",
+               stroke_width=4, stroke_fill=(0, 0, 0, int(255 * a)))
+        d.rounded_rectangle([x0 - 4, y - 4, x1 + 4, y + 30], 8, fill=(0, 0, 0, int(200 * a)), outline=(255, 90, 120, int(220 * a)), width=3)
+        lay = Image.new("RGBA", ui.size, (0, 0, 0, 0))
+        dl = ImageDraw.Draw(lay)
+        dl.rectangle([x0, y, x0 + (x1 - x0) * hp, y + 26], fill=(255, 40, 80, int(255 * a)))
+        ui.alpha_composite(glow(lay, 8, 1.3))
+        ui.alpha_composite(lay)
+        for th in (0.66, 0.33):
+            xx = x0 + (x1 - x0) * th
+            d.line([(xx, y - 6), (xx, y + 32)], fill=(255, 255, 255, int(200 * a)), width=3)
+        ph = int(r.get("bph", 1))
+        d.text((x1, y + 52), f"PHASE {ph}", font=font(SYNC, 26), fill=(255, 255, 255, int(230 * a)), anchor="rm",
+               stroke_width=3, stroke_fill=(0, 0, 0, int(255 * a)))
+
+    def draw_clock(self, ui, take, g, el, a):
+        """Game clock; when the log jumps (leap into the future) the digits spin up to the new time."""
+        r = take.rec(g)
+        val = float(r.get("gt", 0.0))
+        jump = None
+        for rr in take.log:
+            if rr["t"] <= g and rr.get("leap") is not None:
+                jump = rr["leap"]
+                break
+        if jump is not None and g >= jump:
+            k = min(1.0, (g - jump) / 0.9)
+            val = 0.4 + (val - 0.4) * (1 - (1 - k) ** 2) if k < 1 else val
+        m, s_ = int(val) // 60, int(val) % 60
+        txt = f"{m:02d}:{s_:02d}"
+        lay = Image.new("RGBA", ui.size, (0, 0, 0, 0))
+        d = ImageDraw.Draw(lay)
+        cx, cy = self.W / 2, 760
+        d.rounded_rectangle([cx - 250, cy - 105, cx + 250, cy + 105], 30, fill=(10, 4, 22, int(200 * a)), outline=(224, 123, 255, int(255 * a)), width=4)
+        d.text((cx, cy), txt, font=font(CHAKRA, 150), fill=(255, 255, 255, int(255 * a)), anchor="mm")
+        ui.alpha_composite(glow(lay, 12, 1.2))
+        ui.alpha_composite(lay)
+
+    def draw_tag(self, ui, r, who, text, colr, a):
+        if who == "boss" and "bx" not in r:
+            return
+        x, y = (r["bx"], r["by"]) if who == "boss" else (r["hx"], r["hy"])
+        y -= 230
+        d = ImageDraw.Draw(ui)
+        f = font(SYNC, 30)
+        tw = d.textlength(text, font=f)
+        x = min(max(x, tw / 2 + 40), self.W - tw / 2 - 40)
+        c = hexc(colr, int(255 * a))
+        d.rounded_rectangle([x - tw / 2 - 22, y - 30, x + tw / 2 + 22, y + 30], 26, fill=(8, 4, 18, int(215 * a)), outline=c, width=3)
+        d.text((x, y), text, font=f, fill=c, anchor="mm")
+        d.polygon([(x - 14, y + 30), (x + 14, y + 30), (x, y + 52)], fill=c)
 
     def draw_trail(self, ov, take, cam, g, r, alpha=1.0, length=1.4):
         pts = take.path(max(0.0, g - length), g, 1 / 60)

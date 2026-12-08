@@ -1,0 +1,47 @@
+{
+ "fps": 30,
+ "takes": {"boss": {"frames": "/root/build/rec/out_boss/f%08d.png", "log": "/root/build/rec/out_boss/boss_log.jsonl"}},
+ "segments": [
+  {"name": "hook", "take": "boss", "dur": 2.2, "map": [[0, 9.0], [2.2, 11.2]],
+   "fx": {"bossbar": [-0.1, 2.2], "punch": [[1.47, 0.08]], "shake": [[1.47, 20]], "flash": [[1.47, 80]],
+          "tags": [[0.25, 2.2, "hero", "YOU", "#5ff2ff"], [0.45, 2.2, "boss", "ALSO YOU", "#ff3b6b"]]}},
+  {"name": "tear", "take": "boss", "dur": 0.4, "map": [[0, 11.2], [0.4, 0.2]], "fx": {"glitch": [0, 0.4, 1.0], "flash": [[0.34, 110]]}},
+  {"name": "leap", "take": "boss", "dur": 4.4, "map": [[0, 0.0], [4.4, 4.4]],
+   "fx": {"flash": [[0.6, 190]], "punch": [[0.6, 0.1]], "glitch": [0.55, 0.85, 0.7], "clock": [0.66, 3.85], "aberr": [[0.6, 1.1, 10]]}},
+  {"name": "fight1", "take": "boss", "dur": 3.4, "map": [[0, 4.4], [3.4, 7.8]],
+   "fx": {"bossbar": [-0.1, 3.4], "shake": [[1.87, 18], [2.67, 24]], "punch": [[2.67, 0.08]], "flash": [[2.67, 90]],
+          "tags": [[0.0, 1.4, "boss", "YOU FROM THE FUTURE", "#ff3b6b"]]}},
+  {"name": "fight2", "take": "boss", "dur": 1.2, "map": [[0, 7.8], [1.2, 9.0]], "fx": {"bossbar": [-0.1, 1.2]}},
+  {"name": "fight3", "take": "boss", "dur": 2.6, "map": [[0, 11.2], [2.6, 13.8]],
+   "fx": {"bossbar": [-0.1, 2.6], "shake": [[1.07, 18]], "flash": [[0.0, 60]]}},
+  {"name": "kill", "take": "boss", "by": "frame", "dur": 3.37, "map": [[0, 439], [3.37, 540]],
+   "fx": {"bossbar": [-0.1, 0.86], "shake": [[0.1, 16], [0.87, 30]], "flash": [[0.87, 170]], "punch": [[0.87, 0.12]], "aberr": [[0.87, 1.5, 12]]}},
+  {"name": "end", "take": "boss", "by": "frame", "dur": 2.6, "map": [[0, 540], [2.6, 540]],
+   "fx": {"dim": [[0, 0.0], [0.3, 0.5], [2.6, 0.55]]}}
+ ],
+ "texts": [
+  {"t0": -0.2, "t1": 2.2, "lines": [["MY GAME'S RAREST BOSS", "#ffffff", 92], ["IS YOU", "#ff3b6b", 170]], "y": 150},
+  {"t0": 2.62, "t1": 3.25, "lines": [["DIVE INTO THE", "#ffffff", 100], ["BLACK HOLE", "#c9a6ff", 150]], "y": 160},
+  {"t0": 3.3, "t1": 6.6, "lines": [["3 MINUTES", "#ffffff", 110], ["LATER...", "#e07bff", 150]], "y": 160},
+  {"t0": 6.65, "t1": 8.4, "lines": [["YOUR", "#ffffff", 110], ["OTHER SELF", "#ff3b6b", 160]], "y": 150},
+  {"t0": 8.4, "t1": 10.4, "lines": [["IT COPIES", "#ffffff", 110], ["YOUR HERO", "#ff3b6b", 150]], "y": 150},
+  {"t0": 10.4, "t1": 11.6, "lines": [["IT LEARNS", "#ffffff", 110], ["YOUR MOVES", "#ff3b6b", 150]], "y": 150},
+  {"t0": 11.6, "t1": 15.0, "lines": [["PHASE 3:", "#ffffff", 110], ["FURY", "#ff3b6b", 170]], "y": 150},
+  {"t0": 15.1, "t1": 16.2, "lines": [["SHATTERED!", "#ffd23f", 160]], "y": 170},
+  {"t0": 16.2, "t1": 17.57, "lines": [["THE FUTURE", "#ffffff", 110], ["IS YOURS", "#ffd23f", 150]], "y": 150}
+ ],
+ "stamps": [
+  {"t0": 4.15, "t1": 5.0, "kind": "text", "text": "+3:00", "size": 120, "color": "#e07bff", "x": 540, "y": 960}
+ ],
+ "kai": {"voice": "/root/build/boss/voice/voice.json", "lines": [
+  [0.10, "My game's rarest boss? It's you.", 1],
+  [2.70, "The black hole can throw you into the future.", 2],
+  [6.70, "Your other self is already waiting.", 4],
+  [8.65, "It copies your hero. Every move.", 2],
+  [11.70, "Phase three. It gets faster.", 4],
+  [14.35, "Break the mirror!", 3],
+  [17.70, "Would you fight yourself?", 1]
+ ]},
+ "pill": "RARE BOSS",
+ "endcard": {"t0": 17.6, "a": "YES", "b": "NO", "q": "FIGHT YOURSELF?"}
+}
