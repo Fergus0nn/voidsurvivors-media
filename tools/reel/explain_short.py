@@ -656,7 +656,7 @@ class Comp:
         """Speed dial in km/s (HUD units: 1 game unit/s = 30 km/s), with the multiple of normal flight speed."""
         W = self.W
         cx, cy, R = W / 2, 1470, 205
-        v = max(0.0, float(r.get("kms", 0)))
+        v = max(0.0, float(r["vel"]) * 30.0 if "vel" in r else float(r.get("kms", 0)))
         k = min(1.0, v / vmax)
         lay = Image.new("RGBA", ui.size, (0, 0, 0, 0))
         d = ImageDraw.Draw(lay)

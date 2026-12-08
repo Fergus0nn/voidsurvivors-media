@@ -106,6 +106,15 @@ func setup() -> void:
 			game.spawn_enemy("stin", c0 + Vector3(cos(aa), 0, sin(aa)) * 9.0)
 		st["c0"] = c0
 		cam_zoom = st["zoom"]
+	if mode == "mag":
+		var Mc: Vector3 = flat(game.Z_MAGNETAR)
+		var mdir := Vector3(0, 0, 1)
+		game.player.position = Mc + mdir * 22.0
+		game.velocity = Vector3.ZERO
+		cam_zoom = float(OS.get_environment("ZOOM")) if OS.get_environment("ZOOM") != "" else 1.25
+		for i in 22:
+			var a4 := TAU * float(i) / 22.0
+			game.spawn_enemy("stin", Mc + Vector3(cos(a4), 0, sin(a4)) * randf_range(14.0, 30.0))
 	if mode == "white":
 		var Wc: Vector3 = flat(game.Z_WHITE)
 		var wdir := Vector3(0, 0, 1)
@@ -158,7 +167,9 @@ func find_boss() -> Dictionary:
 	return {}
 
 func drive(t: float) -> void:
-	if mode == "white":
+	if mode == "mag":
+		drive_mag(t)
+	elif mode == "white":
 		drive_white(t)
 	elif mode == "levi":
 		drive_levi(t)
@@ -180,6 +191,36 @@ func drive(t: float) -> void:
 				(st["dash_done"] as Array).append(d)
 				game.try_dash()
 				st["dash_at"] = t
+
+## Magnetar: circle it at ~20 among a crowd while its pulses blast the enemies away; at p1 s dive into the core (shock).
+func drive_mag(t: float) -> void:
+	var p: Vector3 = flat(game.player.position)
+	var M: Vector3 = flat(game.Z_MAGNETAR)
+	var rel := p - M
+	var r := rel.length()
+	var radial := rel / maxf(r, 0.001)
+	var tang := Vector3(-radial.z, 0, radial.x)
+	var shock_t := p1 if p1 > 0.0 else 12.0
+	var d := Vector3.ZERO
+	if t < shock_t:
+		d = tang * 0.8 - radial * (r - 20.0) * 0.25
+	elif not st.has("shock"):
+		d = -radial
+	else:
+		d = Vector3.ZERO
+	if float(game.mag_cd) > 1.1 and not st.has("shock"):
+		st["shock"] = t
+	var mp := float(game.mag_prog)
+	if mp >= 0.0 and float(st.get("mp_prev", -1.0)) < 0.0:
+		var n := int(st.get("pulses", 0)) + 1
+		st["pulses"] = n
+		st["pulse%d" % n] = t
+	st["mp_prev"] = mp
+	game.test_input = d.normalized() if d.length() > 0.01 else Vector3.ZERO
+	if game.foes.size() < 26 and t > 0.3:
+		var aa := randf() * TAU
+		game.spawn_enemy("stin", M + Vector3(cos(aa), 0, sin(aa)) * randf_range(16.0, 32.0))
+	st["dist"] = r
 
 ## White hole: fly into its centre against the push, get fired out (velocity 42, max slingshot), come back for a second shot.
 func drive_white(t: float) -> void:
@@ -363,6 +404,9 @@ func cam_update(dt: float) -> void:
 	if mode == "hero":
 		want_f = p
 		want_z = st["zoom"]
+	if mode == "mag":
+		want_f = p.lerp(flat(game.Z_MAGNETAR), 0.5)
+		want_z = cam_zoom
 	if mode == "white":
 		var Wc2: Vector3 = flat(game.Z_WHITE)
 		var dw := p.distance_to(Wc2)
@@ -404,6 +448,20 @@ func cam_update(dt: float) -> void:
 	var rec := {"f": frame, "t": snappedf(t, 0.0001), "px": p.x, "pz": p.z, "hx": snappedf(pp.x, 0.1), "hy": snappedf(pp.y, 0.1),
 		"cfx": cam_focus.x, "cfz": cam_focus.z, "cz": cam_zoom, "gt": snappedf(game.t, 0.01), "warp": snappedf(game.hole_warp, 0.001),
 		"future": game.future_on, "foes": game.foes.size(), "ts": Engine.time_scale}
+	if mode == "mag":
+		var ms := cam.unproject_position(flat(game.Z_MAGNETAR))
+		rec["mx"] = snappedf(ms.x, 0.1)
+		rec["my"] = snappedf(ms.y, 0.1)
+		rec["mwx"] = snappedf(float(game.Z_MAGNETAR.x), 0.01)
+		rec["mwz"] = snappedf(float(game.Z_MAGNETAR.z), 0.01)
+		rec["mprog"] = snappedf(float(game.mag_prog), 0.001)
+		rec["mt"] = snappedf(float(game.mag_t), 0.01)
+		rec["dist"] = snappedf(float(st.get("dist", 0.0)), 0.01)
+		rec["hp"] = snappedf(float(game.hp), 0.1)
+		rec["vel"] = snappedf(Vector3(game.velocity.x, 0, game.velocity.z).length(), 0.01)
+		for k in ["shock", "pulse1", "pulse2", "pulse3", "pulse4"]:
+			if st.has(k):
+				rec[k] = st[k]
 	if mode == "white":
 		var ws := cam.unproject_position(flat(game.Z_WHITE))
 		rec["wx"] = snappedf(ws.x, 0.1)
@@ -498,6 +556,8 @@ func cam_update(dt: float) -> void:
 		end_t = float(OS.get_environment("DUR")) if OS.get_environment("DUR") != "" else 18.0
 	if mode == "white":
 		end_t = float(st["launch2"]) + 2.8 if st.has("launch2") else 30.0
+	if mode == "mag":
+		end_t = float(st["shock"]) + 2.5 if st.has("shock") else 30.0
 	if mode == "boss" and st.has("dead"):
 		end_t = float(st["dead"]) + 3.2
 	if t > end_t:

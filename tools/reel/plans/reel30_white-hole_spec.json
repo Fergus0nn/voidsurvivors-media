@@ -1,0 +1,363 @@
+{
+ "fps": 60,
+ "takes": {
+  "white": {
+   "frames": "/root/build/rec/out_white/f%08d.png",
+   "log": "/root/build/rec/out_white/white_log.jsonl"
+  }
+ },
+ "segments": [
+  {
+   "name": "hook",
+   "take": "white",
+   "dur": 2.5,
+   "map": [
+    [
+     0,
+     10.2
+    ],
+    [
+     1.0,
+     10.76
+    ],
+    [
+     1.8,
+     10.98
+    ],
+    [
+     2.5,
+     11.6
+    ]
+   ],
+   "fx": {
+    "speedgauge": [
+     0.0,
+     2.5,
+     1300
+    ],
+    "flash": [
+     [
+      1.25,
+      120
+     ]
+    ],
+    "punch": [
+     [
+      1.25,
+      0.06
+     ]
+    ],
+    "shake": [
+     [
+      1.25,
+      14
+     ]
+    ],
+    "aberr": [
+     [
+      1.25,
+      1.8,
+      10
+     ]
+    ],
+    "lines": [
+     [
+      1.25,
+      2.5,
+      0.9,
+      0.3
+     ]
+    ]
+   }
+  },
+  {
+   "name": "rewind",
+   "take": "white",
+   "dur": 0.5,
+   "map": [
+    [
+     0,
+     11.6
+    ],
+    [
+     0.5,
+     0.6
+    ]
+   ],
+   "fx": {
+    "rewind": true,
+    "flash": [
+     [
+      0.0,
+      70
+     ]
+    ]
+   }
+  },
+  {
+   "name": "push",
+   "take": "white",
+   "dur": 3.3,
+   "map": [
+    [
+     0,
+     0.6
+    ],
+    [
+     3.3,
+     3.55
+    ]
+   ],
+   "fx": {
+    "rings": [
+     [
+      0.1,
+      3.3,
+      81.9,
+      170.27,
+      32.0,
+      "#cfe6ff",
+      "PUSH ZONE",
+      "hero"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "launch1",
+   "take": "white",
+   "dur": 3.3,
+   "map": [
+    [
+     0,
+     3.55
+    ],
+    [
+     0.7,
+     3.92
+    ],
+    [
+     1.7,
+     4.15
+    ],
+    [
+     3.3,
+     5.6
+    ]
+   ],
+   "fx": {
+    "speedgauge": [
+     0.2,
+     3.3,
+     1300
+    ],
+    "flash": [
+     [
+      1.05,
+      120
+     ]
+    ],
+    "punch": [
+     [
+      1.05,
+      0.06
+     ]
+    ],
+    "shake": [
+     [
+      1.05,
+      14
+     ]
+    ],
+    "aberr": [
+     [
+      1.05,
+      1.6,
+      10
+     ]
+    ],
+    "lines": [
+     [
+      1.05,
+      3.3,
+      0.9,
+      0.3
+     ]
+    ]
+   }
+  },
+  {
+   "name": "boost",
+   "take": "white",
+   "dur": 2.6,
+   "map": [
+    [
+     0,
+     7.6
+    ],
+    [
+     2.6,
+     10.4
+    ]
+   ],
+   "fx": {
+    "speedgauge": [
+     0.0,
+     2.6,
+     1300
+    ],
+    "lines": [
+     [
+      0.0,
+      2.6,
+      0.5,
+      0.5
+     ]
+    ]
+   }
+  },
+  {
+   "name": "end",
+   "take": "white",
+   "dur": 2.5,
+   "map": [
+    [
+     0,
+     11.7
+    ],
+    [
+     2.5,
+     13.6
+    ]
+   ],
+   "fx": {
+    "dim": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.4,
+      0.35
+     ]
+    ],
+    "lines": [
+     [
+      0.0,
+      1.0,
+      0.6,
+      0.0
+     ]
+    ]
+   }
+  }
+ ],
+ "texts": [
+  {
+   "t0": 0.05,
+   "t1": 2.5,
+   "lines": [
+    [
+     "WHITE HOLES",
+     "#ffffff",
+     104
+    ],
+    [
+     "SHOOT YOU OUT",
+     "#9fd8ff",
+     136
+    ]
+   ],
+   "y": 140
+  },
+  {
+   "t0": 3.35,
+   "t1": 6.3,
+   "lines": [
+    [
+     "IT PUSHES",
+     "#ffffff",
+     104
+    ],
+    [
+     "EVERYTHING AWAY",
+     "#9fd8ff",
+     120
+    ]
+   ],
+   "y": 140
+  },
+  {
+   "t0": 6.45,
+   "t1": 9.6,
+   "lines": [
+    [
+     "HIT THE CENTER",
+     "#ffffff",
+     96
+    ],
+    [
+     "×4 SPEED",
+     "#ffd23f",
+     160
+    ]
+   ],
+   "y": 140
+  },
+  {
+   "t0": 9.95,
+   "t1": 12.2,
+   "lines": [
+    [
+     "THE BOOST",
+     "#ffffff",
+     104
+    ],
+    [
+     "STAYS WITH YOU",
+     "#9fd8ff",
+     126
+    ]
+   ],
+   "y": 140
+  }
+ ],
+ "stamps": [],
+ "kai": {
+  "voice": "/root/build/r30/voice/voice.json",
+  "lines": [
+   [
+    0.1,
+    "A black hole pulls you in. A white hole spits you out.",
+    3
+   ],
+   [
+    3.35,
+    "It pushes everything away. Enemies even harder.",
+    2
+   ],
+   [
+    6.45,
+    "Hit the center, and it fires you out at four times your speed.",
+    3
+   ],
+   [
+    9.95,
+    "And the boost stays with you for a while.",
+    2
+   ],
+   [
+    12.2,
+    "So: black hole, or white hole?",
+    1
+   ]
+  ]
+ },
+ "pill": "HOW IT WORKS  #3",
+ "endcard": {
+  "t0": 12.2,
+  "a": "BLACK",
+  "b": "WHITE",
+  "q": "WHICH HOLE?"
+ }
+}
