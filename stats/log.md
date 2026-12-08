@@ -741,3 +741,26 @@ TikTok account daily views (TKEV12): 12-03 620 · 12-04 1,772 · **12-05 514** �
 Followers: TikTok 203 (Δ 0 on 12-05), Instagram 5 (gained 0 / lost 0 on 12-07), YouTube 4 (12-07). **Total follower change since start: +6** (TT −3, IG +5, YT +4; since last log: 0).
 
 Scheduled ahead: **nothing** after REEL 24 (published today). No changes made today. **0 future days left → new reels needed from Tue 12-08** (12-08 18:00 will have no post unless a new reel is scheduled).
+
+## 2026-12-08 (run 21:45 CET)
+Metricool timestamps are UTC → converted to CET. All posts went out, **no ERROR anywhere**:
+- REEL 26 "The Rarest Boss Is You" went out **today 10:00** on TikTok ([link](https://www.tiktok.com/@void.survivors/video/7716857184906120487)), Instagram ([link](https://www.instagram.com/reel/DgrpU90PUL3/)), YouTube ([Short](https://www.youtube.com/shorts/xO5AsaH3p_8)) – all PUBLISHED (not in analytics yet).
+- REEL 25 "Planets Are Catapults" (HOW IT WORKS #1) went out **today 18:00** on TikTok ([link](https://www.tiktok.com/@void.survivors/video/7716980977364372769)), Instagram ([link](https://www.instagram.com/reel/DgsgDRItgTp/)), YouTube ([Short](https://www.youtube.com/shorts/ypdVm4cj2Lc)) – all PUBLISHED (not in analytics yet).
+
+Numbers are lifetime totals at run time. TikTok avg watch = total time watched / views. Posts not listed are unchanged vs 12-07 (stalled).
+
+| Network | Post | Style | Age | Views | Δ vs 12-07 | Likes | Comments | Shares | Saves | Reach | Avg watch | View rate >3 s / skip rate | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| TikTok | **REEL 24 How the Angel's Scythe Was Made** | making-of (Blender → in-game), 20.9 s, "Yes or no?", cover 1000 ms, Mon | ~27.3 h | **565** | new | **5** | 0 | 0 | – | 0 (not synced) | 2.9 s (1,645 s) | – | 98.7 % For You; best day 1 since REEL 21; most likes since REEL 20 |
+| TikTok | REEL 23 Lord of Darkness Returns | boss repeat | ~51.6 h | 494 | +3 | 2 | 0 | 0 | – | 486 | 2.5 s | – | no day-2 wave |
+| TikTok | REEL 22 / 21 / 20 / 19 / 18 / 17 / 16 / 15 | – | – | 498 / 585 / 1,360 / 607 / 306 / 277 / 432 / 355 | +3 / +1 / +1 / 0 / +1 / +1 / 0 / 0 | 2 / 1 / 6 / 4 / 2 / 2 / 2 / 3 | 0 | 0 | – | 485 / 562 / 1,321 / 573 / 279 / 275 / 428 / 353 | 2.0 / 2.8 / 2.2 / 3.0 / 1.5 / 2.5 / 2.8 / 2.7 s | – | final |
+| Instagram | **REEL 24 How the Angel's Scythe Was Made** ([link](https://www.instagram.com/reel/Dgp-EibhLdo/)) | making-of, custom cover, 18:31 | ~27.2 h | 23 | new | 4 | 0 | 0 | 0 | **16** | 2.2 s | 12.5 % / **87.5 %** | weak IG day 1 (= REEL 22's low) |
+| Instagram | REEL 23 Lord of Darkness Returns | boss | ~51.6 h | 47 | +18 | 4 | 0 | 0 | 0 | 45 (+18) | 2.7 s | 25.5 % / 74.5 % | small day-2 catch-up |
+| Instagram | REEL 22 / 21 / 20 / 19 / 18 / 17 / 16 / 15 | – | – | 25 / 55 / 42 / 119 / 78 / 89 / 117 / 125 | +3 / +5 / +2 / +2 / +1 / 0 / 0 / 0 | 4 / 5 / 4 / 4 / 2 / 1 / 0 / 1 | 0 | 0 | 0 | 25 / 43 / 39 / 106 / 68 / 76 / 110 / 114 | 1.7 / 4.4 / 2.7 / 3.6 / 2.3 / 3.0 / 3.0 / 2.9 s | – | likes +2–3 on REEL 20–24 (back-catalogue likes) |
+| YouTube | all Shorts | – | – | unchanged vs 12-06/07 (REEL 19 918, REEL 4 268, REEL 10 218, REEL 18 186, REEL 21 176, REEL 15 147, REEL 5 141, REEL 8 138, REEL 6 136, REEL 13 118, REEL 16 94, REEL 11 92, REEL 20 89, REEL 14 75, REEL 12 73, REEL 9 54, REEL 7 38, REEL 17 10; stickman EP 1–3 1,101–1,155) | 0 | – | – | – | – | – | – | – | per-video YT not refreshed; REEL 22–26 not listed yet |
+
+TikTok account daily views (TKEV12): 12-04 1,772 · 12-05 514 · **12-06 517** · 12-07+ not synced; profile views 0–5/day. YouTube channel daily views: 12-04 233 · **12-05 75** (12-06+ not synced). Instagram reel views per day (IGEV23): 12-05 25 · 12-06 47 · **12-07 23**.
+
+Followers: TikTok 203 (Δ 0 on 12-05/06), Instagram 5 (gained 0 / lost 0 on 12-08), YouTube 4 (12-08). **Total follower change since start: +6** (TT −3, IG +5, YT +4; since last log: 0).
+
+Scheduled ahead (autoPublish=true, 3 separate posts per reel, covers unchanged): Wed 12-09 10:00 REEL 27 My Hero Has No Skeleton (TT 458760328 cover 1000 ms / IG 458760349 custom cover / YT 458760376 no thumbnail) · Wed 12-09 18:00 REEL 28 Black Holes Slow Down Time (459387172 / 459387200 / 459387246) · Thu 12-10 10:00 REEL 29 This Boss Has 28 Bones (459483945 / 459483990 / 459484038) · Thu 12-10 18:00 REEL 30 White Holes Shoot You Out (459513630 / 459513664 / 459513704) · Fri 12-11 10:00 REEL 31 This Star Clears the Room (459556111 / 459556146 / 459556176). No changes made today. **3 future days (Wed–Fri), but Fri 18:00 and Sat/Sun 12-12/13 are empty → new reels needed.**
