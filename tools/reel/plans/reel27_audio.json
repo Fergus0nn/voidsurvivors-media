@@ -1,0 +1,196 @@
+{
+ "video": "/root/build/r27/reel27_noaudio.mp4",
+ "out": "/root/build/r27/reel27_final.mp4",
+ "work": "/root/build/r27/audio",
+ "sfx_dir": "/root/build/boss/sfx_all",
+ "music": "/mnt/user-data/uploads/VOID_SURVIVORS_v0_6_3D_UNIVERSE/assets/audio/music/menu.ogg",
+ "music_start": 0.0,
+ "bed_lufs": -16,
+ "duck_db": 4,
+ "target": -14,
+ "fade_out": 1.0,
+ "music_dips": [
+  [
+   14.75,
+   15.6,
+   -7,
+   0.15
+  ],
+  [
+   16.9,
+   17.8,
+   -6,
+   0.15
+  ]
+ ],
+ "accents": [
+  [
+   0.0,
+   "udalost",
+   -9,
+   1.5
+  ],
+  [
+   1.15,
+   "scan",
+   -5,
+   1.0
+  ],
+  [
+   2.02,
+   "ui_klik",
+   -8,
+   0.2
+  ],
+  [
+   2.05,
+   "ding",
+   -11,
+   0.8
+  ],
+  [
+   4.5,
+   "scan",
+   -9,
+   1.0
+  ],
+  [
+   4.88,
+   "pop",
+   -9,
+   0.3
+  ],
+  [
+   6.35,
+   "scan",
+   -7,
+   1.0
+  ],
+  [
+   7.25,
+   "blip_1",
+   -7,
+   0.2
+  ],
+  [
+   7.6,
+   "blip_2",
+   -7,
+   0.2
+  ],
+  [
+   7.95,
+   "blip_3",
+   -7,
+   0.2
+  ],
+  [
+   8.3,
+   "blip_4",
+   -7,
+   0.2
+  ],
+  [
+   10.15,
+   "whoosh",
+   -11,
+   0.5
+  ],
+  [
+   10.4,
+   "krystal",
+   -11,
+   0.8
+  ],
+  [
+   10.95,
+   "whoosh",
+   -13,
+   0.5
+  ],
+  [
+   11.2,
+   "krystal",
+   -13,
+   0.8
+  ],
+  [
+   12.0,
+   "whoosh",
+   -8,
+   0.6
+  ],
+  [
+   13.35,
+   "scan",
+   -7,
+   1.0
+  ],
+  [
+   14.78,
+   "vypad_2",
+   -3,
+   1.0
+  ],
+  [
+   15.3,
+   "portal",
+   -12,
+   0.9
+  ],
+  [
+   15.8,
+   "whoosh",
+   -6,
+   0.5
+  ],
+  [
+   15.82,
+   "nova",
+   -11,
+   1.0
+  ],
+  [
+   16.3,
+   "krystal_strela_0",
+   -12,
+   0.6
+  ],
+  [
+   16.9,
+   "vypad_2",
+   -4,
+   1.0
+  ],
+  [
+   18.0,
+   "krystal_strela_1",
+   -12,
+   0.6
+  ],
+  [
+   18.95,
+   "pop",
+   -6,
+   0.4
+  ],
+  [
+   19.5,
+   "vypad_2",
+   -10,
+   0.8
+  ]
+ ],
+ "action": [
+  [
+   15.8,
+   21.4
+  ]
+ ],
+ "action_db": -18,
+ "seed": 27,
+ "voice": "/root/build/r27/voice/voice.json",
+ "voice_lufs": -15,
+ "voice_duck_db": 8,
+ "voice_duck_sfx_db": 4
+}

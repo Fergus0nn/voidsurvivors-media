@@ -1,21 +1,88 @@
 extends SceneTree
-## 3D making-of turntable (cloud render): one game model on a pedestal, rendered as one of four passes
-## wire | clay | color | lit, all on the same rotation timeline so the passes can be wiped into each other.
-## Args after "--": <out_dir> <tag> <model ufon|angel|victor> <pass> <seconds>
+## 3D making-of turntable (cloud render) v2: one game model hovering over a pedestal, rendered as ONE pass:
+##   wire  – wireframe of the real mesh
+##   clay  – grey sculpt (normal map only)
+##   color – flat albedo texture
+##   vcol  – the hidden vertex colours the shader reads (red arms, green crystals, blue head, yellow legs)
+##   lit   – the real in-game material
+## Every pass runs the model's own vertex shader on one clock-driven timeline (rotation + shader motion), so the
+## passes line up exactly and can be wiped into each other in the compositor. Each frame is logged
+## (t, f, screen positions of body-part anchors) for callouts.
+## Args after "--": <out_dir> <tag> <model ufon> <pass> <t0> <t1> [motion idle|demo]
 const Vfx = preload("res://scripts/vfx.gd")
 var out := "."
 var tag := "tt"
 var model_name := "ufon"
 var pass_name := "lit"
-var seconds := 8.0
+var t0 := 0.0
+var t1 := 8.0
+var motion := "idle"
 var clock := 0.0
+var frame := 0
 var pivot: Node3D
-var mat_lit: ShaderMaterial
+var holder: Node3D
+var mesh_i: MeshInstance3D
+var mat: ShaderMaterial
 var cam: Camera3D
-var mods := {}
+var logf: FileAccess
 var glow := Color("#54f3eb")
 var H := 4.4
-var started := false
+
+# rotation: a fast spin (SPIN degrees) that eases into a slow drift at DEC_B (3/4 side view), see ang_at()
+const A0 := -30.0
+const SPIN := 325.0
+const W1 := 4.0
+const DEC_A := 5.2
+const DEC_B := 6.4
+var w0 := 0.0
+
+const ANCHORS := {"head": Vector3(0.0, 0.78, 0.06), "crys": Vector3(0.22, 0.79, 0.02),
+	"arml": Vector3(0.30, 0.0, 0.04), "armr": Vector3(-0.29, -0.02, 0.05),
+	"legl": Vector3(0.08, -0.62, 0.02), "legr": Vector3(-0.08, -0.62, 0.02),
+	"top": Vector3(0.0, 0.95, 0.0), "foot": Vector3(0.0, -0.95, 0.0)}
+
+const FRAG := {
+"wire": """
+void fragment(){
+	ALBEDO = vec3(0.0);
+	ROUGHNESS = 1.0;
+	SPECULAR = 0.0;
+	EMISSION = vec3(0.55, 0.88, 1.0) * 1.15;
+}
+""",
+"clay": """
+void fragment(){
+	ALBEDO = vec3(0.40, 0.395, 0.42);
+	ROUGHNESS = 0.6;
+	METALLIC = 0.0;
+	NORMAL_MAP = texture(normal_tex, UV).rgb;
+	float fres = pow(1.0 - clamp(abs(dot(NORMAL, VIEW)), 0.0, 1.0), 3.0);
+	EMISSION = rim_color * fres * 0.22;
+}
+""",
+"color": """
+void fragment(){
+	vec3 base = texture(albedo_tex, UV).rgb;
+	ALBEDO = base * 0.2;
+	SPECULAR = 0.0;
+	EMISSION = base * 0.8;
+}
+""",
+"vcol": """
+void fragment(){
+	float arm = COLOR.r;
+	vec3 c = vec3(0.11, 0.11, 0.15);
+	c = mix(c, vec3(0.2, 1.0, 0.45), COLOR.g);
+	c = mix(c, vec3(0.25, 0.52, 1.0), COLOR.b * (1.0 - arm));
+	c = mix(c, vec3(1.0, 0.8, 0.12), COLOR.a * (1.0 - arm));
+	c = mix(c, vec3(1.0, 0.17, 0.28), arm);
+	ALBEDO = c * 0.18;
+	ROUGHNESS = 0.7;
+	SPECULAR = 0.15;
+	EMISSION = c * 0.8;
+}
+"""
+}
 
 func _initialize() -> void:
 	var a := OS.get_cmdline_user_args()
@@ -23,40 +90,33 @@ func _initialize() -> void:
 	if a.size() > 1: tag = a[1]
 	if a.size() > 2: model_name = a[2]
 	if a.size() > 3: pass_name = a[3]
-	if a.size() > 4: seconds = float(a[4])
-	var mod
-	match model_name:
-		"angel":
-			mod = load("res://scripts/angel.gd")
-			glow = Color("#ffd98a")
-		"victor":
-			mod = load("res://scripts/victor.gd")
-			glow = Color("#ff8a5a")
-		_:
-			mod = load("res://scripts/ufon.gd")
-			glow = Color("#54f3eb")
+	if a.size() > 4: t0 = float(a[4])
+	if a.size() > 5: t1 = float(a[5])
+	if a.size() > 6: motion = a[6]
+	clock = t0
+	w0 = (SPIN - W1 * (DEC_B - DEC_A) * 0.5) / (DEC_A + (DEC_B - DEC_A) * 0.5)
+	var mod = load("res://scripts/ufon.gd")
 	H = mod.HEIGHT
 	var world := Node3D.new()
 	root.add_child(world)
 	var env := Environment.new()
 	env.background_mode = Environment.BG_COLOR
-	env.background_color = Color("#06040f")
+	env.background_color = Color(0, 0, 0)
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	env.ambient_light_color = Color("#2a2846")
-	env.ambient_light_energy = 0.9 if pass_name != "lit" else 0.6
-	env.tonemap_mode = Environment.TONE_MAPPER_ACES
-	env.glow_enabled = pass_name == "lit"
-	env.glow_intensity = 0.9
+	env.ambient_light_energy = {"lit": 0.6, "clay": 0.55}.get(pass_name, 0.9)
+	env.tonemap_mode = Environment.TONE_MAPPER_LINEAR if pass_name in ["vcol", "wire"] else Environment.TONE_MAPPER_ACES
+	env.glow_enabled = pass_name == "lit" or pass_name == "vcol"
+	env.glow_intensity = 0.9 if pass_name == "lit" else 0.5
 	env.glow_bloom = 0.08
 	var we := WorldEnvironment.new()
 	we.environment = env
 	world.add_child(we)
 	cam = Camera3D.new()
 	cam.fov = 30.0
-	var dist := (H * 0.76) / tan(deg_to_rad(cam.fov * 0.5))
-	cam.position = Vector3(0, H * 0.58, dist)
 	world.add_child(cam)
-	cam.look_at(Vector3(0, H * 0.5, 0), Vector3.UP)
+	var cpos := Vector3(0, 3.5, 14.15)
+	cam.transform = Transform3D(Basis.looking_at(Vector3(0, 2.85, 0) - cpos, Vector3.UP), cpos)
 	cam.current = true
 	var key := DirectionalLight3D.new()
 	key.light_energy = 1.6
@@ -66,7 +126,7 @@ func _initialize() -> void:
 	var fill := OmniLight3D.new()
 	fill.light_color = Color("#cfd8ff")
 	fill.light_energy = 1.2
-	fill.omni_range = 16.0
+	fill.omni_range = 18.0
 	fill.position = Vector3(1.5, H * 0.7, 6.0)
 	world.add_child(fill)
 	var rim := OmniLight3D.new()
@@ -84,8 +144,8 @@ func _initialize() -> void:
 	# pedestal: dark disc + glowing ring
 	var disc := MeshInstance3D.new()
 	var cm := CylinderMesh.new()
-	cm.top_radius = 2.4
-	cm.bottom_radius = 2.6
+	cm.top_radius = 1.12
+	cm.bottom_radius = 1.2
 	cm.height = 0.18
 	disc.mesh = cm
 	var dm := StandardMaterial3D.new()
@@ -97,8 +157,8 @@ func _initialize() -> void:
 	world.add_child(disc)
 	var ring := MeshInstance3D.new()
 	var tm := TorusMesh.new()
-	tm.inner_radius = 2.38
-	tm.outer_radius = 2.5
+	tm.inner_radius = 1.1
+	tm.outer_radius = 1.17
 	ring.mesh = tm
 	var rm := StandardMaterial3D.new()
 	rm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
@@ -108,38 +168,116 @@ func _initialize() -> void:
 	world.add_child(ring)
 	pivot = Node3D.new()
 	world.add_child(pivot)
+	holder = Node3D.new()
+	pivot.add_child(holder)
 	var model: Node3D = (load(mod.DIR + mod.FILE) as PackedScene).instantiate()
 	var meshes := model.find_children("*", "MeshInstance3D", true, false)
-	var box := AABB()
-	mat_lit = mod.make_material(glow)
-	var clay := StandardMaterial3D.new()
-	clay.albedo_color = Color(0.74, 0.73, 0.76)
-	clay.roughness = 0.62
-	var wire := StandardMaterial3D.new()
-	wire.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	wire.albedo_color = Color(0.78, 0.92, 1.0)
-	var col := StandardMaterial3D.new()
-	col.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	var albedo_path: String = mod.DIR + {"ufon": "ufon2_albedo.png", "angel": "andel_atlas.png", "victor": "victor_albedo.png"}.get(model_name, "ufon2_albedo.png")
-	if ResourceLoader.exists(albedo_path):
-		col.albedo_texture = load(albedo_path)
-	for mi in meshes:
-		var m := mi as MeshInstance3D
-		m.material_override = {"wire": wire, "clay": clay, "color": col}.get(pass_name, mat_lit)
-		m.extra_cull_margin = 4.0
-		box = m.get_aabb()
+	mesh_i = meshes[0] as MeshInstance3D
+	var box := mesh_i.get_aabb()
+	var ref: ShaderMaterial = mod.make_material(glow)
+	var code: String = mod.SHADER
+	if pass_name != "lit" and FRAG.has(pass_name):
+		code = code.substr(0, code.find("void fragment(){")) + FRAG[pass_name]
+	var sh := Shader.new()
+	sh.code = code
+	mat = ShaderMaterial.new()
+	mat.shader = sh
+	for p in ["albedo_tex", "emission_tex", "orm_tex", "normal_tex", "rim_color"]:
+		mat.set_shader_parameter(p, ref.get_shader_parameter(p))
+	mat.set_shader_parameter("resonance", 0.3)
+	for m in meshes:
+		(m as MeshInstance3D).material_override = mat
+		(m as MeshInstance3D).extra_cull_margin = 4.0
 	var sc: float = H / maxf(box.size.y, 0.001)
-	pivot.add_child(model)
+	holder.add_child(model)
 	model.scale = Vector3(sc, sc, sc * mod.DEPTH)
-	model.position = Vector3(0, -box.position.y * sc + 0.15, -(box.position.z + box.size.z * 0.5) * sc * mod.DEPTH)
+	model.position = Vector3(0, -box.position.y * sc, -(box.position.z + box.size.z * 0.5) * sc * mod.DEPTH)
 	if pass_name == "wire":
 		root.debug_draw = Viewport.DEBUG_DRAW_WIREFRAME
 		disc.visible = false
-	print("INFO tris model ", model_name, " meshes ", meshes.size(), " scale ", sc)
+	logf = FileAccess.open(out + "/" + tag + "_log.jsonl", FileAccess.WRITE)
+	print("INFO pass ", pass_name, " t0 ", t0, " t1 ", t1, " w0 ", w0, " scale ", sc)
+
+func ang_at(t: float) -> float:
+	var a := A0 + w0 * minf(t, DEC_A)
+	if t > DEC_A:
+		var L := DEC_B - DEC_A
+		var u := clampf((t - DEC_A) / L, 0.0, 1.0)
+		a += w0 * (minf(t, DEC_B) - DEC_A) + (W1 - w0) * L * (u - sin(PI * u) / PI) * 0.5
+	if t > DEC_B:
+		a += W1 * (t - DEC_B)
+	return a
+
+static func sm(x: float) -> float:
+	x = clampf(x, 0.0, 1.0)
+	return x * x * (3.0 - 2.0 * x)
+
+static func ramp(t: float, a: float, b: float) -> float:
+	return sm((t - a) / (b - a))
+
+## slow version of the game's throw gesture: arm swings forward (lean), a little to the side (lift)
+static func cast_at(t: float, s: float, sd: float) -> Vector3:
+	var u := t - s
+	if u < 0.0 or u > 1.15:
+		return Vector3.ZERO
+	var k := sm(u / 0.3) if u < 0.3 else (1.0 if u < 0.75 else 1.0 - sm((u - 0.75) / 0.4))
+	return Vector3(-1.45 * k, 0.0, 0.16 * k * sd)
+
+func apply_motion(t: float) -> Dictionary:
+	mat.set_shader_parameter("anim_t", t)
+	var st := {"cl": Vector3.ZERO, "cr": Vector3.ZERO}
+	if motion != "demo":
+		return st
+	var cl := cast_at(t, 10.15, 1.0)
+	var cr := cast_at(t, 10.95, -1.0)
+	mat.set_shader_parameter("cast_l", cl)
+	mat.set_shader_parameter("cast_r", cr)
+	var palm := maxf(ramp(t, 10.3, 10.45) * (1.0 - ramp(t, 10.9, 11.1)), ramp(t, 11.1, 11.25) * (1.0 - ramp(t, 11.7, 11.9)))
+	mat.set_shader_parameter("palm", palm)
+	var fly := ramp(t, 12.0, 12.45) * (1.0 - ramp(t, 14.0, 14.6))
+	mat.set_shader_parameter("fly", fly)
+	mat.set_shader_parameter("legs", Vector2(0.0, fly * 1.6))
+	mat.set_shader_parameter("arms", Vector2(0.0, fly * 1.2))
+	mat.set_shader_parameter("cloth", Vector2(0.0, fly * 1.8))
+	mat.set_shader_parameter("thrust", fly)
+	mat.set_shader_parameter("flare", ramp(t, 12.05, 12.25) * (1.0 - ramp(t, 12.4, 12.9)) * 0.8)
+	var ph := ramp(t, 14.75, 15.1) * (1.0 - ramp(t, 15.25, 15.75))
+	mat.set_shader_parameter("phase", ph)
+	mat.set_shader_parameter("resonance", 0.3 + 0.7 * maxf(palm, fly))
+	st["cl"] = cl
+	st["cr"] = cr
+	st["fly"] = fly
+	st["palm"] = palm
+	st["phase"] = ph
+	return st
+
+## palm position in mesh space after the arm deformation (same rotations as the shader, see lattice.gd)
+static func palm_model(sd: float, cs: Vector3) -> Vector3:
+	var sh := Vector3(sd * 0.2, 0.42, 0.0)
+	var q := Vector3(sd * 0.32, -0.05, 0.03) - sh
+	q = q.rotated(Vector3.BACK, cs.z).rotated(Vector3.RIGHT, cs.x).rotated(Vector3.UP, cs.y)
+	return q + sh
 
 func _process(dt: float) -> bool:
 	clock += dt
-	pivot.rotation.y = deg_to_rad(-30.0 + clock * 26.0)
-	if mat_lit:
-		mat_lit.set_shader_parameter("anim_t", clock)
-	return clock >= seconds
+	frame += 1
+	pivot.rotation.y = deg_to_rad(ang_at(clock))
+	holder.position.y = 0.5 + sin(clock * 1.6) * 0.07          # he never stands: always hovering
+	var st := apply_motion(clock)
+	var rec := {"f": frame, "t": snappedf(clock, 0.0001), "cfx": 0.0, "cfz": 0.0, "cz": 1.0, "ang": snappedf(ang_at(clock), 0.01)}
+	var xf := mesh_i.global_transform
+	for k in ANCHORS:
+		var s := cam.unproject_position(xf * (ANCHORS[k] as Vector3))
+		rec[k + "x"] = snappedf(s.x, 0.1)
+		rec[k + "y"] = snappedf(s.y, 0.1)
+	for sd in [1.0, -1.0]:
+		var cs: Vector3 = st["cl"] if sd > 0.0 else st["cr"]
+		var s2 := cam.unproject_position(xf * palm_model(sd, cs))
+		var nm := "palml" if sd > 0.0 else "palmr"
+		rec[nm + "x"] = snappedf(s2.x, 0.1)
+		rec[nm + "y"] = snappedf(s2.y, 0.1)
+	for k in ["fly", "palm", "phase"]:
+		if st.has(k):
+			rec[k] = snappedf(float(st[k]), 0.001)
+	logf.store_line(JSON.stringify(rec))
+	return clock >= t1

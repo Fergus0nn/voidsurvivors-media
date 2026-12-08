@@ -1,0 +1,458 @@
+{
+ "fps": 60,
+ "backdrop": true,
+ "takes": {
+  "litA": {
+   "frames": "/root/build/rec/tt_litA/f%08d.png",
+   "log": "/root/build/rec/tt_litA/litA_log.jsonl",
+   "foff": -1
+  },
+  "wire": {
+   "frames": "/root/build/rec/tt_wire/f%08d.png",
+   "log": "/root/build/rec/tt_wire/wire_log.jsonl",
+   "foff": -1
+  },
+  "clay": {
+   "frames": "/root/build/rec/tt_clay/f%08d.png",
+   "log": "/root/build/rec/tt_clay/clay_log.jsonl",
+   "foff": -1
+  },
+  "vcol": {
+   "frames": "/root/build/rec/tt_vcol/f%08d.png",
+   "log": "/root/build/rec/tt_vcol/vcol_log.jsonl",
+   "foff": -1
+  },
+  "litB": {
+   "frames": "/root/build/rec/tt_litB/f%08d.png",
+   "log": "/root/build/rec/tt_litB/litB_log.jsonl",
+   "foff": -1
+  },
+  "game": {
+   "frames": "/root/build/rec/out_wander/f%08d.png",
+   "log": "/root/build/rec/out_wander/wander_log.jsonl"
+  }
+ },
+ "segments": [
+  {
+   "name": "hook",
+   "take": "litA",
+   "dur": 1.15,
+   "map": [
+    [
+     0,
+     0.02
+    ],
+    [
+     1.15,
+     1.17
+    ]
+   ],
+   "bg": true,
+   "fx": {
+    "zoom": [
+     [
+      0,
+      1.1
+     ],
+     [
+      1.15,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "name": "xray",
+   "take": "wire",
+   "dur": 3.35,
+   "map": [
+    [
+     0,
+     1.17
+    ],
+    [
+     3.35,
+     4.52
+    ]
+   ],
+   "bg": true,
+   "fx": {
+    "wipe": {
+     "from": "litA",
+     "t0": 0.0,
+     "t1": 0.5
+    },
+    "punch": [
+     [
+      0.5,
+      0.035
+     ]
+    ]
+   }
+  },
+  {
+   "name": "clay",
+   "take": "clay",
+   "dur": 1.85,
+   "map": [
+    [
+     0,
+     4.52
+    ],
+    [
+     1.85,
+     6.37
+    ]
+   ],
+   "bg": true,
+   "fx": {
+    "wipe": {
+     "from": "wire",
+     "t0": 0.0,
+     "t1": 0.45,
+     "dir": "up",
+     "color": "#dcdcff"
+    }
+   }
+  },
+  {
+   "name": "vcol",
+   "take": "vcol",
+   "dur": 7.0,
+   "map": [
+    [
+     0,
+     6.37
+    ],
+    [
+     7.0,
+     13.37
+    ]
+   ],
+   "bg": true,
+   "fx": {
+    "wipe": {
+     "from": "clay",
+     "t0": 0.0,
+     "t1": 0.45,
+     "color": "#ff7ad9"
+    },
+    "callouts": [
+     [
+      0.9,
+      3.75,
+      "arml",
+      "ARMS",
+      "#ff2e4d",
+      "r",
+      1180
+     ],
+     [
+      1.25,
+      3.75,
+      "crys",
+      "CRYSTALS",
+      "#37ff7e",
+      "r",
+      640
+     ],
+     [
+      1.6,
+      3.75,
+      "head",
+      "HEAD",
+      "#4f8cff",
+      "l",
+      600
+     ],
+     [
+      1.95,
+      3.75,
+      "legr",
+      "LEGS",
+      "#ffcf24",
+      "l",
+      1290
+     ]
+    ]
+   }
+  },
+  {
+   "name": "lit",
+   "take": "litB",
+   "dur": 2.45,
+   "map": [
+    [
+     0,
+     13.37
+    ],
+    [
+     2.45,
+     15.82
+    ]
+   ],
+   "bg": true,
+   "fx": {
+    "wipe": {
+     "from": "vcol",
+     "t0": 0.0,
+     "t1": 0.45,
+     "dir": "up"
+    },
+    "flash": [
+     [
+      1.43,
+      60
+     ]
+    ]
+   }
+  },
+  {
+   "name": "game",
+   "take": "game",
+   "dur": 5.6,
+   "map": [
+    [
+     0,
+     1.0
+    ],
+    [
+     1.08,
+     2.08
+    ],
+    [
+     2.08,
+     2.38
+    ],
+    [
+     3.1,
+     3.4
+    ],
+    [
+     5.6,
+     5.9
+    ]
+   ],
+   "fx": {
+    "flash": [
+     [
+      0.0,
+      110
+     ]
+    ],
+    "punch": [
+     [
+      0.0,
+      0.05
+     ]
+    ],
+    "dim": [
+     [
+      3.0,
+      0.0
+     ],
+     [
+      3.35,
+      0.35
+     ]
+    ]
+   }
+  }
+ ],
+ "texts": [
+  {
+   "t0": 0.05,
+   "t1": 2.0,
+   "lines": [
+    [
+     "MY HERO HAS",
+     "#ffffff",
+     96
+    ],
+    [
+     "NO SKELETON",
+     "#54f3eb",
+     140
+    ]
+   ],
+   "y": 140
+  },
+  {
+   "t0": 2.0,
+   "t1": 4.5,
+   "lines": [
+    [
+     "50,000 TRIANGLES",
+     "#ffffff",
+     92
+    ],
+    [
+     "0 BONES",
+     "#ff3b5c",
+     140
+    ]
+   ],
+   "y": 140
+  },
+  {
+   "t0": 4.85,
+   "t1": 6.35,
+   "lines": [
+    [
+     "SO HOW DOES",
+     "#ffffff",
+     96
+    ],
+    [
+     "HE MOVE?",
+     "#ffd23f",
+     140
+    ]
+   ],
+   "y": 140
+  },
+  {
+   "t0": 6.45,
+   "t1": 10.1,
+   "lines": [
+    [
+     "4 SECRET",
+     "#ffffff",
+     96
+    ],
+    [
+     "COLORS",
+     "#ff5ad1",
+     140
+    ]
+   ],
+   "y": 140
+  },
+  {
+   "t0": 10.15,
+   "t1": 11.95,
+   "lines": [
+    [
+     "THE SHADER MOVES",
+     "#ffffff",
+     92
+    ],
+    [
+     "EACH COLOR",
+     "#37ff7e",
+     140
+    ]
+   ],
+   "y": 140
+  },
+  {
+   "t0": 12.0,
+   "t1": 14.5,
+   "lines": [
+    [
+     "HE NEVER",
+     "#ffffff",
+     96
+    ],
+    [
+     "WALKS",
+     "#ffcf24",
+     140
+    ]
+   ],
+   "y": 140
+  },
+  {
+   "t0": 14.55,
+   "t1": 15.8,
+   "lines": [
+    [
+     "HIS DASH?",
+     "#ffffff",
+     96
+    ],
+    [
+     "PURE LIGHT",
+     "#54f3eb",
+     140
+    ]
+   ],
+   "y": 140
+  },
+  {
+   "t0": 15.85,
+   "t1": 18.85,
+   "lines": [
+    [
+     "IN THE",
+     "#ffffff",
+     96
+    ],
+    [
+     "GAME",
+     "#54f3eb",
+     140
+    ]
+   ],
+   "y": 140
+  }
+ ],
+ "stamps": [],
+ "kai": {
+  "voice": "/root/build/r27/voice/voice.json",
+  "lines": [
+   [
+    0.1,
+    "My hero has no skeleton.",
+    4
+   ],
+   [
+    2.0,
+    "Fifty thousand triangles. Zero bones.",
+    2
+   ],
+   [
+    4.85,
+    "So how does he move?",
+    1
+   ],
+   [
+    6.45,
+    "Every part is painted a secret color.",
+    2
+   ],
+   [
+    8.75,
+    "The shader reads it, and moves just that part.",
+    2
+   ],
+   [
+    12.0,
+    "He never walks. His legs just drift.",
+    1
+   ],
+   [
+    14.55,
+    "His dash? He turns into light.",
+    3
+   ],
+   [
+    16.45,
+    "In the game, he floats and throws crystals.",
+    2
+   ],
+   [
+    19.0,
+    "Bones or shader? What would you pick?",
+    1
+   ]
+  ]
+ },
+ "pill": "HOW IT'S MADE",
+ "endcard": {
+  "t0": 18.9,
+  "a": "BONES",
+  "b": "SHADER",
+  "q": "WHAT WOULD YOU USE?"
+ }
+}

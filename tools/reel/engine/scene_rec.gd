@@ -38,6 +38,12 @@ func _initialize() -> void:
 	cn.process_priority = 1000
 	root.add_child(cn)
 	logf = FileAccess.open(out + "/" + tag + "_log.jsonl", FileAccess.WRITE)
+	# hero mode extras (env): DASHES="2.0,3.9" scripted dashes, ZOOM=0.5 camera zoom, NOPAUSE=1 keep moving
+	var ds := OS.get_environment("DASHES")
+	st["dashes"] = [] if ds == "" else Array(ds.split(",")).map(func(x): return float(x))
+	st["zoom"] = float(OS.get_environment("ZOOM")) if OS.get_environment("ZOOM") != "" else 0.62
+	st["nopause"] = OS.get_environment("NOPAUSE") == "1"
+	st["dash_done"] = []
 
 func hide_hud() -> void:
 	for c in game.get_children():
@@ -68,7 +74,7 @@ func _process(dt: float) -> bool:
 				step = 1
 		1:
 			if clock > 0.8:
-				game.skin = int(p1) if mode == "hero" else 1
+				game.skin = int(p1) if mode == "hero" else (int(OS.get_environment("SKIN")) if OS.get_environment("SKIN") != "" else 1)
 				seed(777)
 				game.rng.seed = 777
 				game.start_game()
@@ -90,13 +96,29 @@ func setup() -> void:
 	game.sling = 0.0
 	if mode == "hero":
 		var c0 := Vector3(-60, 0, 60)
+		if OS.get_environment("C0") != "":
+			var cc := OS.get_environment("C0").split(",")
+			c0 = Vector3(float(cc[0]), 0, float(cc[1]))
 		game.player.position = c0
 		game.velocity = Vector3.ZERO
 		for i in 10:
 			var aa := TAU * float(i) / 10.0
 			game.spawn_enemy("stin", c0 + Vector3(cos(aa), 0, sin(aa)) * 9.0)
 		st["c0"] = c0
-		cam_zoom = 0.62
+		cam_zoom = st["zoom"]
+	if mode == "hole":
+		var Hh: Vector3 = flat(game.Z_HOLE)
+		var dir := Vector3(0.55, 0, -0.835).normalized()
+		if OS.get_environment("HDIR") != "":
+			var hd := OS.get_environment("HDIR").split(",")
+			dir = Vector3(float(hd[0]), 0, float(hd[1])).normalized()
+		game.player.position = Hh + dir * 48.0
+		game.velocity = -dir * 4.0
+		st["hdir"] = dir
+		cam_zoom = 1.5
+		for i in 9:
+			var a2 := TAU * float(i) / 9.0
+			game.spawn_enemy("stin", game.player.position + Vector3(cos(a2), 0, sin(a2)) * 10.0)
 	if mode == "boss":
 		var H: Vector3 = game.Z_HOLE
 		var away := Vector3(-H.x, 0, -H.z).normalized()
@@ -114,7 +136,9 @@ func find_boss() -> Dictionary:
 	return {}
 
 func drive(t: float) -> void:
-	if mode == "boss":
+	if mode == "hole":
+		drive_hole(t)
+	elif mode == "boss":
 		drive_boss(t)
 	elif mode == "hero":
 		var c0: Vector3 = st["c0"]
@@ -124,7 +148,53 @@ func drive(t: float) -> void:
 		var rel := flat(game.player.position) - c0
 		var ang := atan2(rel.z, rel.x) + 0.8
 		var want := c0 + Vector3(cos(ang), 0, sin(ang)) * 5.0 - flat(game.player.position)
-		game.test_input = want.normalized() if (t > 0.5 and (t < 2.6 or t > 3.6)) else Vector3.ZERO
+		game.test_input = want.normalized() if (t > 0.5 and (st["nopause"] or t < 2.6 or t > 3.6)) else Vector3.ZERO
+		for d in st["dashes"]:
+			if t >= float(d) and not (st["dash_done"] as Array).has(d):
+				(st["dash_done"] as Array).append(d)
+				game.try_dash()
+				st["dash_at"] = t
+
+## Black hole time: approach from far away, orbit at radius p1 (default 12) for p2 seconds (default 6), escape;
+## the clock jump (time debt paid after leaving the slow zone) is logged as "jump" / "jump_s".
+func drive_hole(t: float) -> void:
+	var p: Vector3 = flat(game.player.position)
+	var H: Vector3 = flat(game.Z_HOLE)
+	var rel := p - H
+	var r := rel.length()
+	var radial := rel / maxf(r, 0.001)
+	var tang := Vector3(-radial.z, 0, radial.x)
+	var R := p1 if p1 > 0.0 else 11.0
+	var orbit_s := p2 if p2 > 0.0 else 6.0
+	var d := Vector3.ZERO
+	if not st.has("orbit"):
+		d = -radial
+		if r < R + 6.0:
+			st["orbit"] = t
+	elif t - float(st["orbit"]) < orbit_s:
+		# sweep back and forth on the near (south) side of the hole: never behind its sphere
+		var ang := atan2(rel.x, rel.z)
+		if not st.has("sgn"):
+			st["sgn"] = 1.0
+		if ang < -0.3:
+			st["sgn"] = -1.0
+		elif ang > 0.3:
+			st["sgn"] = 1.0
+		d = tang * float(st["sgn"]) - radial * (r - R) * 0.8 + radial * 0.35
+	else:
+		if not st.has("escape"):
+			st["escape"] = t
+		d = radial
+	if game.foes.size() < 9 and t > 0.4:
+		var aa := randf() * TAU
+		game.spawn_enemy("stin", game.player.position + Vector3(cos(aa), 0, sin(aa)) * 12.0)
+	var gt := float(game.t)
+	if st.has("gt_prev") and gt - float(st["gt_prev"]) > 1.0 and not st.has("jump"):
+		st["jump"] = t
+		st["jump_s"] = snappedf(gt - float(st["gt_prev"]), 0.01)
+	st["gt_prev"] = gt
+	st["dist"] = r
+	game.test_input = d.normalized()
 
 func drive_boss(t: float) -> void:
 	var p: Vector3 = game.player.position
@@ -184,7 +254,12 @@ func cam_update(dt: float) -> void:
 	var b := {}
 	if mode == "hero":
 		want_f = p
-		want_z = 0.62
+		want_z = st["zoom"]
+	if mode == "hole":
+		var Hc: Vector3 = flat(game.Z_HOLE)
+		var dd := p.distance_to(Hc)
+		want_f = p.lerp(Hc, 0.18)
+		want_z = clampf(0.55 + dd * 0.012, 0.68, 1.2)
 	if mode == "boss":
 		b = find_boss()
 		var H: Vector3 = flat(game.Z_HOLE)
@@ -199,7 +274,7 @@ func cam_update(dt: float) -> void:
 		else:
 			want_f = p.lerp(H, 0.22 if t < 2.0 else 0.0)
 			want_z = 1.15
-	var s := clampf(dt * 2.4, 0.0, 1.0)
+	var s := clampf(dt * (5.0 if mode == "hero" else 2.4), 0.0, 1.0)
 	cam_focus = cam_focus.lerp(want_f, s)
 	cam_zoom = lerpf(cam_zoom, want_z, clampf(dt * 1.8, 0.0, 1.0))
 	var cam: Camera3D = game.camera
@@ -209,6 +284,15 @@ func cam_update(dt: float) -> void:
 	var rec := {"f": frame, "t": snappedf(t, 0.0001), "px": p.x, "pz": p.z, "hx": snappedf(pp.x, 0.1), "hy": snappedf(pp.y, 0.1),
 		"cfx": cam_focus.x, "cfz": cam_focus.z, "cz": cam_zoom, "gt": snappedf(game.t, 0.01), "warp": snappedf(game.hole_warp, 0.001),
 		"future": game.future_on, "foes": game.foes.size(), "ts": Engine.time_scale}
+	if mode == "hole":
+		var hs2 := cam.unproject_position(flat(game.Z_HOLE))
+		rec["holex"] = snappedf(hs2.x, 0.1)
+		rec["holey"] = snappedf(hs2.y, 0.1)
+		rec["debt"] = snappedf(float(game.hole_debt), 0.01)
+		rec["dist"] = snappedf(float(st.get("dist", 0.0)), 0.01)
+		for k in ["orbit", "escape", "jump", "jump_s"]:
+			if st.has(k):
+				rec[k] = st[k]
 	if mode == "boss":
 		var hs := cam.unproject_position(flat(game.Z_HOLE))
 		rec["holex"] = snappedf(hs.x, 0.1)
@@ -225,10 +309,16 @@ func cam_update(dt: float) -> void:
 		for k in ["leap", "boss_t", "dash1", "ph2", "ph3", "dash2", "kill", "dead"]:
 			if st.has(k):
 				rec[k] = st[k]
+	if mode == "hero":
+		rec["dash"] = snappedf(float(game.dash_t), 0.001)
+		if st.has("dash_at"):
+			rec["dash_at"] = st["dash_at"]
 	logf.store_line(JSON.stringify(rec))
 	var end_t := 30.0
 	if mode == "hero":
 		end_t = p2 if p2 > 0.0 else 6.0
+	if mode == "hole":
+		end_t = float(st["jump"]) + 3.0 if st.has("jump") else 40.0
 	if mode == "boss" and st.has("dead"):
 		end_t = float(st["dead"]) + 3.2
 	if t > end_t:

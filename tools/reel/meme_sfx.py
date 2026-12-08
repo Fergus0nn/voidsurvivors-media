@@ -167,7 +167,25 @@ def pop():
     return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / 0.035)
 
 
-SOUNDS = {"airhorn": airhorn, "record_scratch": record_scratch, "sad_trombone": sad_trombone, "boom": boom,
+def scan():
+    """Scanner sweep for an X-ray / pass wipe: rising sine with a buzzy edge and a little tremolo."""
+    t = t_(0.55)
+    f = np.geomspace(320, 1900, len(t))
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    x = np.sin(ph) * 0.7 + 0.25 * np.sign(np.sin(ph * 2.0)) * 0.3
+    x *= 0.75 + 0.25 * np.sin(2 * np.pi * 38 * t)
+    x += bandpass_noise(len(t), 2500, 9000, seed=31) * 0.6
+    return reverb(x * env_adsr(len(t), 0.02, 0.18), 0.5, 0.2)
+
+
+def blip(f0=1320.0):
+    """Short UI blip for a label popping in."""
+    t = t_(0.09)
+    return (np.sin(2 * np.pi * f0 * t) + 0.3 * np.sin(2 * np.pi * f0 * 2 * t)) * np.exp(-t / 0.03)
+
+
+SOUNDS = {"scan": scan, "blip_1": lambda: blip(990.0), "blip_2": lambda: blip(1180.0), "blip_3": lambda: blip(1320.0),
+          "blip_4": lambda: blip(1560.0), "airhorn": airhorn, "record_scratch": record_scratch, "sad_trombone": sad_trombone, "boom": boom,
           "boing": boing, "bonk": bonk, "slide_up": lambda: slide(True), "slide_down": lambda: slide(False),
           "ding": ding, "dun_dun_dun": dun_dun_dun, "whoosh": whoosh, "pop": pop}
 

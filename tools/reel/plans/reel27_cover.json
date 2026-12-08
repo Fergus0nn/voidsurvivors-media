@@ -1,0 +1,7 @@
+{
+ "out": "v/2026-12-09_REEL27_hero-with-no-skeleton_cover.jpg",
+ "layout": "single",
+ "frames": [{"src": "/root/build/r27/cover_vcol.jpg", "t": 0.0, "focus": [540, 1000]}],
+ "title": [["MY HERO HAS", "#ffffff"], ["NO SKELETON", "#54f3eb"]],
+ "tag": "VOID SURVIVORS"
+}

@@ -51,6 +51,11 @@ def ease_out(x):
     return 1 - (1 - x) ** 3
 
 
+def ease_in_out(x):
+    x = min(1.0, max(0.0, x))
+    return x * x * (3 - 2 * x)
+
+
 def lerp(a, b, k):
     return a + (b - a) * k
 
@@ -70,6 +75,7 @@ def interp(points, t, default=0.0):
 class Take:
     def __init__(self, d, C, W, H):
         self.pat = d["frames"]
+        self.foff = int(d.get("foff", 0))         # PNG index = logged frame + foff (turntable.gd: -1)
         self.log = []
         for l in open(d["log"]):
             try:
@@ -97,7 +103,7 @@ class Take:
 
     def frame(self, g):
         r = self.rec(g)
-        return Image.open(self.pat % r["f"]).convert("RGB"), r
+        return Image.open(self.pat % (r["f"] + self.foff)).convert("RGB"), r
 
     def cam(self, r):
         """Camera focus x/z + zoom: logged directly by scene_rec.gd, else solved from the planet's screen centre/radius."""
@@ -163,6 +169,7 @@ class Comp:
             self.vdur.append(float(out.strip() or 1.5))
         self.logo = Image.open(os.path.join(HERE, "assets", "logo.png")).convert("RGBA")
         self.rng = random.Random(7)
+        self.bd = self.make_backdrop() if spec.get("backdrop") else None
         self.lines_seed = [(self.rng.random(), self.rng.random(), self.rng.random()) for _ in range(90)]
         self.clean = False
 
@@ -181,7 +188,7 @@ class Comp:
         g = interp(s["map"], u)
         if s.get("by") == "frame":
             r = take.rec_f(g)
-            img = Image.open(take.pat % r["f"]).convert("RGB")
+            img = Image.open(take.pat % (r["f"] + take.foff)).convert("RGB")
             g = r["t"]
         else:
             img, r = take.frame(g)
@@ -190,6 +197,24 @@ class Comp:
         W, H = self.W, self.H
         # ---- footage effects
         arr = np.asarray(img).astype(np.float32)
+        wipe_y = None
+        wp = fx.get("wipe")
+        if wp and wp.get("t0", 0.0) <= u < wp["t1"]:
+            old, _ = self.takes[wp["from"]].frame(g)
+            oa = np.asarray(old).astype(np.float32)
+            k = ease_in_out((u - wp.get("t0", 0.0)) / (wp["t1"] - wp.get("t0", 0.0)))
+            if wp.get("dir", "down") == "down":
+                wipe_y = int(H * k)
+                arr[wipe_y:] = oa[wipe_y:]
+                band = slice(max(0, wipe_y - 70), wipe_y)
+            else:
+                wipe_y = int(H * (1 - k))
+                arr[:wipe_y] = oa[:wipe_y]
+                band = slice(wipe_y, min(H, wipe_y + 70))
+            arr[band] = arr[band] * 1.2 + np.array([3.0, 14.0, 16.0])
+        if s.get("bg") and self.bd is not None:
+            a_ = np.clip((arr.max(axis=2, keepdims=True) - 4.0) / 22.0, 0.0, 1.0)
+            arr = arr + self.backdrop(T) * (1.0 - a_)
         if fx.get("rewind"):
             arr = self.vhs(arr, T)
         gl = fx.get("glitch")
@@ -219,9 +244,14 @@ class Comp:
         pa = fx.get("path")
         if pa and pa[0] <= u <= pa[1]:
             self.draw_path(ov, take, cam, g, pa, u)
+        for rg in fx.get("rings", []):
+            if rg[0] <= u <= rg[1]:
+                self.draw_ring(ov, take, cam, rg, u - rg[0], min(1.0, (u - rg[0]) / 0.35, (rg[1] - u) / 0.3))
         fi = fx.get("field")
         if fi and fi[0] <= u <= fi[1]:
             self.draw_field(ov, r, u - fi[0], min(1.0, (u - fi[0]) / 0.35, (fi[1] - u) / 0.3))
+        if wipe_y is not None:
+            self.draw_scan(ov, wipe_y, fx["wipe"].get("color", "#7ff6ff"))
         img = Image.alpha_composite(img, ov)
         # ---- camera-ish effects: punch + shake
         k = 1.0
@@ -259,9 +289,18 @@ class Comp:
         bb = fx.get("bossbar")
         if bb and bb[0] <= u <= bb[1] and "bhp" in r:
             self.draw_bossbar(ui, r, min(1.0, (u - bb[0]) / 0.3, (bb[1] - u) / 0.2), T)
+        tg_ = fx.get("timegauge")
+        if tg_ and tg_[0] <= u <= tg_[1]:
+            self.draw_timegauge(ui, r, min(1.0, (u - tg_[0]) / 0.3, (tg_[1] - u) / 0.25), T)
+        dc = fx.get("dualclock")
+        if dc and dc[0] <= u <= dc[1]:
+            self.draw_dualclock(ui, take, g, min(1.0, (u - dc[0]) / 0.25, (dc[1] - u) / 0.25), T)
         ck = fx.get("clock")
         if ck and ck[0] <= u <= ck[1]:
             self.draw_clock(ui, take, g, u - ck[0], min(1.0, (u - ck[0]) / 0.25, (ck[1] - u) / 0.25))
+        for co in fx.get("callouts", []):
+            if co[0] <= u <= co[1]:
+                self.draw_callout(ui, r, co, u - co[0], min(1.0, (co[1] - u) / 0.2))
         for tg in fx.get("tags", []):
             if tg[0] <= u <= tg[1]:
                 self.draw_tag(ui, r, tg[2], tg[3], tg[4] if len(tg) > 4 else "#ffffff", min(1.0, (u - tg[0]) / 0.2, (tg[1] - u) / 0.2))
@@ -282,6 +321,90 @@ class Comp:
         return img.convert("RGB")
 
     # ---------------------------------------------------------------- effects
+    def make_backdrop(self):
+        """Deep-space backdrop behind turntable passes: soft nebula + two drifting star layers."""
+        W, H = self.W, self.H
+        rnd = np.random.default_rng(27)
+        yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+        neb = np.zeros((H, W, 3), np.float32)
+        noise = Image.fromarray((rnd.random((H // 16, W // 16)) * 255).astype(np.uint8)).resize((W, H), Image.BICUBIC)
+        noise = np.asarray(noise.filter(ImageFilter.GaussianBlur(40))).astype(np.float32) / 255.0
+        for cx, cy, sg, col in [(0.25, 0.32, 0.42, (120, 60, 220)), (0.8, 0.68, 0.36, (30, 170, 190)),
+                                (0.5, 1.02, 0.5, (150, 50, 170)), (0.85, 0.12, 0.3, (60, 70, 200))]:
+            g = np.exp(-(((xx - cx * W) ** 2 + (yy - cy * H) ** 2) / (2 * (sg * W) ** 2)))
+            neb += g[..., None] * np.array(col, np.float32) * 0.2
+        neb *= (0.55 + 0.9 * noise)[..., None]
+        self.bd_neb = np.clip(neb, 0, 60)
+        self.bd_stars = []
+        for n_, sz, br in [(260, 1, 170), (70, 2, 235)]:
+            lay = Image.new("RGB", (W, H + 600), (0, 0, 0))
+            d = ImageDraw.Draw(lay)
+            for _ in range(n_):
+                x, y = rnd.uniform(0, W), rnd.uniform(0, H + 600)
+                b = int(br * rnd.uniform(0.35, 1.0))
+                tint = (b, b, min(255, b + 25)) if rnd.random() < 0.7 else (min(255, b + 20), b, min(255, b + 30))
+                d.ellipse([x - sz, y - sz, x + sz, y + sz], fill=tint)
+            if sz > 1:
+                lay = Image.blend(lay, lay.filter(ImageFilter.GaussianBlur(4)), 0.35)
+            self.bd_stars.append(np.asarray(lay).astype(np.float32))
+        return True
+
+    def backdrop(self, T):
+        out = self.bd_neb.copy()
+        for i, st in enumerate(self.bd_stars):
+            off = int(T * (10 + 14 * i)) % 600
+            out += st[600 - off:600 - off + self.H] * (0.75 + 0.25 * math.sin(T * (2.1 + i)))
+        return out
+
+    def draw_scan(self, ov, y, colr):
+        """Bright scan line of a wipe between two passes."""
+        lay = Image.new("RGBA", ov.size, (0, 0, 0, 0))
+        d = ImageDraw.Draw(lay)
+        c = hexc(colr)
+        d.rectangle([0, y - 3, self.W, y + 3], fill=c[:3] + (255,))
+        for i in range(14):
+            x = self.rng.uniform(0, self.W)
+            d.ellipse([x - 4, y - 4 - self.rng.uniform(0, 18), x + 4, y + 4], fill=(255, 255, 255, 220))
+        ov.alpha_composite(glow(lay, 18, 2.2))
+        ov.alpha_composite(lay)
+
+    def draw_callout(self, ui, r, co, el, fade):
+        """Label pill at the side of the frame with a leader line to a body part (anchor logged by turntable.gd)."""
+        t0, t1, anc, text, colr, side, ly = co[:7]
+        if anc + "x" not in r:
+            return
+        ax, ay = r[anc + "x"], r[anc + "y"]
+        a = min(1.0, el / 0.15) * fade
+        if a <= 0:
+            return
+        c = hexc(colr, int(255 * a))
+        f = font(SYNC, 32)
+        d = ImageDraw.Draw(ui)
+        tw = d.textlength(text, font=f)
+        bw, bh = tw + 48, 62
+        if side == "l":
+            x0, x1 = 40, 40 + bw
+            jx = x1
+        else:
+            x0, x1 = self.W - 40 - bw, self.W - 40
+            jx = x0
+        k = ease_out((el - 0.08) / 0.3)
+        lay = Image.new("RGBA", ui.size, (0, 0, 0, 0))
+        dl = ImageDraw.Draw(lay)
+        if k > 0:
+            ex, ey = jx + (ax - jx) * k, ly + (ay - ly) * k
+            dl.line([(jx, ly), (ex, ey)], fill=c, width=5)
+            if k > 0.95:
+                pr = 16 + 5 * math.sin(el * 9)
+                dl.ellipse([ax - pr, ay - pr, ax + pr, ay + pr], outline=c, width=5)
+                dl.ellipse([ax - 6, ay - 6, ax + 6, ay + 6], fill=c)
+        ui.alpha_composite(glow(lay, 8, 1.6))
+        ui.alpha_composite(lay)
+        sc = 0.85 + 0.15 * ease_out(el / 0.2)
+        cy = ly
+        d.rounded_rectangle([x0, cy - bh / 2 * sc, x1, cy + bh / 2 * sc], 30, fill=(8, 6, 20, int(225 * a)), outline=c, width=4)
+        d.text(((x0 + x1) / 2, cy + 1), text, font=f, fill=c, anchor="mm")
+
     def vhs(self, arr, T):
         H, W = arr.shape[:2]
         rnd = np.random.default_rng(int(T * 1000))
@@ -379,6 +502,84 @@ class Comp:
         d.rounded_rectangle([cx - 250, cy - 105, cx + 250, cy + 105], 30, fill=(10, 4, 22, int(200 * a)), outline=(224, 123, 255, int(255 * a)), width=4)
         d.text((cx, cy), txt, font=font(CHAKRA, 150), fill=(255, 255, 255, int(255 * a)), anchor="mm")
         ui.alpha_composite(glow(lay, 12, 1.2))
+        ui.alpha_composite(lay)
+
+    def draw_ring(self, ov, take, cam, rg, el, a):
+        """Dashed circle on the flight plane (world x/z, radius R) with a label pill at its top."""
+        t0, t1, cx, cz, R, colr = rg[:6]
+        label = rg[6] if len(rg) > 6 else ""
+        grow = ease_out(el / 0.5)
+        pts = [take.project(cam, cx + math.cos(i / 96 * math.tau) * R * (0.6 + 0.4 * grow),
+                            cz + math.sin(i / 96 * math.tau) * R * (0.6 + 0.4 * grow)) for i in range(97)]
+        lay = Image.new("RGBA", ov.size, (0, 0, 0, 0))
+        d = ImageDraw.Draw(lay)
+        c = hexc(colr, int(235 * a))
+        off = int(el * 6) % 2
+        for i in range(1, len(pts)):
+            if (i + off) % 4 != 0:
+                d.line([pts[i - 1], pts[i]], fill=c, width=7)
+        ov.alpha_composite(glow(lay, 9, 1.5))
+        ov.alpha_composite(lay)
+        if label:
+            top = min(pts, key=lambda q: q[1] if 0 < q[0] < self.W else 1e9)
+            x, y = min(max(top[0], 200), self.W - 200), max(top[1], 480)
+            dl = ImageDraw.Draw(ov)
+            f = font(SYNC, 30)
+            tw = dl.textlength(label, font=f)
+            dl.rounded_rectangle([x - tw / 2 - 22, y - 30, x + tw / 2 + 22, y + 30], 28, fill=(10, 4, 24, int(215 * a)), outline=c, width=3)
+            dl.text((x, y), label, font=f, fill=c, anchor="mm")
+
+    def draw_timegauge(self, ui, r, a, T):
+        """Time speed dial: x1.0 (full) -> x0.5 near the black hole (r["warp"])."""
+        W = self.W
+        cx, cy, R = W / 2, 1470, 205
+        w = max(0.0, min(1.0, float(r.get("warp", 1.0))))
+        k = (w - 0.5) / 0.5
+        lay = Image.new("RGBA", ui.size, (0, 0, 0, 0))
+        d = ImageDraw.Draw(lay)
+        d.rounded_rectangle([cx - R - 46, cy - R - 40, cx + R + 46, cy + 96], 44, fill=(10, 4, 24, int(185 * a)))
+        a0, a1 = 180, 360
+        d.arc([cx - R, cy - R, cx + R, cy + R], a0, a1, fill=(255, 255, 255, int(55 * a)), width=26)
+        segs = 48
+        for i in range(int(segs * max(0.0, k) + 0.5)):
+            kk = i / segs
+            col = (int(lerp(201, 120, 1 - kk)), int(lerp(166, 90, 1 - kk)), 255, int(255 * a))
+            s0 = a0 + (a1 - a0) * i / segs
+            d.arc([cx - R, cy - R, cx + R, cy + R], s0, s0 + (a1 - a0) / segs * 0.8, fill=col, width=26)
+        ang = math.radians(a0 + (a1 - a0) * max(0.0, k))
+        d.line([(cx, cy), (cx + math.cos(ang) * (R - 20), cy + math.sin(ang) * (R - 20))], fill=(255, 255, 255, int(255 * a)), width=8)
+        d.ellipse([cx - 16, cy - 16, cx + 16, cy + 16], fill=(255, 255, 255, int(255 * a)))
+        ui.alpha_composite(glow(lay, 9, 1.3))
+        ui.alpha_composite(lay)
+        t2 = Image.new("RGBA", ui.size, (0, 0, 0, 0))
+        dt = ImageDraw.Draw(t2)
+        slow = w < 0.95
+        col = (201, 166, 255, int(255 * a)) if slow else (255, 255, 255, int(255 * a))
+        stroke_text(dt, (cx, cy - 70), f"\u00d7{w:.2f}", font(CHAKRA, 104), col, 6)
+        dt.text((cx, cy + 30), "TIME SPEED", font=font(SYNC, 27), fill=(220, 205, 255, int(235 * a)), anchor="mm")
+        dt.text((cx, cy + 70), "SLOW MOTION" if slow else "NORMAL", font=font(CHAKRA, 40), fill=(255, 255, 255, int(220 * a)), anchor="mm")
+        ui.alpha_composite(t2)
+
+    def draw_dualclock(self, ui, take, g, a, T):
+        """Two clocks: YOU (game clock) vs OUT THERE (game clock + time debt). After the jump the YOU clock spins up."""
+        r = take.rec(g)
+        you = float(r.get("gt", 0.0))
+        out = you + float(r.get("debt", 0.0))
+        jt = r.get("jump")
+        if jt is not None and g >= jt:
+            js = float(r.get("jump_s", 0.0))
+            k = min(1.0, (g - jt) / 0.9)
+            you = (you - js) + js * (1 - (1 - k) ** 2)
+            out = max(out, float(r.get("gt", 0.0)))
+        lay = Image.new("RGBA", ui.size, (0, 0, 0, 0))
+        d = ImageDraw.Draw(lay)
+        for i, (lab, val, colr) in enumerate([("YOU", you, (201, 166, 255)), ("OUT THERE", out, (255, 255, 255))]):
+            cx, cy = (290 if i == 0 else 790), 700
+            d.rounded_rectangle([cx - 225, cy - 95, cx + 225, cy + 95], 28, fill=(10, 4, 22, int(205 * a)), outline=colr + (int(255 * a),), width=4)
+            m, s_ = int(val) // 60, int(val) % 60
+            d.text((cx, cy + 8), f"{m:01d}:{s_:02d}", font=font(CHAKRA, 120), fill=colr + (int(255 * a),), anchor="mm")
+            d.text((cx, cy - 128), lab, font=font(SYNC, 30), fill=colr + (int(255 * a),), anchor="mm", stroke_width=4, stroke_fill=(0, 0, 0, int(255 * a)))
+        ui.alpha_composite(glow(lay, 10, 1.1))
         ui.alpha_composite(lay)
 
     def draw_tag(self, ui, r, who, text, colr, a):
