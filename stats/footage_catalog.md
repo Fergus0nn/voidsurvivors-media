@@ -175,6 +175,7 @@ Workspace: /root/build/rec1130/rec1130_sparse.mp4 (66 parts of 50,331,648 B; sta
 - Engine: rb_gore 1–130 (EP5)
 - Engine render (reel 25 "HOW IT WORKS #1 – PLANETS ARE CATAPULTS", 8. 12. 2026): out_final hook 9.9–11.9, rewind 11.9→3.0 (reverse), sideways 1.2–4.3, build 4.3–9.55 (1.19×), launch 9.55–11.8 (0.3× slow-mo 10.5–11.0), end 11.8–14.15; out_bonk 0.7–3.0
 - Engine render (reel 26 "THE RAREST BOSS IS YOU", 8. 12. 2026): out_boss (scene_rec.gd boss mode, seed 777, black hole → future leap → mirror boss): hook 9.0–11.2, glitch tear 11.2→0.2, leap + clock 0–4.4, fight 4.4–9.0 and 11.2–13.8, kill frames 439–540 (slow-mo), cover = clean still 13.4 "THE BOSS IS YOU"
+- Engine turntable + render (reel 27 "MY HERO HAS NO SKELETON", 8. 12. 2026): tt_litA 0–2.6, tt_wire 0.9–5.2, tt_clay 4.3–6.9, tt_vcol 6.1–13.95 (throws 10.15 / 10.95, flying pose 12.0–14.6), tt_litB 13.2–16.0 (phase dissolve 14.75–15.75); out_wander (Lone Wanderer vs shadows at the spawn point, zoom 0.5, phase-shift dashes at 2.12 and 4.02) used 1.0–5.9; cover = vcol still (clock 9.6) "MY HERO HAS NO SKELETON"
 - REC C: 569.6–572.2, 587.5–589.1, 593.0–593.6, 601.8–604.6, 985.2–988.4, 1000.0–1000.6, 1002.4–1004.65, 1337.0–1341.6, 1344.0–1345.5, 1347.7–1349.3, 1664.0–1666.6, title still 1689.5 (reel 3 "3 BOSSES. 1 RUN."); 787–791, 794.5–801.5, 802.3–808.6, 864.3–871.3 (short horde_01 "THEY CAME FROM EVERYWHERE")
 
 ## Notes
