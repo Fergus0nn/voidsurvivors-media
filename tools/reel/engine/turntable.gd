@@ -237,7 +237,7 @@ func setup_lod(world: Node3D, cm: CylinderMesh, tm: TorusMesh, disc: MeshInstanc
 func lod_motion(t: float) -> Dictionary:
 	var thr := ramp(t, 8.0, 8.6) * (1.0 - ramp(t, 10.0, 10.6))
 	var clk := ramp(t, 10.8, 11.8) * (1.0 - ramp(t, 12.3, 13.2))
-	var ph := ramp(t, 13.8, 14.2) * (1.0 - ramp(t, 14.4, 14.9))
+	var ph := (ramp(t, 13.8, 14.3) * (1.0 - ramp(t, 14.5, 15.0))) * 0.62
 	var wr := ramp(t, 15.2, 15.8)
 	if motion != "demo":
 		thr = 0.0; clk = 0.0; ph = 0.0; wr = 0.0

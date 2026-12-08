@@ -1,0 +1,8 @@
+{
+ "out": "v/2026-12-11_REEL32_mothership-can-vanish_cover.jpg",
+ "layout": "single",
+ "frames": [{"src": "/root/build/r32/clean_02.80.jpg", "t": 0.0, "focus": [640, 1137], "zoom": 1.5}],
+ "title": [["THIS SHIP", "#ffffff"], ["CAN VANISH", "#c9a8ff"]],
+ "title_y": 1250,
+ "tag": "HOW IT'S MADE"
+}

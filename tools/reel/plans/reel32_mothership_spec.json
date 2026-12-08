@@ -1,0 +1,409 @@
+{
+ "fps": 60,
+ "backdrop": true,
+ "takes": {
+  "lodA": {
+   "frames": "/root/build/rec/tt_lodA/f%08d.png",
+   "log": "/root/build/rec/tt_lodA/lodA_log.jsonl",
+   "foff": -1
+  },
+  "lodW": {
+   "frames": "/root/build/rec/tt_lodW/f%08d.png",
+   "log": "/root/build/rec/tt_lodW/lodW_log.jsonl",
+   "foff": -1
+  },
+  "lodC": {
+   "frames": "/root/build/rec/tt_lodC/f%08d.png",
+   "log": "/root/build/rec/tt_lodC/lodC_log.jsonl",
+   "foff": -1
+  },
+  "lodB": {
+   "frames": "/root/build/rec/tt_lodB/f%08d.png",
+   "log": "/root/build/rec/tt_lodB/lodB_log.jsonl",
+   "foff": -1
+  },
+  "lodP": {
+   "frames": "/root/build/rec/tt_lodP/f%08d.png",
+   "log": "/root/build/rec/tt_lodP/lodP_log.jsonl",
+   "foff": -1
+  },
+  "ship": {
+   "frames": "/root/build/rec/out_ship/f%08d.png",
+   "log": "/root/build/rec/out_ship/ship_log.jsonl"
+  }
+ },
+ "segments": [
+  {
+   "name": "hook",
+   "take": "lodA",
+   "dur": 3.0,
+   "map": [
+    [
+     0,
+     10.55
+    ],
+    [
+     3.0,
+     13.05
+    ]
+   ],
+   "bg": true,
+   "fx": {
+    "zoom": [
+     [
+      0,
+      1.08
+     ],
+     [
+      3.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "name": "wire",
+   "take": "lodW",
+   "dur": 3.2,
+   "map": [
+    [
+     0,
+     0.95
+    ],
+    [
+     3.2,
+     4.15
+    ]
+   ],
+   "bg": true,
+   "fx": {
+    "flash": [
+     [
+      0.0,
+      90
+     ]
+    ]
+   }
+  },
+  {
+   "name": "clay",
+   "take": "lodC",
+   "dur": 2.15,
+   "map": [
+    [
+     0,
+     4.15
+    ],
+    [
+     2.15,
+     6.3
+    ]
+   ],
+   "bg": true,
+   "fx": {
+    "wipe": {
+     "from": "lodW",
+     "t0": 0.0,
+     "t1": 0.45,
+     "color": "#dcdcff"
+    }
+   }
+  },
+  {
+   "name": "lit",
+   "take": "lodB",
+   "dur": 2.75,
+   "map": [
+    [
+     0,
+     6.3
+    ],
+    [
+     0.6,
+     6.9
+    ],
+    [
+     2.75,
+     10.3
+    ]
+   ],
+   "bg": true,
+   "fx": {
+    "wipe": {
+     "from": "lodC",
+     "t0": 0.0,
+     "t1": 0.45,
+     "dir": "up",
+     "color": "#b48cff"
+    }
+   }
+  },
+  {
+   "name": "phase",
+   "take": "lodP",
+   "dur": 1.8,
+   "map": [
+    [
+     0,
+     13.55
+    ],
+    [
+     1.8,
+     15.25
+    ]
+   ],
+   "bg": true,
+   "fx": {
+    "flash": [
+     [
+      0.0,
+      90
+     ]
+    ]
+   }
+  },
+  {
+   "name": "game1",
+   "take": "ship",
+   "dur": 1.7,
+   "map": [
+    [
+     0,
+     9.95
+    ],
+    [
+     1.7,
+     11.65
+    ]
+   ],
+   "fx": {
+    "flash": [
+     [
+      0.0,
+      100
+     ]
+    ]
+   }
+  },
+  {
+   "name": "game2",
+   "take": "ship",
+   "dur": 2.3,
+   "map": [
+    [
+     0,
+     15.6
+    ],
+    [
+     2.3,
+     17.9
+    ]
+   ],
+   "fx": {
+    "flash": [
+     [
+      0.0,
+      110
+     ]
+    ],
+    "shake": [
+     [
+      1.2,
+      10
+     ]
+    ]
+   }
+  },
+  {
+   "name": "end",
+   "take": "ship",
+   "dur": 2.4,
+   "map": [
+    [
+     0,
+     17.9
+    ],
+    [
+     2.4,
+     18.95
+    ]
+   ],
+   "fx": {
+    "dim": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.4,
+      0.35
+     ]
+    ]
+   }
+  }
+ ],
+ "texts": [
+  {
+   "t0": 0.05,
+   "t1": 3.0,
+   "lines": [
+    [
+     "THIS SHIP",
+     "#ffffff",
+     104
+    ],
+    [
+     "CAN VANISH",
+     "#b48cff",
+     150
+    ]
+   ],
+   "y": 140
+  },
+  {
+   "t0": 3.15,
+   "t1": 4.7,
+   "lines": [
+    [
+     "THE ORIGINAL",
+     "#ffffff",
+     96
+    ],
+    [
+     "480,000 TRIANGLES",
+     "#ff6b6b",
+     104
+    ]
+   ],
+   "y": 140
+  },
+  {
+   "t0": 4.7,
+   "t1": 6.2,
+   "lines": [
+    [
+     "IN THE GAME",
+     "#ffffff",
+     96
+    ],
+    [
+     "70,000",
+     "#5ff2ff",
+     160
+    ]
+   ],
+   "y": 140
+  },
+  {
+   "t0": 6.25,
+   "t1": 8.35,
+   "lines": [
+    [
+     "7× LIGHTER",
+     "#ffffff",
+     104
+    ],
+    [
+     "SAME SHAPE",
+     "#dcdcff",
+     140
+    ]
+   ],
+   "y": 140
+  },
+  {
+   "t0": 8.4,
+   "t1": 11.1,
+   "lines": [
+    [
+     "LIGHT FLOWS",
+     "#ffffff",
+     104
+    ],
+    [
+     "NOSE TO TAIL",
+     "#b48cff",
+     136
+    ]
+   ],
+   "y": 140
+  },
+  {
+   "t0": 11.15,
+   "t1": 12.9,
+   "lines": [
+    [
+     "RIFT JUMP:",
+     "#ffffff",
+     104
+    ],
+    [
+     "IT SPLITS",
+     "#ff6bd5",
+     150
+    ]
+   ],
+   "y": 140
+  },
+  {
+   "t0": 12.95,
+   "t1": 16.9,
+   "lines": [
+    [
+     "IN THE",
+     "#ffffff",
+     100
+    ],
+    [
+     "GAME",
+     "#b48cff",
+     150
+    ]
+   ],
+   "y": 140
+  }
+ ],
+ "stamps": [],
+ "kai": {
+  "voice": "/root/build/r32/voice/voice.json",
+  "lines": [
+   [
+    0.1,
+    "This ship can turn invisible. Here's how it's built.",
+    2
+   ],
+   [
+    3.15,
+    "The original had four hundred eighty thousand triangles. The game gets seventy thousand.",
+    2
+   ],
+   [
+    8.7,
+    "Light pulses through it, nose to tail.",
+    1
+   ],
+   [
+    11.1,
+    "And when it jumps through a rift, it splits into slices.",
+    3
+   ],
+   [
+    14.4,
+    "In the game, it hunts you like a fighter jet.",
+    4
+   ],
+   [
+    17.0,
+    "Cloak, or rift jump?",
+    1
+   ]
+  ]
+ },
+ "pill": "HOW IT'S MADE",
+ "endcard": {
+  "t0": 16.9,
+  "a": "CLOAK",
+  "b": "RIFT JUMP",
+  "q": "BEST TRICK?"
+ }
+}

@@ -78,7 +78,7 @@ def main(p):
         img.paste(top, (0, 0))
         img.paste(bot, (0, H // 2))
     else:
-        img = ImageEnhance.Brightness(cover_fit(fr[0], W, H, 1.15, c["frames"][0].get("focus"))).enhance(0.9)
+        img = ImageEnhance.Brightness(cover_fit(fr[0], W, H, c["frames"][0].get("zoom", 1.15), c["frames"][0].get("focus"))).enhance(0.9)
     img = img.convert("RGBA")
     # dark band behind the title, centred
     lines = c["title"]
@@ -86,7 +86,7 @@ def main(p):
     fonts = [fit_size(d0, t, TITLE_FONTS, 940, 210 if len(t) > 3 else 120) for t, _ in lines]
     heights = [f.size * 1.02 for f in fonts]
     total = sum(heights)
-    y0 = H / 2 - total / 2
+    y0 = c.get("title_y", H / 2) - total / 2      # optional "title_y": centre of the title block (keep it inside y 420-1500)
     band = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     bd = ImageDraw.Draw(band)
     bd.rectangle([0, y0 - 50, W, y0 + total + 40], fill=(6, 3, 14, 170))
