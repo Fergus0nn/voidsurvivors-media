@@ -113,7 +113,9 @@ func setup() -> void:
 		game.velocity = Vector3.ZERO
 		cam_zoom = float(OS.get_environment("ZOOM")) if OS.get_environment("ZOOM") != "" else 2.2
 		game.nova_set_phase("proto", false)
-		Engine.time_scale = float(OS.get_environment("TS")) if OS.get_environment("TS") != "" else 12.0
+		Engine.time_scale = float(OS.get_environment("TS")) if OS.get_environment("TS") != "" else 3.0
+		st["nx_extra"] = float(OS.get_environment("NX")) if OS.get_environment("NX") != "" else 0.25
+		st["boom_ts"] = float(OS.get_environment("BOOMTS")) if OS.get_environment("BOOMTS") != "" else 0.5
 		st["ts"] = Engine.time_scale
 	if mode == "worm":
 		var Aw: Vector3 = flat(game.Z_PORTAL_A)
@@ -235,18 +237,28 @@ func drive_nova(t: float) -> void:
 	if ph != String(st.get("ph_prev", "")):
 		st["ph_" + ph] = frame
 		st["ph_prev"] = ph
-		if ph == "warn":
-			Engine.time_scale = 1.0
-			var N: Vector3 = flat(game.Z_NOVA)
-			for i in 30:
-				var a6 := TAU * float(i) / 30.0
-				game.spawn_enemy("stin", N + Vector3(cos(a6), 0, sin(a6)) * randf_range(26.0, 54.0))
 		if ph == "remnant":
 			st["remnant_f"] = frame
-	# keep the fast-forward: the game resets Engine.time_scale on hits (hit_pause) and cinematic slow-mo
+	# speed per phase, enforced every frame (the game resets Engine.time_scale on hits and cinematic slow-mo)
+	game.hitstop_cd = 1.0
 	if ph == "proto" or ph == "main" or ph == "giant" or ph == "unstable":
-		Engine.time_scale = float(st.get("ts", 12.0))
-		game.hitstop_cd = 1.0
+		Engine.time_scale = float(st.get("ts", 3.0))
+		game.nova_t -= float(st["nx_extra"])          # the star's life in fast-forward
+		game.nova_k += float(st["nx_extra"])
+	elif ph == "warn":
+		Engine.time_scale = float(st.get("ts", 3.0)) if game.nova_t > 3.0 else 1.0
+		if game.nova_t <= 2.0 and not st.has("horde_f"):
+			st["horde_f"] = frame
+			var N: Vector3 = flat(game.Z_NOVA)
+			var toh := (flat(game.player.position) - N).normalized()
+			var base := atan2(toh.z, toh.x)
+			for i in 30:
+				var a6 := base + lerpf(-1.75, 1.75, float(i) / 29.0) + randf_range(-0.05, 0.05)
+				game.spawn_enemy("stin", N + Vector3(cos(a6), 0, sin(a6)) * randf_range(12.0, 40.0))
+	elif ph == "boom":
+		Engine.time_scale = float(st["boom_ts"])
+	else:
+		Engine.time_scale = 1.0
 	game.test_input = Vector3.ZERO
 	game.velocity = Vector3.ZERO
 
@@ -530,7 +542,7 @@ func cam_update(dt: float) -> void:
 		want_f = p
 		want_z = st["zoom"]
 	if mode == "nova":
-		want_f = p.lerp(flat(game.Z_NOVA), 0.55)
+		want_f = p.lerp(flat(game.Z_NOVA), float(OS.get_environment("NFOC")) if OS.get_environment("NFOC") != "" else 0.55)
 		want_z = cam_zoom
 	if mode == "worm":
 		want_f = p
@@ -598,6 +610,11 @@ func cam_update(dt: float) -> void:
 		rec["nst"] = String(game.nova_state)
 		rec["nt"] = snappedf(float(game.nova_t), 0.01)
 		rec["tsc"] = Engine.time_scale
+		rec["nk"] = snappedf(float(game.nova_k), 0.01)
+		rec["front"] = snappedf(float(game.nova_prog) * float(game.NOVA_R), 0.01) if String(game.nova_state) == "boom" else 0.0
+		var rr := cam.unproject_position(flat(game.Z_NOVA) + Vector3(float(game.NOVA_R), 0, 0))
+		rec["r60"] = snappedf(rr.x - ns.x, 0.1)
+		rec["hd"] = snappedf(flat(game.player.position).distance_to(flat(game.Z_NOVA)), 0.1)
 		for k in st:
 			if String(k).begins_with("ph_") and k != "ph_prev":
 				rec[k] = st[k]
@@ -745,7 +762,7 @@ func cam_update(dt: float) -> void:
 		end_t = float(st["jump2"]) + 2.6 if st.has("jump2") else 30.0
 	if mode == "nova":
 		end_t = 1e9
-		if st.has("remnant_f") and frame - int(st["remnant_f"]) > 200:
+		if st.has("remnant_f") and frame - int(st["remnant_f"]) > 150:
 			end_t = 0.0
 	if mode == "boss" and st.has("dead"):
 		end_t = float(st["dead"]) + 3.2

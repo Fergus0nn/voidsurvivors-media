@@ -1,0 +1,31 @@
+{
+ "fps": 60,
+ "takes": {"worm": {"frames": "/root/build/rec/out_worm/f%08d.png", "log": "/root/build/rec/out_worm/worm_log.jsonl", "foff": -1}},
+ "segments": [
+  {"name": "hook", "take": "worm", "dur": 2.42, "map": [[0, 0.35], [2.42, 2.217]],
+   "fx": {"callouts": [[0.45, 2.3, "a", "LIVE VIEW", "#c9a8ff", "r", 560]]}},
+  {"name": "jump1", "take": "worm", "dur": 2.53, "map": [[0, 2.25], [0.5, 2.45], [2.53, 3.9]],
+   "fx": {"flash": [[0.0, 120]], "shake": [[0.0, 14]], "punch": [[0.0, 0.06]], "aberr": [[0.0, 0.5, 10]],
+          "callouts": [[0.35, 1.6, "b", "WORMHOLE B", "#9fe4ff", "l", 1220]]}},
+  {"name": "back", "take": "worm", "dur": 1.7, "map": [[0, 3.9], [1.7, 6.75]],
+   "fx": {"lines": [[0.0, 1.7, 0.35, 0.6]]}},
+  {"name": "jump2", "take": "worm", "dur": 2.95, "map": [[0, 6.783], [0.5, 6.98], [2.95, 8.3]],
+   "fx": {"flash": [[0.0, 120]], "shake": [[0.0, 14]], "punch": [[0.0, 0.06]], "aberr": [[0.0, 0.5, 10]],
+          "zoom": [[0.0, 1.0], [0.8, 1.0], [1.6, 1.5], [2.95, 1.55]], "zoomc": "a",
+          "callouts": [[1.0, 2.9, "a", "CAM 2 · LIVE", "#ff6b6b", "l", 600]]}},
+  {"name": "end", "take": "worm", "dur": 1.9, "map": [[0, 8.3], [1.9, 9.35]],
+   "fx": {"dim": [[0.0, 0.0], [0.4, 0.35]]}}
+ ],
+ "texts": [
+  {"t0": 0.05, "t1": 2.42, "lines": [["THIS HOLE", "#ffffff", 104], ["IS A WINDOW", "#c9a8ff", 128]], "y": 1250},
+  {"t0": 2.5, "t1": 4.95, "lines": [["435 UNITS", "#ffffff", 104], ["IN 0 SECONDS", "#9fe4ff", 124]], "y": 140},
+  {"t0": 5.0, "t1": 6.65, "lines": [["AND BACK", "#ffffff", 104], ["BOTH WAYS", "#ffd23f", 140]], "y": 140},
+  {"t0": 6.75, "t1": 9.6, "lines": [["A 2ND CAMERA", "#ffffff", 104], ["FILMS THE OTHER END", "#ff9ad0", 104]], "y": 140}
+ ],
+ "stamps": [],
+ "kai": {"voice": "/root/build/r33/voice2/voice.json",
+  "lines": [[0.1, "This hole is a live window.", 1], [1.95, "Fly in, and you pop out across the map. Instantly.", 3],
+            [5.35, "And it works both ways.", 2], [7.2, "A second camera films the other side.", 4], [9.75, "Wormhole, or white hole?", 1]]},
+ "pill": "HOW IT WORKS  #5",
+ "endcard": {"t0": 9.6, "a": "WORMHOLE", "b": "WHITE HOLE", "q": "BEST SHORTCUT?"}
+}

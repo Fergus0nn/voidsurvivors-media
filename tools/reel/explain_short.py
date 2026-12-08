@@ -301,6 +301,13 @@ class Comp:
             big = img.resize((nw, nh), Image.BILINEAR)
             ox = (nw - W) / 2 - sx
             oy = (nh - H) / 2 - sy
+            zc = fx.get("zoomc")          # zoom toward a point: [x, y] or a logged anchor name ("a" -> ax/ay)
+            if zc is not None and r is not None:
+                zp = (r.get(zc + "x"), r.get(zc + "y")) if isinstance(zc, str) else tuple(zc)
+                if zp[0] is not None and zp[1] is not None:
+                    zx, zy = min(max(zp[0], 0), W), min(max(zp[1], 0), H)
+                    ox = min(max(zx * k2 - zx - sx, 0), nw - W)
+                    oy = min(max(zy * k2 - zy - sy, 0), nh - H)
             img = big.crop((int(ox), int(oy), int(ox) + W, int(oy) + H))
         # ---- speed lines (screen space)
         for t0, t1, k0, k1 in fx.get("lines", []):

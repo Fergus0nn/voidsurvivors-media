@@ -1,0 +1,32 @@
+{
+ "video": "/root/build/r33/reel33_noaudio.mp4",
+ "out": "/root/build/r33/reel33_final.mp4",
+ "work": "/root/build/r33/audio",
+ "sfx_dir": "/root/build/boss/sfx_all",
+ "music": "/mnt/user-data/uploads/VOID_SURVIVORS_v0_6_3D_UNIVERSE/assets/audio/music/menu.ogg",
+ "music_start": 30.0,
+ "bed_lufs": -16,
+ "duck_db": 4,
+ "target": -14,
+ "fade_out": 1.0,
+ "music_dips": [[2.3, 2.9, -6, 0.1], [6.55, 7.1, -6, 0.1]],
+ "accents": [
+  [0.0, "prazdnota_septani", -14, 2.0],
+  [0.45, "blip_1", -10, 0.3],
+  [2.36, "portal", -2, 1.6],
+  [2.42, "whoosh", -8, 0.6],
+  [2.77, "blip_2", -10, 0.3],
+  [4.95, "whoosh", -10, 0.5],
+  [6.6, "portal", -2, 1.6],
+  [6.65, "whoosh", -8, 0.6],
+  [7.65, "scan", -9, 0.9],
+  [9.6, "pop", -6, 0.4]
+ ],
+ "action": [[0.0, 9.6]],
+ "action_db": -24,
+ "seed": 33,
+ "voice": "/root/build/r33/voice2/voice.json",
+ "voice_lufs": -15,
+ "voice_duck_db": 8,
+ "voice_duck_sfx_db": 4
+}

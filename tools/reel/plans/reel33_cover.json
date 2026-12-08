@@ -1,0 +1,27 @@
+{
+ "out": "v/2026-12-12_REEL33_this-hole-is-a-window_cover.jpg",
+ "layout": "single",
+ "frames": [
+  {
+   "src": "/root/build/rec/out_worm/f00000497.png",
+   "t": 0.0,
+   "focus": [
+    522,
+    1159
+   ],
+   "zoom": 1.3
+  }
+ ],
+ "title": [
+  [
+   "THIS HOLE",
+   "#ffffff"
+  ],
+  [
+   "IS A WINDOW",
+   "#c9a8ff"
+  ]
+ ],
+ "title_y": 1330,
+ "tag": "HOW IT WORKS #5"
+}
