@@ -1,0 +1,49 @@
+{
+ "fps": 30,
+ "C": [181.4545, -110.211],
+ "takes": {
+  "orbit": {"frames": "/root/build/rec/out_final/f%08d.png", "log": "/root/build/rec/out_final/final_log.jsonl"},
+  "bonk": {"frames": "/root/build/rec/out_bonk/f%08d.png", "log": "/root/build/rec/out_bonk/bonk_log.jsonl"}
+ },
+ "segments": [
+  {"name": "hook", "take": "orbit", "dur": 2.0, "map": [[0, 9.9], [2.0, 11.9]],
+   "fx": {"trail": [-0.3, 2.0], "lines": [[-0.1, 2.0, 0.8, 1.0]], "flash": [[0.8, 130]], "punch": [[0.8, 0.09]], "shake": [[0.8, 14]], "aberr": [[0.8, 1.25, 9]]}},
+  {"name": "rewind", "take": "orbit", "dur": 0.6, "map": [[0, 11.9], [0.6, 3.0]], "fx": {"rewind": true, "flash": [[0.52, 120]]}},
+  {"name": "bonk", "take": "bonk", "dur": 2.3, "map": [[0, 0.7], [1.5, 2.42], [2.3, 3.0]],
+   "fx": {"punch": [[1.5, 0.07]], "shake": [[1.5, 26]], "flash": [[1.5, 70]], "aberr": [[1.5, 2.0, 7]]}},
+  {"name": "sideways", "take": "orbit", "dur": 3.1, "map": [[0, 1.2], [3.1, 4.3]],
+   "fx": {"path": [0.15, 2.7, 2.6], "field": [0.35, 3.1], "trail": [1.3, 3.1], "gauge": [1.7, 3.1], "flash": [[0.0, 50]]}},
+  {"name": "build", "take": "orbit", "dur": 4.4, "map": [[0, 4.3], [4.4, 9.55]],
+   "fx": {"trail": [0, 4.4, 2.4], "gauge": [0, 4.4], "lines": [[0, 4.4, 0.1, 0.8]]}},
+  {"name": "launch", "take": "orbit", "dur": 3.42, "map": [[0, 9.55], [0.95, 10.5], [2.62, 11.0], [3.42, 11.8]],
+   "fx": {"trail": [0, 3.42], "gauge": [0, 1.6], "lines": [[0, 3.42, 0.85, 1.0]], "flash": [[1.63, 150]], "punch": [[1.63, 0.12]],
+          "shake": [[1.63, 22]], "aberr": [[1.63, 2.3, 12]]}},
+  {"name": "end", "take": "orbit", "dur": 3.6, "map": [[0, 11.8], [2.4, 14.15], [3.6, 14.15]],
+   "fx": {"trail": [0, 0.22], "lines": [[0, 1.2, 0.8, 0.0]], "dim": [[0, 0], [0.25, 0.0], [0.6, 0.5], [3.6, 0.55]]}}
+ ],
+ "texts": [
+  {"t0": -0.2, "t1": 2.0, "lines": [["PLANETS ARE", "#ffffff", 112], ["CATAPULTS", "#ffd23f", 150]], "y": 160},
+  {"t0": 2.65, "t1": 4.85, "lines": [["FLY STRAIGHT", "#ffffff", 104], ["AT IT?", "#ff6b5f", 130]], "y": 160},
+  {"t0": 4.95, "t1": 7.95, "lines": [["SKIM PAST IT", "#ffffff", 104], ["SIDEWAYS", "#5ff2ff", 150]], "y": 160},
+  {"t0": 8.05, "t1": 10.35, "lines": [["GRAVITY", "#ffffff", 104], ["ADDS SPEED", "#ffd23f", 140]], "y": 160},
+  {"t0": 10.35, "t1": 12.35, "lines": [["FASTER", "#ffffff", 104], ["AND FASTER", "#ffd23f", 140]], "y": 160},
+  {"t0": 12.45, "t1": 14.0, "lines": [["THEN IT", "#ffffff", 104], ["FLINGS YOU", "#ffd23f", 140]], "y": 160}
+ ],
+ "stamps": [
+  {"t0": 4.1, "t1": 4.78, "kind": "bonk", "text": "BONK!", "x": 690, "y": 760},
+  {"t0": 4.35, "t1": 4.88, "kind": "cross", "text": "NO BOOST", "x": 300, "y": 1420},
+  {"t0": 5.4, "t1": 7.9, "kind": "check", "text": "BOOST!", "x": 330, "y": 1060},
+  {"t0": 12.3, "t1": 13.6, "kind": "max", "text": "MAX +160%", "x": 540, "y": 1030, "rot": -7},
+  {"t0": 14.05, "t1": 15.82, "kind": "text", "text": "2.6\u00d7 FASTER", "size": 170, "color": "#ffd23f", "x": 540, "y": 330, "sub": "OVER 800 KM/S"}
+ ],
+ "kai": {"voice": "/root/build/sling/voice/voice.json", "lines": [
+  [0.10, "Planets in my game are catapults.", 1],
+  [2.70, "Fly straight at one? Bonk.", 2],
+  [5.00, "Skim past it sideways instead.", 3],
+  [8.10, "Gravity keeps adding speed.", 1],
+  [12.50, "Then it flings you out!", 2],
+  [16.00, "Black hole or white hole next?", 3]
+ ]},
+ "pill": "HOW IT WORKS  #1",
+ "endcard": {"t0": 16.05, "a": "BLACK HOLE", "b": "WHITE HOLE", "q": "WHICH ONE NEXT?"}
+}

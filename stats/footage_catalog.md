@@ -143,6 +143,9 @@ Workspace: /root/build/rec1130/rec1130_sparse.mp4 (66 parts of 50,331,648 B; sta
 - Old hero select for before/after: REC C 11.6–12.4 (Seraphiel card highlighted), 12.6–14.9 (alien card highlighted), static cards + 2 locked FULL VERSION; REC B HUD shows the Czech "[MEZERNÍK]" bug (fixed since 24. 11.).
 
 ## Engine renders (cloud)
+- **Live engine renders in the cloud (from 8. 12. 2026, tools/reel/engine/)**: the real game runs in the workspace (software Vulkan), scripted flight with the real physics, vertical 1080x1920@60, HUD hidden, directed camera, per-frame log for motion graphics. Seed 777 → Saturn at (181.45, -110.21).
+  - `out_final` (reel 25): Seraphiel slingshot around Saturn — approach 0–3.2 s, orbit 3.2–10.7 (sling +160 % max at 9.52), exit upward 10.7–14.2 (~810 km/s). Frames `/root/build/rec/out_final/fNNNNNNNN.png` (log frame = file number).
+  - `out_bonk` (reel 25): straight at Saturn, impact at ~2.42 s, steering released at the impact.
 - /root/build/dev/rb_gore (one-tap explosion, portrait), rb_robots, mv0/mv1/mv3 hero clips, st_oko_*/st_zrout_* Observer & Star Devourer stills, hero_*_t_* hero portraits.
 
 ## Already used
@@ -170,6 +173,7 @@ Workspace: /root/build/rec1130/rec1130_sparse.mp4 (66 parts of 50,331,648 B; sta
 - REC E + REC C (reel 18 "3 WEEKS OF SOLO DEV"): E 5.0–8.9 (Seraphiel entrance), E 14.2–20.5 (Lone Wanderer drop), C freeze 12.0 / 13.2 (old select), cover C 12.0 / E 8.1
 - Engine + Blender (reel 24 "HOW THE ANGEL'S SCYTHE WAS MADE" – scythe making-of, ends "Should I improve the scythe?", 6. 12. 2026, scheduled 7. 12. 18:00): Blender scythe turntable passes (wireframe / clay / color / light), vertical temple scene with Seraphiel (anim_svisle frames 0–59), in-game recording `kosaspin` (Seraphiel vs shadows, zoom 0.42): 3-hit combo + 360° spin in 0.3× slow-mo (frames 170–303), Space dash + spin (415–488), dash into a spin (538–582); 20.9 s total, cover = temple scene frame 45 "THE ANGEL'S SCYTHE"
 - Engine: rb_gore 1–130 (EP5)
+- Engine render (reel 25 "HOW IT WORKS #1 – PLANETS ARE CATAPULTS", 8. 12. 2026): out_final hook 9.9–11.9, rewind 11.9→3.0 (reverse), sideways 1.2–4.3, build 4.3–9.55 (1.19×), launch 9.55–11.8 (0.3× slow-mo 10.5–11.0), end 11.8–14.15; out_bonk 0.7–3.0
 - REC C: 569.6–572.2, 587.5–589.1, 593.0–593.6, 601.8–604.6, 985.2–988.4, 1000.0–1000.6, 1002.4–1004.65, 1337.0–1341.6, 1344.0–1345.5, 1347.7–1349.3, 1664.0–1666.6, title still 1689.5 (reel 3 "3 BOSSES. 1 RUN."); 787–791, 794.5–801.5, 802.3–808.6, 864.3–871.3 (short horde_01 "THEY CAME FROM EVERYWHERE")
 
 ## Notes

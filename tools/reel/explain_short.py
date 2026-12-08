@@ -1,0 +1,641 @@
+"""'HOW IT WORKS' explainer short: real engine footage rendered in the cloud (vertical, from tools/reel/engine/)
++ data-driven motion graphics drawn from the render log (hero trail, predicted path, gravity field, speed gauge,
+speed lines), kinetic captions, stamps, a rewind effect and Kai with his speech bubble.
+
+Usage: python3 explain_short.py spec.json out_video_no_audio.mp4 [--only T0 T1] [--stills t1,t2,...]
+spec.json (see plans/reel25_slingshot_spec.json):
+{
+ "fps": 30, "C": [x, z],                       # world position of the planet the log's sx/sy/sr refer to
+ "takes": {"orbit": {"frames": ".../f%08d.png", "log": ".../x_log.jsonl"}},
+ "segments": [{"name": "hook", "take": "orbit", "dur": 1.8, "map": [[0, 9.9], [1.8, 11.7]],   # out-local s -> game s
+               "fx": {"punch": [[t, amount], ...], "shake": [[t, px]], "flash": [[t, alpha]], "aberr": [[t0, t1, px]],
+                      "rewind": true, "freeze_dim": 0.0, "lines": [[t0, t1, k0, k1]], "trail": [t0, t1],
+                      "path": [t0, t1, ahead_s], "field": [t0, t1], "gauge": [t0, t1]}}],
+ "texts": [{"t0": 0.1, "t1": 1.8, "lines": [["PLANETS ARE", "#ffffff", 118], ["CATAPULTS", "#ffd23f", 150]], "y": 190}],
+ "stamps": [{"t0": 3.9, "t1": 4.8, "kind": "bonk"|"check"|"cross"|"max"|"text", "text": "...", "x": 540, "y": 900}],
+ "kai": {"voice": ".../voice.json", "lines": [[t, "text", mood]]},
+ "pill": "HOW IT WORKS  #1", "endcard": {"t0": 15.7, "a": "BLACK HOLE", "b": "WHITE HOLE", "q": "WHICH ONE NEXT?"}
+}
+Audio is added afterwards with clean_audio.py (game music + SFX + Kai's voice only).
+"""
+import bisect, json, math, os, random, subprocess, sys
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ANTON = "/usr/share/fonts/truetype/google-fonts/ofl/anton/Anton-Regular.ttf"
+INTER = "/usr/share/fonts/opentype/inter/Inter-Bold.otf"
+GAME_FONTS = os.environ.get("GAME_FONTS", "/root/build/proj/assets/fonts")
+CHAKRA = os.path.join(GAME_FONTS, "ChakraPetch-SemiBold.ttf")
+SYNC = os.path.join(GAME_FONTS, "Syncopate-Bold.woff2")
+CAM = (0.0, 47.0, 40.0)                       # game CAM_OFFSET
+CAM_L = math.sqrt(CAM[1] ** 2 + CAM[2] ** 2)
+CA, CB = CAM[1] / CAM_L, CAM[2] / CAM_L
+_fonts = {}
+
+
+def font(path, size):
+    k = (path, int(size))
+    if k not in _fonts:
+        _fonts[k] = ImageFont.truetype(path, int(size))
+    return _fonts[k]
+
+
+def hexc(h, a=255):
+    h = h.lstrip("#")
+    return (int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16), a)
+
+
+def ease_out(x):
+    x = min(1.0, max(0.0, x))
+    return 1 - (1 - x) ** 3
+
+
+def lerp(a, b, k):
+    return a + (b - a) * k
+
+
+def interp(points, t, default=0.0):
+    """piecewise-linear [[t, v], ...]"""
+    if not points:
+        return default
+    if t <= points[0][0]:
+        return points[0][1]
+    for (t0, v0), (t1, v1) in zip(points, points[1:]):
+        if t0 <= t <= t1:
+            return v0 + (v1 - v0) * (t - t0) / max(t1 - t0, 1e-9)
+    return points[-1][1]
+
+
+class Take:
+    def __init__(self, d, C, W, H):
+        self.pat = d["frames"]
+        self.log = []
+        for l in open(d["log"]):
+            try:
+                self.log.append(json.loads(l))
+            except ValueError:
+                pass                       # a log still being written ends with a partial line
+        self.ts = [r["t"] for r in self.log]
+        self.C = C
+        self.W, self.H = W, H
+        self.fpx = (H / 2) / math.tan(math.radians(d.get("fov", 34.0)) / 2)
+
+    def rec(self, g):
+        i = bisect.bisect_left(self.ts, g)
+        i = min(max(i, 0), len(self.ts) - 1)
+        if i > 0 and abs(self.ts[i - 1] - g) < abs(self.ts[i] - g):
+            i -= 1
+        return self.log[i]
+
+    def frame(self, g):
+        r = self.rec(g)
+        return Image.open(self.pat % r["f"]).convert("RGB"), r
+
+    def cam(self, r):
+        """Solve the game camera (focus x/z + zoom) from the planet's logged screen centre and radius."""
+        D = self.fpx * 9.5 / max(r["sr"], 1e-3)
+        e = (r["sy"] - self.H / 2) * D / (self.fpx * CA)
+        fz = self.C[1] - e
+        zoom = (D + CB * e) / CAM_L
+        fx = self.C[0] - (r["sx"] - self.W / 2) * D / self.fpx
+        return fx, fz, zoom
+
+    def project(self, cam, x, z):
+        fx, fz, zoom = cam
+        e = z - fz
+        D = CAM_L * zoom - CB * e
+        return (self.W / 2 + self.fpx * (x - fx) / D, self.H / 2 + self.fpx * CA * e / D)
+
+    def path(self, g0, g1, step=1 / 60):
+        out, g = [], g0
+        while g <= g1 + 1e-9:
+            r = self.rec(g)
+            out.append((r["px"], r["pz"], r))
+            g += step
+        return out
+
+
+def stroke_text(d, xy, txt, f, fill, sw, anchor="mm"):
+    a = fill[3] if len(fill) > 3 else 255
+    d.text(xy, txt, font=f, fill=fill, stroke_width=sw, stroke_fill=(0, 0, 0, a), anchor=anchor)
+
+
+def glow(layer, radius, strength=1.0):
+    g = layer.filter(ImageFilter.GaussianBlur(radius))
+    if strength != 1.0:
+        a = np.asarray(g).astype(np.float32)
+        a[..., 3] = np.clip(a[..., 3] * strength, 0, 255)
+        g = Image.fromarray(a.astype(np.uint8), "RGBA")
+    return g
+
+
+class Comp:
+    def __init__(self, spec, W, H):
+        self.sp = spec
+        self.W, self.H = W, H
+        self.fps = spec.get("fps", 30)
+        self.takes = {k: Take(v, spec["C"], W, H) for k, v in spec["takes"].items()}
+        self.segs, t = [], 0.0
+        for s in spec["segments"]:
+            self.segs.append((t, t + s["dur"], s))
+            t += s["dur"]
+        self.total = t
+        yy, xx = np.mgrid[0:H, 0:W]
+        rr = np.sqrt(((xx - W / 2) / (W / 2)) ** 2 + ((yy - H / 2) / (H / 2)) ** 2)
+        self.vig = np.clip(1.0 - 0.32 * np.clip(rr - 0.55, 0, 1) ** 1.6, 0, 1)[..., None].astype(np.float32)
+        kd = spec["kai"]
+        self.kai_img = [Image.open(os.path.join(HERE, "assets", f"kai_{i}.png")).convert("RGBA") for i in range(6)]
+        self.voice = json.load(open(kd["voice"])) if kd.get("voice") else []
+        self.vdur = []
+        for tv, p in self.voice:
+            out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p],
+                                 capture_output=True, text=True).stdout
+            self.vdur.append(float(out.strip() or 1.5))
+        self.logo = Image.open(os.path.join(HERE, "assets", "logo.png")).convert("RGBA")
+        self.rng = random.Random(7)
+        self.lines_seed = [(self.rng.random(), self.rng.random(), self.rng.random()) for _ in range(90)]
+        self.clean = False
+
+    # ---------------------------------------------------------------- per-frame
+    def seg_at(self, T):
+        for a, b, s in self.segs:
+            if a <= T < b:
+                return a, s
+        a, b, s = self.segs[-1]
+        return a, s
+
+    def render(self, T):
+        a, s = self.seg_at(T)
+        u = T - a
+        take = self.takes[s["take"]]
+        g = interp(s["map"], u)
+        img, r = take.frame(g)
+        fx = s.get("fx", {})
+        cam = take.cam(r)
+        W, H = self.W, self.H
+        # ---- footage effects
+        arr = np.asarray(img).astype(np.float32)
+        if fx.get("rewind"):
+            arr = self.vhs(arr, T)
+        ab = 0.0
+        for t0, t1, px in fx.get("aberr", []):
+            if t0 <= u <= t1:
+                ab = max(ab, px * (1 - (u - t0) / max(t1 - t0, 1e-6)))
+        if ab > 0.5:
+            k = int(round(ab))
+            arr[..., 0] = np.roll(arr[..., 0], k, axis=1)
+            arr[..., 2] = np.roll(arr[..., 2], -k, axis=1)
+        arr = np.clip((arr - 128) * 1.08 + 128 + 4, 0, 255) * self.vig
+        dim = fx.get("dim", [])
+        if dim:
+            k = interp(dim, u)
+            if k > 0:
+                arr *= 1 - k
+        img = Image.fromarray(arr.astype(np.uint8), "RGB").convert("RGBA")
+        # ---- data overlays (drawn in footage space, so they follow punch/shake)
+        ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        tr = fx.get("trail")
+        if tr and tr[0] <= u <= tr[1]:
+            self.draw_trail(ov, take, cam, g, r, alpha=ease_out((u - tr[0]) / 0.3) * ease_out((tr[1] - u) / 0.3),
+                            length=tr[2] if len(tr) > 2 else 1.4)
+        pa = fx.get("path")
+        if pa and pa[0] <= u <= pa[1]:
+            self.draw_path(ov, take, cam, g, pa, u)
+        fi = fx.get("field")
+        if fi and fi[0] <= u <= fi[1]:
+            self.draw_field(ov, r, u - fi[0], min(1.0, (u - fi[0]) / 0.35, (fi[1] - u) / 0.3))
+        img = Image.alpha_composite(img, ov)
+        # ---- camera-ish effects: punch + shake
+        k = 1.0
+        for tp, amt in fx.get("punch", []):
+            if u >= tp:
+                k = max(k, 1 + amt * math.exp(-(u - tp) * 6.5))
+        sx = sy = 0.0
+        for tp, amp in fx.get("shake", []):
+            if u >= tp:
+                e = amp * math.exp(-(u - tp) * 7.0)
+                sx += e * math.sin(u * 63.0)
+                sy += e * 0.7 * math.sin(u * 47.0 + 1.3)
+        zb = fx.get("zoom", [])
+        if zb:
+            k *= interp(zb, u, 1.0)
+        if k != 1.0 or sx or sy:
+            k2 = max(k, 1.0 + (abs(sx) + abs(sy)) / W * 2.2)
+            nw, nh = int(W * k2), int(H * k2)
+            big = img.resize((nw, nh), Image.BILINEAR)
+            ox = (nw - W) / 2 - sx
+            oy = (nh - H) / 2 - sy
+            img = big.crop((int(ox), int(oy), int(ox) + W, int(oy) + H))
+        # ---- speed lines (screen space)
+        for t0, t1, k0, k1 in fx.get("lines", []):
+            if t0 <= u <= t1:
+                kk = lerp(k0, k1, (u - t0) / max(t1 - t0, 1e-6))
+                img = Image.alpha_composite(img, self.speed_lines(kk, T))
+        if self.clean:                     # footage + data overlays only (cover source)
+            return img.convert("RGB")
+        # ---- UI layer
+        ui = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        ga = fx.get("gauge")
+        if ga and ga[0] <= u <= ga[1]:
+            self.draw_gauge(ui, r, min(1.0, (u - ga[0]) / 0.3), T)
+        self.draw_texts(ui, T)
+        self.draw_stamps(ui, T)
+        if fx.get("rewind"):
+            self.rewind_badge(ui, T)
+        self.draw_end(ui, img, T)
+        self.draw_kai(ui, T)
+        self.draw_top(ui, T)
+        img = Image.alpha_composite(img, ui)
+        fl = 0.0
+        for tp, al in fx.get("flash", []):
+            if tp <= u < tp + 0.18:
+                fl = max(fl, al * (1 - (u - tp) / 0.18) ** 2)
+        if fl > 0:
+            img = Image.alpha_composite(img, Image.new("RGBA", (W, H), (255, 255, 255, int(fl))))
+        return img.convert("RGB")
+
+    # ---------------------------------------------------------------- effects
+    def vhs(self, arr, T):
+        H, W = arr.shape[:2]
+        rnd = np.random.default_rng(int(T * 1000))
+        out = arr.copy()
+        y = 0
+        while y < H:
+            h = int(rnd.integers(20, 90))
+            off = int(rnd.normal(0, 10))
+            out[y:y + h] = np.roll(out[y:y + h], off, axis=1)
+            y += h
+        g = out.mean(axis=2, keepdims=True)
+        out = out * 0.55 + g * 0.45
+        out[..., 2] *= 1.12
+        out[::3] *= 0.72
+        out += rnd.normal(0, 14, out.shape[:2])[..., None]
+        band = int((T * 900) % H)
+        out[band:band + 26] = out[band:band + 26] * 0.4 + 150
+        return np.clip(out, 0, 255)
+
+    def speed_lines(self, k, T):
+        """Anime-style speed lines: streaks from just inside the frame edge pointing at the centre."""
+        W, H = self.W, self.H
+        lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        d = ImageDraw.Draw(lay)
+        n = int(24 + 70 * k)
+        cx, cy = W / 2, H * 0.47
+        for i in range(n):
+            a0, l0, w0 = self.lines_seed[i % len(self.lines_seed)]
+            ang = a0 * math.tau + int(T * 15) * 0.37 * (1 + i % 3)
+            jitter = (math.sin(T * 37 + i * 5.1) + 1) / 2
+            s0 = 0.62 + 0.22 * jitter - 0.12 * k
+            s1 = s0 + (0.25 + 0.45 * l0) * (0.6 + 0.6 * k)
+            c, sn = math.cos(ang), math.sin(ang)
+            x0, y0 = cx + c * W * 0.5 * s0 * 1.25, cy + sn * H * 0.5 * s0
+            x1, y1 = cx + c * W * 0.5 * s1 * 1.25, cy + sn * H * 0.5 * s1
+            al = int(min(255, 60 + 150 * k) * (0.35 + 0.65 * w0))
+            d.line([(x0, y0), (x1, y1)], fill=(235, 245, 255, al), width=int(2 + 5 * w0 * (0.5 + k)))
+        return lay
+
+    def draw_trail(self, ov, take, cam, g, r, alpha=1.0, length=1.4):
+        pts = take.path(max(0.0, g - length), g, 1 / 60)
+        if len(pts) < 3:
+            return
+        lay = Image.new("RGBA", ov.size, (0, 0, 0, 0))
+        d = ImageDraw.Draw(lay)
+        n = len(pts)
+        xy = [take.project(cam, x, z) for x, z, _ in pts]
+        for i in range(1, n):
+            k = i / n
+            sl = min(1.0, pts[i][2]["sling"] / 160.0)
+            if sl < 0.5:          # cyan -> white -> gold as the boost grows
+                c0, c1, kk = (95, 242, 255), (255, 255, 255), sl / 0.5
+            else:
+                c0, c1, kk = (255, 255, 255), (255, 200, 50), (sl - 0.5) / 0.5
+            col = tuple(int(lerp(c0[j], c1[j], kk)) for j in range(3)) + (int(255 * k * alpha),)
+            d.line([xy[i - 1], xy[i]], fill=col, width=int(3 + 13 * k))
+        ov.alpha_composite(glow(lay, 10, 1.6))
+        ov.alpha_composite(lay)
+
+    def draw_path(self, ov, take, cam, g, pa, u):
+        t0, t1, ahead = pa
+        reveal = ease_out((u - t0) / 0.6)
+        fade = min(1.0, (t1 - u) / 0.3)
+        pts = take.path(g, g + ahead * reveal, 1 / 30)
+        if len(pts) < 2:
+            return
+        lay = Image.new("RGBA", ov.size, (0, 0, 0, 0))
+        d = ImageDraw.Draw(lay)
+        xy = [take.project(cam, x, z) for x, z, _ in pts]
+        dash = 0
+        for i in range(1, len(xy)):
+            if dash % 3 != 2:
+                d.line([xy[i - 1], xy[i]], fill=(255, 255, 255, int(235 * fade)), width=9)
+            dash += 1
+        if len(xy) > 3:
+            (x0, y0), (x1, y1) = xy[-3], xy[-1]
+            ang = math.atan2(y1 - y0, x1 - x0)
+            tip = [(x1 + math.cos(ang) * 26, y1 + math.sin(ang) * 26),
+                   (x1 + math.cos(ang + 2.5) * 26, y1 + math.sin(ang + 2.5) * 26),
+                   (x1 + math.cos(ang - 2.5) * 26, y1 + math.sin(ang - 2.5) * 26)]
+            d.polygon(tip, fill=(255, 255, 255, int(255 * fade)))
+        sh = glow(lay, 6)
+        ov.alpha_composite(Image.fromarray((np.asarray(sh) * np.array([0, 0, 0, 0.9])).astype(np.uint8), "RGBA"))
+        ov.alpha_composite(lay)
+
+    def draw_field(self, ov, r, el, a):
+        lay = Image.new("RGBA", ov.size, (0, 0, 0, 0))
+        d = ImageDraw.Draw(lay)
+        cx, cy, sr = r["sx"], r["sy"] - r["sr"] * 0.12, r["sr"]
+        for i in range(4):
+            ph = (i / 4 + el * 0.55) % 1.0
+            rad = sr * (1.95 - 0.8 * ph)
+            al = int(170 * a * math.sin(math.pi * ph))
+            d.ellipse([cx - rad, cy - rad, cx + rad, cy + rad], outline=(120, 220, 255, al), width=5)
+        for i in range(10):
+            ang = i / 10 * math.tau + 0.2
+            rr = sr * (1.7 - 0.3 * ((el * 1.4 + i * 0.1) % 1.0))
+            x, y = cx + math.cos(ang) * rr, cy + math.sin(ang) * rr
+            ia = ang + math.pi
+            pts = [(x + math.cos(ia) * 26, y + math.sin(ia) * 26), (x + math.cos(ia + 2.4) * 18, y + math.sin(ia + 2.4) * 18),
+                   (x + math.cos(ia - 2.4) * 18, y + math.sin(ia - 2.4) * 18)]
+            d.polygon(pts, fill=(150, 235, 255, int(230 * a)))
+        ov.alpha_composite(glow(lay, 7, 1.3))
+        ov.alpha_composite(lay)
+        lab = Image.new("RGBA", ov.size, (0, 0, 0, 0))
+        dl = ImageDraw.Draw(lab)
+        f = font(SYNC, 30)
+        tx = min(max(cx + sr * 0.55, 190), self.W - 190)
+        ty = min(max(cy - sr * 1.25, 470), self.H - 700)
+        dl.rounded_rectangle([tx - 150, ty - 28, tx + 150, ty + 28], 28, fill=(8, 20, 40, int(200 * a)),
+                             outline=(120, 220, 255, int(255 * a)), width=3)
+        dl.text((tx, ty), "GRAVITY", font=f, fill=(190, 240, 255, int(255 * a)), anchor="mm")
+        ov.alpha_composite(lab)
+
+    def draw_gauge(self, ui, r, a, T):
+        W = self.W
+        cx, cy, R = W / 2, 1470, 205
+        sl = max(0.0, r["sling"])
+        k = min(1.0, sl / 160.0)
+        lay = Image.new("RGBA", ui.size, (0, 0, 0, 0))
+        d = ImageDraw.Draw(lay)
+        d.rounded_rectangle([cx - R - 46, cy - R - 40, cx + R + 46, cy + 96], 44, fill=(6, 8, 22, int(175 * a)))
+        a0, a1 = 180, 360
+        d.arc([cx - R, cy - R, cx + R, cy + R], a0, a1, fill=(255, 255, 255, int(55 * a)), width=26)
+        segs = 48
+        for i in range(int(segs * k)):
+            kk = i / segs
+            col = (int(lerp(95, 255, min(1, kk * 1.6))), int(lerp(242, 120, max(0, kk - 0.55) / 0.45) if kk > 0.55 else lerp(242, 210, kk / 0.55)),
+                   int(lerp(255, 60, min(1, kk * 1.4))), int(255 * a))
+            s0 = a0 + (a1 - a0) * i / segs
+            d.arc([cx - R, cy - R, cx + R, cy + R], s0, s0 + (a1 - a0) / segs * 0.8, fill=col, width=26)
+        for i in range(9):
+            ang = math.radians(a0 + (a1 - a0) * i / 8)
+            d.line([(cx + math.cos(ang) * (R - 30), cy + math.sin(ang) * (R - 30)),
+                    (cx + math.cos(ang) * (R - 46), cy + math.sin(ang) * (R - 46))], fill=(255, 255, 255, int(160 * a)), width=4)
+        ang = math.radians(a0 + (a1 - a0) * k)
+        d.line([(cx, cy), (cx + math.cos(ang) * (R - 20), cy + math.sin(ang) * (R - 20))], fill=(255, 255, 255, int(255 * a)), width=8)
+        d.ellipse([cx - 16, cy - 16, cx + 16, cy + 16], fill=(255, 255, 255, int(255 * a)))
+        g = glow(lay, 9, 1.0 + k)
+        ui.alpha_composite(g)
+        ui.alpha_composite(lay)
+        t2 = Image.new("RGBA", ui.size, (0, 0, 0, 0))
+        dt = ImageDraw.Draw(t2)
+        maxed = sl >= 159.0
+        col = (255, 210, 63, int(255 * a)) if sl > 100 else (255, 255, 255, int(255 * a))
+        if maxed:
+            col = (255, 90, 70, int(255 * a)) if int(T * 8) % 2 == 0 else (255, 210, 63, int(255 * a))
+        stroke_text(dt, (cx, cy - 70), f"+{int(round(sl))}%", font(CHAKRA, 104), col, 6)
+        dt.text((cx, cy + 30), "SLINGSHOT BOOST", font=font(SYNC, 27), fill=(190, 230, 255, int(235 * a)), anchor="mm")
+        dt.text((cx, cy + 70), f"{r['kms']} KM/S", font=font(CHAKRA, 40), fill=(255, 255, 255, int(220 * a)), anchor="mm")
+        ui.alpha_composite(t2)
+
+    def draw_texts(self, ui, T):
+        d = ImageDraw.Draw(ui)
+        for tx in self.sp.get("texts", []):
+            if not (tx["t0"] <= T < tx["t1"]):
+                continue
+            el, rem = T - tx["t0"], tx["t1"] - T
+            y = tx.get("y", 200)
+            for li, (txt, c, size) in enumerate(tx["lines"]):
+                kk = ease_out((el - 0.07 * li) / 0.18)
+                if kk <= 0:
+                    y += int(size * 1.02)
+                    continue
+                pop = 1 + 0.3 * (1 - kk) ** 2
+                out = min(1.0, rem / 0.12)
+                s = max(10, int(size * pop * (0.85 + 0.15 * out)))
+                f = font(ANTON, s)
+                while d.textlength(txt, font=f) > self.W - 70 and s > 40:
+                    s -= 4
+                    f = font(ANTON, s)
+                al = int(255 * min(kk, out))
+                lay = Image.new("RGBA", ui.size, (0, 0, 0, 0))
+                dl = ImageDraw.Draw(lay)
+                stroke_text(dl, (self.W / 2, y + size / 2), txt, f, hexc(c, al), max(6, s // 11))
+                if li == len(tx["lines"]) - 1 and tx.get("glow", True):
+                    gl = Image.new("RGBA", ui.size, (0, 0, 0, 0))
+                    ImageDraw.Draw(gl).text((self.W / 2, y + size / 2), txt, font=f, fill=hexc(c, int(al * 0.8)), anchor="mm")
+                    ui.alpha_composite(glow(gl, 16, 1.4))
+                ui.alpha_composite(lay)
+                y += int(size * 1.02)
+
+    def draw_stamps(self, ui, T):
+        for st in self.sp.get("stamps", []):
+            if not (st["t0"] <= T < st["t1"]):
+                continue
+            el, rem = T - st["t0"], st["t1"] - T
+            k = ease_out(el / 0.16)
+            out = min(1.0, rem / 0.15)
+            sc = (1.6 - 0.6 * k) * (0.9 + 0.1 * out)
+            al = int(255 * min(k * 1.5, 1.0) * out)
+            x, y = st.get("x", self.W / 2), st.get("y", 900)
+            kind = st["kind"]
+            lay = Image.new("RGBA", ui.size, (0, 0, 0, 0))
+            d = ImageDraw.Draw(lay)
+            if kind == "bonk":
+                R = 190 * sc
+                pts = []
+                for i in range(24):
+                    rr = R if i % 2 == 0 else R * 0.62
+                    ang = i / 24 * math.tau + 0.1
+                    pts.append((x + math.cos(ang) * rr * 1.25, y + math.sin(ang) * rr))
+                d.polygon(pts, fill=(255, 214, 40, al), outline=(0, 0, 0, al), width=8)
+                f = font(ANTON, int(130 * sc))
+                stroke_text(d, (x, y), st.get("text", "BONK!"), f, (230, 40, 40, al), 8)
+            elif kind in ("check", "cross"):
+                R = 74 * sc
+                col = (61, 220, 120, al) if kind == "check" else (235, 50, 60, al)
+                d.ellipse([x - R, y - R, x + R, y + R], fill=col, outline=(255, 255, 255, al), width=7)
+                w = int(15 * sc)
+                if kind == "check":
+                    d.line([(x - R * 0.45, y + R * 0.02), (x - R * 0.1, y + R * 0.38), (x + R * 0.5, y - R * 0.38)], fill=(255, 255, 255, al), width=w, joint="curve")
+                else:
+                    d.line([(x - R * 0.4, y - R * 0.4), (x + R * 0.4, y + R * 0.4)], fill=(255, 255, 255, al), width=w)
+                    d.line([(x - R * 0.4, y + R * 0.4), (x + R * 0.4, y - R * 0.4)], fill=(255, 255, 255, al), width=w)
+                if st.get("text"):
+                    f = font(ANTON, 74)
+                    stroke_text(d, (x + R + 24, y), st["text"], f, (255, 255, 255, al), 7, anchor="lm")
+            elif kind == "max":
+                f = font(ANTON, int(118 * sc))
+                bw = d.textlength(st.get("text", "MAX!"), font=f) + 70
+                bh = 150 * sc
+                tmp = Image.new("RGBA", (int(bw) + 40, int(bh) + 40), (0, 0, 0, 0))
+                dt = ImageDraw.Draw(tmp)
+                dt.rounded_rectangle([20, 20, 20 + bw, 20 + bh], 22, fill=(255, 60, 60, al), outline=(255, 255, 255, al), width=8)
+                stroke_text(dt, (20 + bw / 2, 20 + bh / 2 + 4), st.get("text", "MAX!"), f, (255, 255, 255, al), 6)
+                tmp = tmp.rotate(st.get("rot", -8), expand=True, resample=Image.BICUBIC)
+                lay.alpha_composite(tmp, (int(x - tmp.width / 2), int(y - tmp.height / 2)))
+            else:
+                f = font(ANTON, int(st.get("size", 120) * sc))
+                c = hexc(st.get("color", "#ffffff"), al)
+                gl = Image.new("RGBA", ui.size, (0, 0, 0, 0))
+                ImageDraw.Draw(gl).text((x, y), st["text"], font=f, fill=hexc(st.get("color", "#ffffff"), int(al * 0.9)), anchor="mm")
+                ui.alpha_composite(glow(gl, 18, 1.5))
+                stroke_text(d, (x, y), st["text"], f, c, max(6, int(f.size / 11)))
+                if st.get("sub"):
+                    d.text((x, y + f.size * 0.62), st["sub"], font=font(SYNC, 34), fill=(230, 240, 255, al), anchor="mm",
+                           stroke_width=4, stroke_fill=(0, 0, 0, al))
+            ui.alpha_composite(lay)
+
+    def rewind_badge(self, ui, T):
+        d = ImageDraw.Draw(ui)
+        if int(T * 6) % 2 == 0:
+            d.polygon([(70, 300), (110, 276), (110, 324)], fill=(255, 255, 255, 255))
+            d.polygon([(110, 300), (150, 276), (150, 324)], fill=(255, 255, 255, 255))
+        d.text((170, 300), "REWIND", font=font(SYNC, 46), fill=(255, 255, 255, 255), anchor="lm", stroke_width=4, stroke_fill=(0, 0, 0, 255))
+
+    def draw_top(self, ui, T):
+        d = ImageDraw.Draw(ui)
+        k = T / self.total
+        d.rectangle([0, 0, self.W, 10], fill=(255, 255, 255, 50))
+        d.rectangle([0, 0, int(self.W * k), 10], fill=(170, 110, 255, 255))
+        pill = self.sp.get("pill")
+        if pill and T < self.sp.get("endcard", {}).get("t0", 1e9):
+            f = font(SYNC, 26)
+            tw = d.textlength(pill, font=f)
+            x0, y0 = self.W / 2 - tw / 2 - 28, 62
+            d.rounded_rectangle([x0, y0, x0 + tw + 56, y0 + 54], 27, fill=(16, 8, 34, 215), outline=(170, 110, 255, 255), width=3)
+            d.text((self.W / 2, y0 + 27), pill, font=f, fill=(255, 255, 255, 255), anchor="mm")
+
+    def draw_end(self, ui, img, T):
+        ec = self.sp.get("endcard")
+        if not ec or T < ec["t0"]:
+            return
+        el = T - ec["t0"]
+        a = ease_out(el / 0.35)
+        d = ImageDraw.Draw(ui)
+        lg = self.logo
+        s = 0.62
+        lg2 = lg.resize((int(lg.width * s), int(lg.height * s)), Image.LANCZOS)
+        al = np.asarray(lg2).astype(np.float32)
+        al[..., 3] *= a
+        ui.alpha_composite(Image.fromarray(al.astype(np.uint8), "RGBA"), (int(self.W / 2 - lg2.width / 2), 70))
+        q = ec.get("q", "WHICH ONE NEXT?")
+        stroke_text(d, (self.W / 2, 400), q, font(ANTON, 92), (255, 255, 255, int(255 * a)), 8)
+        for i, (lab, fill, tc) in enumerate([(ec["a"], (40, 16, 70), (230, 200, 255)), (ec["b"], (245, 245, 255), (20, 20, 40))]):
+            kk = ease_out((el - 0.15 - 0.12 * i) / 0.3)
+            if kk <= 0:
+                continue
+            cx = self.W / 2 + (-262 if i == 0 else 262)
+            cy = 545
+            w, h = 405 * (0.8 + 0.2 * kk), 118 * (0.8 + 0.2 * kk)
+            pul = 1 + 0.04 * math.sin(el * 7 + i * 3)
+            w, h = w * pul, h * pul
+            d.rounded_rectangle([cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2], 30, fill=fill + (int(240 * kk),),
+                                outline=(170, 110, 255, int(255 * kk)), width=5)
+            d.text((cx, cy + 2), lab, font=font(ANTON, 64), fill=tc + (int(255 * kk),), anchor="mm")
+        d.text((self.W / 2, 545), "OR", font=font(ANTON, 54), fill=(255, 210, 63, int(255 * a)), anchor="mm", stroke_width=5, stroke_fill=(0, 0, 0, 255))
+
+    def draw_kai(self, ui, T):
+        lines = self.sp["kai"]["lines"]
+        if not lines or T < lines[0][0] - 0.25:
+            return
+        cur, idx = None, -1
+        for i, ln in enumerate(lines):
+            if T >= ln[0] - 0.05:
+                cur, idx = ln, i
+        if cur is None:
+            return
+        t0 = cur[0]
+        dur = self.vdur[idx] if idx < len(self.vdur) else 1.6
+        speaking = t0 <= T <= t0 + dur
+        mood = cur[2] if len(cur) > 2 else 1
+        el0 = T - (lines[0][0] - 0.25)
+        pop = ease_out(el0 / 0.25)
+        fr = mood
+        if speaking:
+            ph = (T - t0) * 9.5
+            fr = 5 if (int(ph) % 2 == 0 and (ph % 1) < 0.75) else mood
+        k = self.kai_img[fr]
+        h = int(300 * (0.6 + 0.4 * pop))
+        kw = int(k.width * h / k.height)
+        k2 = k.resize((kw, h), Image.LANCZOS)
+        bob = math.sin(T * 3.1) * 4
+        x, y = 26, self.H - 345 + int((1 - pop) * 200) + int(bob)
+        sh = Image.new("RGBA", ui.size, (0, 0, 0, 0))
+        ImageDraw.Draw(sh).ellipse([x - 10, y + h - 40, x + kw + 10, y + h + 20], fill=(150, 90, 255, 90))
+        ui.alpha_composite(glow(sh, 22))
+        ui.alpha_composite(k2, (x, y))
+        txt = cur[1]
+        shown = txt[:max(0, int((T - t0) * 22))] if T >= t0 else ""
+        if not shown and T > t0:
+            return
+        hold = T <= t0 + dur + 0.9 or idx == len(lines) - 1
+        if not shown or not hold:
+            return
+        f = font(INTER, 40)
+        d = ImageDraw.Draw(ui)
+        maxw = 600
+        words, rows, row = shown.split(" "), [], ""
+        for w_ in words:
+            tt = (row + " " + w_).strip()
+            if d.textlength(tt, font=f) <= maxw:
+                row = tt
+            else:
+                rows.append(row)
+                row = w_
+        rows.append(row)
+        bw = max(d.textlength(rw, font=f) for rw in rows) + 56
+        bh = 52 * len(rows) + 36
+        bx, by = x + kw - 6, self.H - 300
+        d.rounded_rectangle([bx, by, bx + bw, by + bh], 26, fill=(250, 248, 255, 245), outline=(170, 110, 255, 255), width=4)
+        d.polygon([(bx + 4, by + bh - 40), (bx - 26, by + bh - 8), (bx + 30, by + bh - 14)], fill=(250, 248, 255, 245))
+        d.text((bx + 22, by - 30), "KAI", font=font(SYNC, 24), fill=(200, 170, 255, 255), stroke_width=3, stroke_fill=(0, 0, 0, 255))
+        for i, rw in enumerate(rows):
+            d.text((bx + 28, by + 18 + 52 * i), rw, font=f, fill=(20, 14, 36, 255))
+
+
+def main():
+    spec_p, out = sys.argv[1], sys.argv[2]
+    sp = json.load(open(spec_p, encoding="utf-8"))
+    first = next(iter(sp["takes"].values()))
+    with Image.open(first["frames"] % json.loads(open(first["log"]).readline())["f"]) as im0:
+        W, H = im0.size
+    c = Comp(sp, W, H)
+    c.clean = "--clean" in sys.argv
+    if "--stills" in sys.argv:
+        ts = [float(x) for x in sys.argv[sys.argv.index("--stills") + 1].split(",")]
+        for t in ts:
+            c.render(t).save(os.path.splitext(out)[0] + f"_{t:05.2f}.jpg", quality=88)
+        return
+    t_a, t_b = 0.0, c.total
+    if "--only" in sys.argv:
+        i = sys.argv.index("--only")
+        t_a, t_b = float(sys.argv[i + 1]), float(sys.argv[i + 2])
+    fps = c.fps
+    n0, n1 = int(round(t_a * fps)), int(round(t_b * fps))
+    p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(fps),
+                          "-i", "-", "-f", "lavfi", "-t", f"{(n1 - n0) / fps:.3f}", "-i", "anullsrc=r=48000:cl=stereo",
+                          "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p",
+                          "-c:a", "aac", "-shortest", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
+    for n in range(n0, n1):
+        T = n / fps
+        p.stdin.write(c.render(T).tobytes())
+        if n % 30 == 0:
+            print(f"{T:.1f}/{c.total:.1f}", flush=True)
+    p.stdin.close()
+    p.wait()
+    print(json.dumps({"out": out, "dur": round(c.total, 3)}))
+
+
+if __name__ == "__main__":
+    main()

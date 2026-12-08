@@ -1,0 +1,7 @@
+{
+ "out": "v/2026-12-08_REEL25_planets-are-catapults_cover.jpg",
+ "layout": "single",
+ "frames": [{"src": "/root/build/sling/clean_00.15.jpg", "t": 0.0, "focus": [520, 980]}],
+ "title": [["PLANETS ARE", "#ffffff"], ["CATAPULTS", "#ffd23f"]],
+ "tag": "VOID SURVIVORS"
+}

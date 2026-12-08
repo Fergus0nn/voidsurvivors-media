@@ -29,6 +29,8 @@ def font(cands, size):
 
 
 def grab(src, t):
+    if src.lower().endswith((".png", ".jpg", ".jpeg")):     # a still (e.g. a composited engine frame)
+        return Image.open(src).convert("RGB")
     fd, p = tempfile.mkstemp(suffix=".png")
     os.close(fd)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(t), "-i", src, "-frames:v", "1", p], check=True)
