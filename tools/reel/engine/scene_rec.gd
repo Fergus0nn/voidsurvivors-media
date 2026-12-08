@@ -68,7 +68,7 @@ func _process(dt: float) -> bool:
 				step = 1
 		1:
 			if clock > 0.8:
-				game.skin = 1
+				game.skin = int(p1) if mode == "hero" else 1
 				seed(777)
 				game.rng.seed = 777
 				game.start_game()
@@ -88,6 +88,15 @@ func _process(dt: float) -> bool:
 func setup() -> void:
 	game.gvel = Vector3.ZERO
 	game.sling = 0.0
+	if mode == "hero":
+		var c0 := Vector3(-60, 0, 60)
+		game.player.position = c0
+		game.velocity = Vector3.ZERO
+		for i in 10:
+			var aa := TAU * float(i) / 10.0
+			game.spawn_enemy("stin", c0 + Vector3(cos(aa), 0, sin(aa)) * 9.0)
+		st["c0"] = c0
+		cam_zoom = 0.62
 	if mode == "boss":
 		var H: Vector3 = game.Z_HOLE
 		var away := Vector3(-H.x, 0, -H.z).normalized()
@@ -107,6 +116,15 @@ func find_boss() -> Dictionary:
 func drive(t: float) -> void:
 	if mode == "boss":
 		drive_boss(t)
+	elif mode == "hero":
+		var c0: Vector3 = st["c0"]
+		if game.foes.size() < 10 and t > 0.6:
+			var aa := randf() * TAU
+			game.spawn_enemy("stin", game.player.position + Vector3(cos(aa), 0, sin(aa)) * 11.0)
+		var rel := flat(game.player.position) - c0
+		var ang := atan2(rel.z, rel.x) + 0.8
+		var want := c0 + Vector3(cos(ang), 0, sin(ang)) * 5.0 - flat(game.player.position)
+		game.test_input = want.normalized() if (t > 0.5 and (t < 2.6 or t > 3.6)) else Vector3.ZERO
 
 func drive_boss(t: float) -> void:
 	var p: Vector3 = game.player.position
@@ -164,6 +182,9 @@ func cam_update(dt: float) -> void:
 	var want_f := p
 	var want_z := 1.0
 	var b := {}
+	if mode == "hero":
+		want_f = p
+		want_z = 0.62
 	if mode == "boss":
 		b = find_boss()
 		var H: Vector3 = flat(game.Z_HOLE)
@@ -206,6 +227,8 @@ func cam_update(dt: float) -> void:
 				rec[k] = st[k]
 	logf.store_line(JSON.stringify(rec))
 	var end_t := 30.0
+	if mode == "hero":
+		end_t = p2 if p2 > 0.0 else 6.0
 	if mode == "boss" and st.has("dead"):
 		end_t = float(st["dead"]) + 3.2
 	if t > end_t:
