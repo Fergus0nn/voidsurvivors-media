@@ -25,6 +25,7 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 HERE = os.path.dirname(os.path.abspath(__file__))
 ANTON = "/usr/share/fonts/truetype/google-fonts/ofl/anton/Anton-Regular.ttf"
 INTER = "/usr/share/fonts/opentype/inter/Inter-Bold.otf"
+MONO = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf"
 GAME_FONTS = os.environ.get("GAME_FONTS", "/root/build/proj/assets/fonts")
 CHAKRA = os.path.join(GAME_FONTS, "ChakraPetch-SemiBold.ttf")
 SYNC = os.path.join(GAME_FONTS, "Syncopate-Bold.woff2")
@@ -243,6 +244,23 @@ class Comp:
         gl = fx.get("glitch")
         if gl and gl[0] <= u <= gl[1]:
             arr = self.glitch(arr, T, gl[2] if len(gl) > 2 else 1.0)
+        sta = fx.get("static")            # lost-signal look: [[u0, u1, amount0, amount1], ...]
+        if sta:
+            ks = 0.0
+            for w in sta:
+                if w[0] <= u <= w[1]:
+                    ks = max(ks, lerp(w[2], w[3] if len(w) > 3 else w[2], (u - w[0]) / max(w[1] - w[0], 1e-6)))
+            if ks > 0.01:
+                arr = self.static(arr, T, ks)
+        fl = fx.get("flashlight")         # [u0, u1, anchor, radius_px, gain]: lift the dark around a logged point
+        if fl and fl[0] <= u <= fl[1] and (fl[2] + "x") in r:
+            kf = min(1.0, (u - fl[0]) / 0.4, (fl[1] - u) / 0.3)
+            cx, cy, R = r[fl[2] + "x"], r[fl[2] + "y"], fl[3]
+            yy, xx = np.ogrid[:H, :W]
+            dd = np.sqrt((xx - cx) ** 2 + ((yy - cy) * 1.15) ** 2)
+            m = np.clip(1.0 - (dd - R * 0.45) / (R * 0.55), 0.0, 1.0).astype(np.float32)
+            m = m * m * (3 - 2 * m)
+            arr = arr * (1.0 + (fl[4] - 1.0) * kf * m[..., None]) + (10.0 * kf * m[..., None])
         ab = 0.0
         for t0, t1, px in fx.get("aberr", []):
             if t0 <= u <= t1:
@@ -267,6 +285,9 @@ class Comp:
         pa = fx.get("path")
         if pa and pa[0] <= u <= pa[1]:
             self.draw_path(ov, take, cam, g, pa, u)
+        mk = fx.get("markers")            # [u0, u1, prefix, count, color, label, max_dist]
+        if mk and mk[0] <= u <= mk[1]:
+            self.draw_markers(ov, r, mk, u)
         for rg in fx.get("rings", []):
             if rg[0] <= u <= rg[1]:
                 self.draw_ring(ov, take, cam, rg, u - rg[0], min(1.0, (u - rg[0]) / 0.35, (rg[1] - u) / 0.3), r)
@@ -569,6 +590,86 @@ class Comp:
             al = int(min(255, 60 + 150 * k) * (0.35 + 0.65 * w0))
             d.line([(x0, y0), (x1, y1)], fill=(235, 245, 255, al), width=int(2 + 5 * w0 * (0.5 + k)))
         return lay
+
+    def static(self, arr, T, k):
+        """Lost signal: coarse grain, washed-out colour, scanlines and a rolling bright band."""
+        H, W = arr.shape[:2]
+        rnd = np.random.default_rng(int(T * 1009) + 11)
+        g = rnd.normal(0.0, 1.0, (H // 3 + 1, W // 3 + 1)).astype(np.float32)
+        g = np.repeat(np.repeat(g, 3, axis=0), 3, axis=1)[:H, :W, None]
+        lum = arr.mean(axis=2, keepdims=True)
+        out = arr * (1 - 0.7 * k) + lum * (0.7 * k)
+        out = out + g * (70.0 * k) + 18.0 * k
+        out[::4] *= (1 - 0.4 * k)
+        band = int((T * 900) % (H + 200)) - 100
+        out[max(0, band):max(0, band + 60)] += 40 * k
+        return np.clip(out, 0, 255)
+
+    def draw_markers(self, ov, r, mk, u):
+        """Target brackets around things the camera can't show (logged screen points <prefix>1..N)."""
+        u0, u1, pre, n, col = mk[:5]
+        lab = mk[5] if len(mk) > 5 else ""
+        maxd = mk[6] if len(mk) > 6 else 1e9
+        d = ImageDraw.Draw(ov)
+        for i in range(1, n + 1):
+            kx = pre + "%dx" % i
+            if kx not in r or r.get(pre + "%dd" % i, 0.0) > maxd:
+                continue
+            t0 = u0 + 0.07 * (i - 1)
+            if u < t0:
+                continue
+            a = max(0.0, min(1.0, (u - t0) / 0.15, (u1 - u) / 0.2))
+            x, y = r[kx], r[pre + "%dy" % i]
+            if not (-60 < x < self.W + 60 and -60 < y < self.H + 60):
+                continue
+            sz = 46 * (1 + 0.35 * max(0.0, 1 - (u - t0) / 0.25))
+            L = 20
+            c = hexc(col, int(255 * a))
+            for sx_, sy_ in ((-1, -1), (1, -1), (-1, 1), (1, 1)):
+                cx_, cy_ = x + sx_ * sz, y + sy_ * sz
+                d.line([(cx_, cy_), (cx_ - sx_ * L, cy_)], fill=c, width=6)
+                d.line([(cx_, cy_), (cx_, cy_ - sy_ * L)], fill=c, width=6)
+            if lab:
+                f = font(MONO, 26)
+                d.text((x, y - sz - 22), lab, font=f, fill=c, anchor="mm", stroke_width=3, stroke_fill=(0, 0, 0, int(255 * a)))
+
+    def draw_typed(self, ui, tx, el, rem):
+        """Typewriter title: characters appear one by one with a blinking block cursor."""
+        d = ImageDraw.Draw(ui)
+        cps = tx["type"]
+        n_total = int(el / cps)
+        out = max(0.0, min(1.0, rem / 0.15))
+        y = tx.get("y", 200)
+        used = 0
+        fp = MONO if tx.get("mono") else ANTON
+        for txt, c, size in tx["lines"]:
+            s_ = size
+            f = font(fp, s_)
+            while d.textlength(txt, font=f) > self.W - 80 and s_ > 30:
+                s_ -= 4
+                f = font(fp, s_)
+            x0 = (self.W - d.textlength(txt, font=f)) / 2
+            n = max(0, min(len(txt), n_total - used))
+            used += len(txt)
+            yc = y + s_ / 2
+            if n > 0:
+                lay = Image.new("RGBA", ui.size, (0, 0, 0, 0))
+                dl = ImageDraw.Draw(lay)
+                dl.text((x0, yc), txt[:n], font=f, fill=hexc(c, int(255 * out)), anchor="lm",
+                        stroke_width=max(5, s_ // 12), stroke_fill=(0, 0, 0, int(255 * out)))
+                if tx.get("glow", True):
+                    gl_ = Image.new("RGBA", ui.size, (0, 0, 0, 0))
+                    ImageDraw.Draw(gl_).text((x0, yc), txt[:n], font=f, fill=hexc(c, int(200 * out)), anchor="lm")
+                    ui.alpha_composite(glow(gl_, 14, 1.3))
+                ui.alpha_composite(lay)
+            typing_here = n < len(txt) and n_total >= used - len(txt)
+            done_last = n_total >= used and txt is tx["lines"][-1][0]
+            if (typing_here or done_last) and int(el * 3.5) % 2 == 0 and out > 0.5:
+                cx_ = x0 + d.textlength(txt[:n], font=f) + 8
+                d.rectangle([cx_, yc - s_ * 0.36, cx_ + s_ * 0.42, yc + s_ * 0.36], fill=hexc(c, int(230 * out)))
+            if typing_here:
+                break
+            y += int(s_ * 1.1)
 
     def glitch(self, arr, T, k):
         """Time-tear: bands of the frame jump sideways, colour channels split, a few frames tint magenta/cyan."""
@@ -924,6 +1025,9 @@ class Comp:
             if not (tx["t0"] <= T < tx["t1"]):
                 continue
             el, rem = T - tx["t0"], tx["t1"] - T
+            if tx.get("type"):
+                self.draw_typed(ui, tx, el, rem)
+                continue
             y = tx.get("y", 200)
             for li, (txt, c, size) in enumerate(tx["lines"]):
                 kk = ease_out((el - 0.07 * li) / 0.18)

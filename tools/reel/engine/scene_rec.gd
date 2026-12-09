@@ -139,6 +139,12 @@ func setup() -> void:
 		game.velocity = Vector3.ZERO
 		st["c0"] = c1
 		cam_zoom = float(OS.get_environment("ZOOM")) if OS.get_environment("ZOOM") != "" else 1.3
+	if mode == "void":
+		var Vc: Vector3 = flat(game.Z_VOID)
+		game.player.position = Vc + Vector3(0, 0, 1) * (float(game.VOID_R) + (float(OS.get_environment("VEDGE")) if OS.get_environment("VEDGE") != "" else 10.0))
+		game.velocity = Vector3.ZERO
+		cam_zoom = (float(OS.get_environment("ZOOM")) if OS.get_environment("ZOOM") != "" else 1.2)
+		game.void_spawn_t = 0.4      # the game's own shadow spawn, just fired early once the dark takes over
 	if mode == "quasar":
 		var Qc: Vector3 = flat(game.Z_QUASAR)
 		game.player.position = Qc + Vector3(0, 0, 1) * (float(OS.get_environment("QR")) if OS.get_environment("QR") != "" else 34.0)
@@ -211,6 +217,8 @@ func drive(t: float) -> void:
 		drive_nova(t)
 	elif mode == "quasar":
 		drive_quasar(t)
+	elif mode == "void":
+		drive_void(t)
 	elif mode == "worm":
 		drive_worm(t)
 	elif mode == "ship":
@@ -239,6 +247,19 @@ func drive(t: float) -> void:
 				(st["dash_done"] as Array).append(d)
 				game.try_dash()
 				st["dash_at"] = t
+
+## Great Void: walk in from the edge, the eyes wake up and the light drops, then stand still while the shadows crawl out.
+func drive_void(t: float) -> void:
+	var p: Vector3 = flat(game.player.position)
+	var Vc: Vector3 = flat(game.Z_VOID)
+	var d := Vector3.ZERO
+	if t > 0.5 and t < (float(OS.get_environment("VWALK")) if OS.get_environment("VWALK") != "" else 4.2):
+		d = Vc - p
+	game.test_input = d.normalized() if d.length() > 0.01 else Vector3.ZERO
+	if float(game.void_in) > 0.5 and not st.has("dark"):
+		st["dark"] = t
+	if p.distance_to(Vc) < float(game.VOID_R) and not st.has("inside"):
+		st["inside"] = t
 
 ## Quasar: the beam sweeps like a lighthouse through a horde, burns it, then hits the hero (+30 % damage for 8 s).
 func drive_quasar(t: float) -> void:
@@ -584,6 +605,9 @@ func cam_update(dt: float) -> void:
 	if mode == "mag":
 		want_f = p.lerp(flat(game.Z_MAGNETAR), 0.5)
 		want_z = cam_zoom
+	if mode == "void":
+		want_f = p.lerp(flat(game.Z_VOID), (float(OS.get_environment("VFOC")) if OS.get_environment("VFOC") != "" else 0.12))
+		want_z = cam_zoom
 	if mode == "quasar":
 		want_f = p.lerp(flat(game.Z_QUASAR), float(OS.get_environment("QFOC")) if OS.get_environment("QFOC") != "" else 0.5)
 		want_z = cam_zoom
@@ -672,6 +696,42 @@ func cam_update(dt: float) -> void:
 			rec["phase_s"] = int(es2.get("phase", 1))
 		for k in st:
 			if String(k).begins_with("spec_") or k == "spawned":
+				rec[k] = st[k]
+	if mode == "void":
+		var Vw: Vector3 = flat(game.Z_VOID)
+		var vs := cam.unproject_position(Vw)
+		rec["vx"] = snappedf(vs.x, 0.1)
+		rec["vy"] = snappedf(vs.y, 0.1)
+		rec["vwx"] = snappedf(Vw.x, 0.01)
+		rec["vwz"] = snappedf(Vw.z, 0.01)
+		rec["vin"] = snappedf(float(game.void_in), 0.001)
+		rec["gems"] = game.gems.size()
+		rec["vd"] = snappedf(flat(game.player.position).distance_to(Vw), 0.1)
+		# the eyes nearest to the hero, on screen
+		var hp3: Vector3 = flat(game.player.position)
+		var eyes: Array = []
+		for e in game.void_eyes:
+			if is_instance_valid(e):
+				eyes.append([flat((e as Node3D).global_position).distance_to(hp3), (e as Node3D).global_position])
+		eyes.sort_custom(func(a, b): return a[0] < b[0])
+		for i in mini(6, eyes.size()):
+			var es := cam.unproject_position(eyes[i][1])
+			rec["e%dx" % (i + 1)] = snappedf(es.x, 0.1)
+			rec["e%dy" % (i + 1)] = snappedf(es.y, 0.1)
+		# the shadows nearest to the hero (they are almost invisible in the dark)
+		var sh: Array = []
+		for e in game.foes:
+			if typeof(e) == TYPE_DICTIONARY and is_instance_valid(e.get("node")):
+				var np3: Vector3 = (e["node"] as Node3D).global_position
+				sh.append([flat(np3).distance_to(hp3), np3])
+		sh.sort_custom(func(a, b): return a[0] < b[0])
+		for i in mini(8, sh.size()):
+			var ss := cam.unproject_position(sh[i][1])
+			rec["s%dx" % (i + 1)] = snappedf(ss.x, 0.1)
+			rec["s%dy" % (i + 1)] = snappedf(ss.y, 0.1)
+			rec["s%dd" % (i + 1)] = snappedf(sh[i][0], 0.1)
+		for k in ["dark", "inside"]:
+			if st.has(k):
 				rec[k] = st[k]
 	if mode == "quasar":
 		var Qw: Vector3 = flat(game.Z_QUASAR)
@@ -799,6 +859,8 @@ func cam_update(dt: float) -> void:
 		end_t = float(st["launch2"]) + 2.8 if st.has("launch2") else 30.0
 	if mode == "mag":
 		end_t = float(st["shock"]) + 2.5 if st.has("shock") else 30.0
+	if mode == "void":
+		end_t = (float(OS.get_environment("VEND")) if OS.get_environment("VEND") != "" else 13.5)
 	if mode == "quasar":
 		end_t = float(st["buff"]) + (float(OS.get_environment("QEND")) if OS.get_environment("QEND") != "" else 3.0) if st.has("buff") else 20.0
 	if mode == "ship":

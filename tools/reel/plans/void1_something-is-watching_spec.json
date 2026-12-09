@@ -1,0 +1,360 @@
+{
+ "fps": 60,
+ "takes": {
+  "v": {
+   "frames": "/root/build/rec/out_void/f%08d.png",
+   "log": "/root/build/rec/out_void/void_log.jsonl",
+   "foff": -1
+  },
+  "w": {
+   "frames": "/root/build/rec/out_voidw2/f%08d.png",
+   "log": "/root/build/rec/out_voidw2/voidw2_log.jsonl",
+   "foff": -1
+  }
+ },
+ "segments": [
+  {
+   "name": "hook",
+   "take": "v",
+   "dur": 1.9,
+   "map": [
+    [
+     0,
+     5.6
+    ],
+    [
+     1.9,
+     7.2
+    ]
+   ],
+   "fx": {
+    "static": [
+     [
+      0.0,
+      0.4,
+      1.0,
+      0.0
+     ]
+    ],
+    "glitch": [
+     1.25,
+     1.33,
+     0.6
+    ],
+    "zoom": [
+     [
+      0.0,
+      1.0
+     ],
+     [
+      1.9,
+      1.12
+     ]
+    ],
+    "zoomc": "e1"
+   }
+  },
+  {
+   "name": "edge",
+   "take": "v",
+   "dur": 1.4,
+   "map": [
+    [
+     0,
+     0.2
+    ],
+    [
+     1.4,
+     1.6
+    ]
+   ],
+   "fx": {
+    "static": [
+     [
+      0.0,
+      0.2,
+      0.8,
+      0.0
+     ]
+    ]
+   }
+  },
+  {
+   "name": "eyes",
+   "take": "w",
+   "dur": 2.4,
+   "map": [
+    [
+     0,
+     1.9
+    ],
+    [
+     2.4,
+     4.9
+    ]
+   ],
+   "fx": {
+    "static": [
+     [
+      0.0,
+      0.15,
+      0.9,
+      0.0
+     ]
+    ],
+    "glitch": [
+     0.0,
+     0.08,
+     0.7
+    ],
+    "zoom": [
+     [
+      0.0,
+      1.0
+     ],
+     [
+      2.4,
+      1.18
+     ]
+    ],
+    "zoomc": [
+     540,
+     560
+    ],
+    "markers": [
+     0.75,
+     2.4,
+     "e",
+     6,
+     "#ff3b3b",
+     "",
+     1000000000.0
+    ]
+   }
+  },
+  {
+   "name": "shadows",
+   "take": "v",
+   "dur": 3.7,
+   "map": [
+    [
+     0,
+     3.9
+    ],
+    [
+     3.7,
+     9.3
+    ]
+   ],
+   "fx": {
+    "glitch": [
+     1.9,
+     1.97,
+     0.5
+    ],
+    "markers": [
+     0.4,
+     3.7,
+     "s",
+     8,
+     "#ff6a7a",
+     "?",
+     26.0
+    ]
+   }
+  },
+  {
+   "name": "gems",
+   "take": "v",
+   "dur": 2.4,
+   "map": [
+    [
+     0,
+     9.3
+    ],
+    [
+     2.4,
+     12.0
+    ]
+   ],
+   "fx": {
+    "counter": [
+     0.0,
+     2.4,
+     "gems",
+     "GEMS",
+     1480
+    ],
+    "markers": [
+     0.0,
+     1.2,
+     "s",
+     8,
+     "#ff6a7a",
+     "?",
+     26.0
+    ]
+   }
+  },
+  {
+   "name": "end",
+   "take": "v",
+   "dur": 1.5,
+   "map": [
+    [
+     0,
+     12.0
+    ],
+    [
+     1.5,
+     12.5
+    ]
+   ],
+   "fx": {
+    "dim": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.4,
+      0.4
+     ]
+    ],
+    "static": [
+     [
+      1.15,
+      1.5,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  }
+ ],
+ "texts": [
+  {
+   "t0": 0.1,
+   "t1": 1.9,
+   "type": 0.045,
+   "lines": [
+    [
+     "SOMETHING IS",
+     "#ffffff",
+     104
+    ],
+    [
+     "WATCHING YOU",
+     "#ff3b3b",
+     132
+    ]
+   ],
+   "y": 150
+  },
+  {
+   "t0": 1.95,
+   "t1": 3.9,
+   "type": 0.05,
+   "lines": [
+    [
+     "THE GREAT VOID",
+     "#ffffff",
+     112
+    ]
+   ],
+   "y": 150
+  },
+  {
+   "t0": 3.95,
+   "t1": 5.7,
+   "type": 0.04,
+   "lines": [
+    [
+     "16 PAIRS OF EYES",
+     "#ffffff",
+     104
+    ],
+    [
+     "OPEN",
+     "#ff3b3b",
+     150
+    ]
+   ],
+   "y": 150
+  },
+  {
+   "t0": 5.75,
+   "t1": 9.4,
+   "type": 0.045,
+   "lines": [
+    [
+     "SHADOWS CRAWL OUT",
+     "#ffffff",
+     100
+    ],
+    [
+     "YOU CAN'T SEE THEM",
+     "#ff6a7a",
+     104
+    ]
+   ],
+   "y": 150
+  },
+  {
+   "t0": 9.45,
+   "t1": 11.8,
+   "type": 0.04,
+   "lines": [
+    [
+     "EVERY KILL",
+     "#ffffff",
+     104
+    ],
+    [
+     "DROPS 2\u00d7 GEMS",
+     "#7dffb0",
+     132
+    ]
+   ],
+   "y": 150
+  }
+ ],
+ "stamps": [],
+ "kai": {
+  "voice": "/root/build/rv1/voice/voice.json",
+  "lines": [
+   [
+    0.15,
+    "Something is watching you.",
+    1
+   ],
+   [
+    2.0,
+    "Step into the Great Void, and sixteen pairs of eyes open.",
+    3
+   ],
+   [
+    5.85,
+    "The light drops. Shadows crawl out, and you can't see them.",
+    4
+   ],
+   [
+    9.55,
+    "But every kill drops double gems.",
+    1
+   ],
+   [
+    11.9,
+    "Would you go in?",
+    1
+   ]
+  ]
+ },
+ "pill": "VOID FILES  #1",
+ "endcard": {
+  "t0": 11.8,
+  "a": "YES",
+  "b": "NO WAY",
+  "q": "WOULD YOU GO IN?"
+ }
+}
