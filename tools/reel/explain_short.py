@@ -695,9 +695,10 @@ class Comp:
         key, label = cn[2], cn[3]
         y = cn[4] if len(cn) > 4 else 640
         r = take.rec(g)
-        v = int(r.get(key, 0))
+        rnd = (lambda x: int(math.ceil(max(float(x), 0.0)))) if (len(cn) > 5 and cn[5] == "ceil") else (lambda x: int(x))
+        v = rnd(r.get(key, 0))
         r0 = take.rec(g - 0.25)
-        drop = v < int(r0.get(key, v))
+        drop = v < rnd(r0.get(key, v))
         d = ImageDraw.Draw(ui)
         cx = self.W / 2
         d.rounded_rectangle([cx - 250, y - 86, cx + 250, y + 86], 30, fill=(10, 6, 24, int(205 * a)), outline=(255, 90, 110, int(255 * a)) if drop else (190, 170, 255, int(255 * a)), width=4)

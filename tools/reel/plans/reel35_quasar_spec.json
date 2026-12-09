@@ -1,0 +1,28 @@
+{
+ "fps": 60,
+ "takes": {"q": {"frames": "/root/build/rec/out_quasar/f%08d.png", "log": "/root/build/rec/out_quasar/quasar_log.jsonl", "foff": -1}},
+ "segments": [
+  {"name": "hook", "take": "q", "dur": 2.3, "map": [[0, 0.7], [2.3, 2.75]],
+   "fx": {"counter": [0.0, 2.3, "foes", "ENEMIES", 1540],
+          "callouts": [[0.3, 2.2, "q", "QUASAR", "#9fe4ff", "r", 560]]}},
+  {"name": "hit", "take": "q", "dur": 1.7, "map": [[0, 2.75], [1.7, 3.35]],
+   "fx": {"flash": [[0.52, 110]], "shake": [[0.52, 10]], "punch": [[0.52, 0.05]], "aberr": [[0.52, 0.9, 8]],
+          "counter": [0.0, 1.7, "foes", "ENEMIES", 1540],
+          "callouts": [[0.6, 1.7, "h", "POWERED UP · 8 s", "#ffd23f", "l", 1120]]}},
+  {"name": "sweep", "take": "q", "dur": 3.4, "map": [[0, 3.35], [3.4, 6.3]],
+   "fx": {"counter": [0.0, 1.4, "foes", "ENEMIES", 1540]}},
+  {"name": "end", "take": "q", "dur": 2.3, "map": [[0, 6.3], [2.3, 7.13]],
+   "fx": {"dim": [[0.0, 0.0], [0.4, 0.35]]}}
+ ],
+ "texts": [
+  {"t0": 0.05, "t1": 2.3, "lines": [["THIS BEAM", "#ffffff", 104], ["BURNS EVERYTHING", "#9fe4ff", 116]], "y": 140},
+  {"t0": 2.35, "t1": 4.0, "lines": [["EXCEPT YOU", "#ffffff", 104], ["+30% DAMAGE", "#ffd23f", 140]], "y": 140},
+  {"t0": 4.05, "t1": 7.4, "lines": [["IT SWEEPS AROUND", "#ffffff", 96], ["EVERY 11 SECONDS", "#9fe4ff", 116]], "y": 140}
+ ],
+ "stamps": [],
+ "kai": {"voice": "/root/build/r35/voice/voice.json",
+  "lines": [[0.1, "This beam burns everything it touches.", 3], [2.3, "Except you. Stand in it, and you hit thirty percent harder.", 1],
+            [5.8, "It sweeps around every eleven seconds.", 2], [8.15, "Quasar, or magnetar?", 1]]},
+ "pill": "HOW IT WORKS  #7",
+ "endcard": {"t0": 7.9, "a": "QUASAR", "b": "MAGNETAR", "q": "BEST STAR?"}
+}

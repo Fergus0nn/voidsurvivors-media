@@ -1,0 +1,8 @@
+{
+ "out": "v/2026-12-12_REEL34_this-star-will-explode_cover.jpg",
+ "layout": "single",
+ "frames": [{"src": "/root/build/rec/out_nova/f00000319.png", "t": 0.0, "focus": [540, 900], "zoom": 1.15}],
+ "title": [["THIS STAR", "#ffffff"], ["WILL EXPLODE", "#ffb347"]],
+ "title_y": 1330,
+ "tag": "HOW IT WORKS #6"
+}

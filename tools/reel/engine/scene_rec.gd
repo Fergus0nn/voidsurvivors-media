@@ -139,6 +139,13 @@ func setup() -> void:
 		game.velocity = Vector3.ZERO
 		st["c0"] = c1
 		cam_zoom = float(OS.get_environment("ZOOM")) if OS.get_environment("ZOOM") != "" else 1.3
+	if mode == "quasar":
+		var Qc: Vector3 = flat(game.Z_QUASAR)
+		game.player.position = Qc + Vector3(0, 0, 1) * (float(OS.get_environment("QR")) if OS.get_environment("QR") != "" else 34.0)
+		game.velocity = Vector3.ZERO
+		cam_zoom = float(OS.get_environment("ZOOM")) if OS.get_environment("ZOOM") != "" else 2.0
+		game.quasar_angle = float(OS.get_environment("QA0")) if OS.get_environment("QA0") != "" else -1.7
+		st["qa0"] = game.quasar_angle
 	if mode == "mag":
 		var Mc: Vector3 = flat(game.Z_MAGNETAR)
 		var mdir := Vector3(0, 0, 1)
@@ -202,6 +209,8 @@ func find_boss() -> Dictionary:
 func drive(t: float) -> void:
 	if mode == "nova":
 		drive_nova(t)
+	elif mode == "quasar":
+		drive_quasar(t)
 	elif mode == "worm":
 		drive_worm(t)
 	elif mode == "ship":
@@ -230,6 +239,21 @@ func drive(t: float) -> void:
 				(st["dash_done"] as Array).append(d)
 				game.try_dash()
 				st["dash_at"] = t
+
+## Quasar: the beam sweeps like a lighthouse through a horde, burns it, then hits the hero (+30 % damage for 8 s).
+func drive_quasar(t: float) -> void:
+	game.test_input = Vector3.ZERO
+	game.velocity = Vector3.ZERO
+	if t > 0.25 and not st.has("horde"):
+		st["horde"] = t
+		var Q: Vector3 = flat(game.Z_QUASAR)
+		for i in int(OS.get_environment("QN")) if OS.get_environment("QN") != "" else 28:
+			var a7 := randf_range(-1.35, 0.7)
+			if absf(a7) < 0.12:
+				a7 += 0.3
+			game.spawn_enemy("stin", Q + Vector3(sin(a7), 0, cos(a7)) * randf_range(12.0, 57.0))
+	if game.quasar_buff > 7.9 and not st.has("buff"):
+		st["buff"] = t
 
 ## Dying star: its whole life in fast-forward (Engine.time_scale), then the collapse warning and the supernova in real time.
 func drive_nova(t: float) -> void:
@@ -560,6 +584,9 @@ func cam_update(dt: float) -> void:
 	if mode == "mag":
 		want_f = p.lerp(flat(game.Z_MAGNETAR), 0.5)
 		want_z = cam_zoom
+	if mode == "quasar":
+		want_f = p.lerp(flat(game.Z_QUASAR), float(OS.get_environment("QFOC")) if OS.get_environment("QFOC") != "" else 0.5)
+		want_z = cam_zoom
 	if mode == "white":
 		var Wc2: Vector3 = flat(game.Z_WHITE)
 		var dw := p.distance_to(Wc2)
@@ -645,6 +672,22 @@ func cam_update(dt: float) -> void:
 			rec["phase_s"] = int(es2.get("phase", 1))
 		for k in st:
 			if String(k).begins_with("spec_") or k == "spawned":
+				rec[k] = st[k]
+	if mode == "quasar":
+		var Qw: Vector3 = flat(game.Z_QUASAR)
+		var qs := cam.unproject_position(Qw)
+		var qang := float(game.quasar_angle)
+		var qe := cam.unproject_position(Qw + Vector3(sin(qang), 0, cos(qang)) * float(game.QUASAR_LEN))
+		rec["qx"] = snappedf(qs.x, 0.1)
+		rec["qy"] = snappedf(qs.y, 0.1)
+		rec["qex"] = snappedf(qe.x, 0.1)
+		rec["qey"] = snappedf(qe.y, 0.1)
+		rec["qwx"] = snappedf(Qw.x, 0.01)
+		rec["qwz"] = snappedf(Qw.z, 0.01)
+		rec["qa"] = snappedf(qang, 0.001)
+		rec["qb"] = snappedf(float(game.quasar_buff), 0.01)
+		for k in ["horde", "buff"]:
+			if st.has(k):
 				rec[k] = st[k]
 	if mode == "mag":
 		var ms := cam.unproject_position(flat(game.Z_MAGNETAR))
@@ -756,6 +799,8 @@ func cam_update(dt: float) -> void:
 		end_t = float(st["launch2"]) + 2.8 if st.has("launch2") else 30.0
 	if mode == "mag":
 		end_t = float(st["shock"]) + 2.5 if st.has("shock") else 30.0
+	if mode == "quasar":
+		end_t = float(st["buff"]) + (float(OS.get_environment("QEND")) if OS.get_environment("QEND") != "" else 3.0) if st.has("buff") else 20.0
 	if mode == "ship":
 		end_t = float(OS.get_environment("DUR")) if OS.get_environment("DUR") != "" else 20.0
 	if mode == "worm":

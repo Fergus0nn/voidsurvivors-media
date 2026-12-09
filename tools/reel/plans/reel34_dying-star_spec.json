@@ -1,0 +1,40 @@
+{
+ "fps": 60,
+ "takes": {"nova": {"frames": "/root/build/rec/out_nova/f%08d.png", "log": "/root/build/rec/out_nova/nova_log.jsonl", "foff": -1}},
+ "segments": [
+  {"name": "hook", "take": "nova", "by": "frame", "dur": 1.7, "map": [[0, 640], [1.7, 742]],
+   "fx": {"flash": [[0.12, 150]], "shake": [[0.12, 20]], "punch": [[0.12, 0.08]], "aberr": [[0.12, 0.7, 14]],
+          "counter": [0.0, 1.7, "foes", "ENEMIES", 1000]}},
+  {"name": "rewind", "take": "nova", "by": "frame", "dur": 0.7, "map": [[0, 742], [0.7, 49]],
+   "fx": {"rewind": true}},
+  {"name": "life", "take": "nova", "by": "frame", "dur": 6.0, "map": [[0, 49], [6.0, 350]],
+   "fx": {"ffwd": [0.0, 6.0, "15× FASTER"]}},
+  {"name": "warn", "take": "nova", "by": "frame", "dur": 3.95, "map": [[0, 350], [1.0, 470], [3.95, 647]],
+   "fx": {"rings": [[0.1, 3.95, -101.51, 348.33, 60.0, "#ff5a3d", "BLAST RADIUS", "hero"]],
+          "counter": [0.05, 3.95, "nt", "SEC LEFT", 1000, "ceil"]}},
+  {"name": "boom", "take": "nova", "by": "frame", "dur": 3.2, "map": [[0, 647], [3.2, 839]],
+   "fx": {"flash": [[0.0, 160]], "shake": [[0.0, 22]], "punch": [[0.0, 0.08]], "aberr": [[0.0, 0.7, 14]],
+          "counter": [0.1, 3.2, "foes", "ENEMIES", 1000]}},
+  {"name": "remnant", "take": "nova", "by": "frame", "dur": 1.05, "map": [[0, 839], [1.05, 902]], "fx": {}},
+  {"name": "end", "take": "nova", "by": "frame", "dur": 2.2, "map": [[0, 902], [2.2, 990]],
+   "fx": {"dim": [[0.0, 0.0], [0.4, 0.35]]}}
+ ],
+ "texts": [
+  {"t0": 0.05, "t1": 1.7, "lines": [["THIS STAR", "#ffffff", 104], ["WIPES THE HORDE", "#ffd0a0", 120]], "y": 140},
+  {"t0": 2.45, "t1": 3.32, "lines": [["1 · PROTOSTAR", "#ff9ad0", 96], ["HEALS YOU", "#ffffff", 124]], "y": 140},
+  {"t0": 3.34, "t1": 5.05, "lines": [["2 · BLUE GIANT", "#8fc8ff", 96], ["BURNS ENEMIES", "#ffffff", 124]], "y": 140},
+  {"t0": 5.07, "t1": 7.04, "lines": [["3 · RED GIANT", "#ff7a3d", 96], ["BURNS YOU TOO", "#ffffff", 124]], "y": 140},
+  {"t0": 7.06, "t1": 8.4, "lines": [["4 · UNSTABLE", "#ffb347", 96], ["FLARES RAIN DOWN", "#ffffff", 116]], "y": 140},
+  {"t0": 8.45, "t1": 10.4, "lines": [["IT COLLAPSES", "#ffffff", 104], ["9 SECONDS", "#ff3b2a", 140]], "y": 140},
+  {"t0": 10.45, "t1": 12.35, "lines": [["RUN...", "#ffffff", 104], ["OR LURE THEM IN", "#ffd23f", 120]], "y": 140},
+  {"t0": 12.4, "t1": 15.5, "lines": [["SUPERNOVA", "#ffffff", 104], ["WIPES THE RING", "#ffd0a0", 124]], "y": 140},
+  {"t0": 15.6, "t1": 16.9, "lines": [["THEN A NEW STAR", "#ffffff", 96], ["IS BORN", "#8fd8ff", 140]], "y": 140}
+ ],
+ "stamps": [],
+ "kai": {"voice": "/root/build/r34/voice/voice.json",
+  "lines": [[0.1, "This star just wiped out the whole horde.", 3], [2.5, "Here's its whole life, sped up.", 1],
+            [4.4, "Blue, it burns enemies. Red, it burns you too.", 2], [8.5, "Then it collapses. Nine seconds to run, or lure the horde in.", 4],
+            [12.6, "Everything inside is gone.", 3], [15.6, "Then a new star is born.", 1], [17.2, "Run, or lure them in?", 1]]},
+ "pill": "HOW IT WORKS  #6",
+ "endcard": {"t0": 16.9, "a": "RUN", "b": "LURE THEM IN", "q": "WHAT DO YOU DO?"}
+}

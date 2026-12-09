@@ -1,0 +1,8 @@
+{
+ "out": "v/2026-12-13_REEL35_this-beam-burns-everything_cover.jpg",
+ "layout": "single",
+ "frames": [{"src": "/root/build/rec/out_quasar/f00000167.png", "t": 0.0, "focus": [540, 1000], "zoom": 1.15}],
+ "title": [["THIS BEAM", "#ffffff"], ["BURNS EVERYTHING", "#9fe4ff"]],
+ "title_y": 1360,
+ "tag": "HOW IT WORKS #7"
+}

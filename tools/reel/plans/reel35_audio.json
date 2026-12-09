@@ -1,0 +1,29 @@
+{
+ "video": "/root/build/r35/reel35_noaudio.mp4",
+ "out": "/root/build/r35/reel35_final.mp4",
+ "work": "/root/build/r35/audio",
+ "sfx_dir": "/root/build/boss/sfx_all",
+ "music": "/mnt/user-data/uploads/VOID_SURVIVORS_v0_6_3D_UNIVERSE/assets/audio/music/hra.ogg",
+ "music_start": 20.0,
+ "bed_lufs": -16,
+ "duck_db": 4,
+ "target": -14,
+ "fade_out": 1.0,
+ "music_dips": [[2.7, 3.5, -7, 0.1]],
+ "accents": [
+  [0.0, "kometa", -9, 1.4],
+  [0.3, "blip_1", -11, 0.3],
+  [2.8, "kometa", -1, 1.6],
+  [2.82, "uroven", -8, 1.2],
+  [2.9, "blip_3", -10, 0.3],
+  [4.0, "whoosh", -10, 0.6],
+  [7.9, "pop", -6, 0.4]
+ ],
+ "action": [[0.2, 4.6]],
+ "action_db": -19,
+ "seed": 35,
+ "voice": "/root/build/r35/voice/voice.json",
+ "voice_lufs": -15,
+ "voice_duck_db": 8,
+ "voice_duck_sfx_db": 4
+}
