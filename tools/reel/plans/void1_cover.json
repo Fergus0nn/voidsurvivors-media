@@ -1,0 +1,8 @@
+{
+ "out": "v/samples/2026-12-14_VOIDFILES1_something-is-watching-you_cover.jpg",
+ "layout": "single",
+ "frames": [{"src": "/root/build/rec/out_void/f00000437.png", "t": 0.0, "focus": [343, 870], "zoom": 1.6}],
+ "title": [["SOMETHING IS", "#ffffff"], ["WATCHING YOU", "#ff3b3b"]],
+ "title_y": 1250,
+ "tag": "VOID FILES #1"
+}
