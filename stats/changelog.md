@@ -14,6 +14,7 @@ Pozn.: všechno z Update #4 výše je v demu v1.5.6 (3. 12. 2026 v 15:00, `Downl
 
 ### 🐛 Fixes
 - Seraphiel's cloak no longer flaps along with the wings – the side panels of the feathered skirt now hang naturally while the wings beat.
+- Saturn's rings now turn smoothly on the title screen – the rocks in the rings no longer stutter and jump as they orbit (the same goes for the shards circling the dead moon).
 
 ### 🌑 Gameplay
 - Time bends around the Black Hole, just like in Interstellar: the closer you fly, the slower everything runs (down to half speed – the clock turns violet and shows the slowdown, e.g. "×0.6", and the world fades to grey). Fly away and the clock catches up: more time has passed outside than you lived through.
