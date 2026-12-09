@@ -1,0 +1,36 @@
+{
+ "fps": 60,
+ "backdrop": true,
+ "takes": {
+  "angA": {"frames": "/root/build/rec/tt_angA/f%08d.png", "log": "/root/build/rec/tt_angA/angA_log.jsonl", "foff": -1},
+  "angW": {"frames": "/root/build/rec/tt_angWc/f%08d.png", "log": "/root/build/rec/tt_angWc/angW_log.jsonl", "foff": -1},
+  "angV": {"frames": "/root/build/rec/tt_angV/f%08d.png", "log": "/root/build/rec/tt_angV/angV_log.jsonl", "foff": -1},
+  "sera": {"frames": "/root/build/rec/out_sera/f%08d.png", "log": "/root/build/rec/out_sera/sera_log.jsonl", "foff": -1}
+ },
+ "segments": [
+  {"name": "hook", "take": "angA", "dur": 2.4, "map": [[0, 10.2], [2.4, 11.75]], "bg": true, "fx": {"zoom": [[0, 1.08], [2.4, 1.0]]}},
+  {"name": "wire", "take": "angW", "dur": 2.2, "map": [[0, 0.8], [2.2, 3.3]], "bg": true, "fx": {"flash": [[0.0, 90]]}},
+  {"name": "vcol", "take": "angV", "dur": 2.6, "map": [[0, 3.3], [2.6, 6.35]], "bg": true,
+   "fx": {"wipe": {"from": "angW", "t0": 0.0, "t1": 0.45, "color": "#7dffb0"},
+          "callouts": [[0.5, 2.5, "wingl", "WINGS", "#5dff8a", "r", 760], [0.7, 2.5, "head", "HEAD", "#6aa0ff", "l", 560], [0.9, 2.5, "feet", "LEGS", "#ffd23f", "l", 1350]]}},
+  {"name": "lit", "take": "angA", "dur": 4.2, "map": [[0, 6.3], [4.2, 10.4]], "bg": true,
+   "fx": {"wipe": {"from": "angV", "t0": 0.0, "t1": 0.45, "dir": "up", "color": "#ffd08a"}}},
+  {"name": "game", "take": "sera", "dur": 2.6, "map": [[0, 1.2], [2.6, 3.8]], "fx": {"flash": [[0.0, 100]]}},
+  {"name": "end", "take": "sera", "dur": 2.0, "map": [[0, 3.8], [2.0, 5.6]], "fx": {"dim": [[0.0, 0.0], [0.4, 0.35]]}}
+ ],
+ "texts": [
+  {"t0": 0.05, "t1": 2.4, "lines": [["THESE WINGS", "#ffffff", 104], ["HAVE NO BONES", "#ffd08a", 128]], "y": 140},
+  {"t0": 2.45, "t1": 4.6, "lines": [["ONE MESH", "#ffffff", 104], ["58,931 TRIANGLES", "#9fe4ff", 104]], "y": 140},
+  {"t0": 4.65, "t1": 7.2, "lines": [["THE SHADER", "#ffffff", 104], ["READS COLORS", "#5dff8a", 128]], "y": 140},
+  {"t0": 7.25, "t1": 8.9, "lines": [["NO ANIMATION FILE", "#ffffff", 96], ["JUST MATH", "#ffd08a", 140]], "y": 140},
+  {"t0": 8.95, "t1": 11.4, "lines": [["FEATHERS FAN OUT", "#ffffff", 96], ["LIKE FINGERS", "#ffd08a", 140]], "y": 140},
+  {"t0": 11.45, "t1": 14.0, "lines": [["IN THE", "#ffffff", 104], ["GAME", "#ffd08a", 150]], "y": 140}
+ ],
+ "stamps": [],
+ "kai": {"voice": "/root/build/r36/voice/voice.json",
+  "lines": [[0.1, "These wings have no bones.", 1], [2.5, "It's one mesh. Fifty-nine thousand triangles.", 2],
+            [5.5, "The shader finds the wings by their color.", 3], [8.9, "On every downstroke, the feathers spread like fingers.", 1],
+            [11.9, "In the game, it all runs live.", 4], [14.3, "Seraphiel, or the Wanderer?", 1]]},
+ "pill": "HOW IT'S MADE",
+ "endcard": {"t0": 14.0, "a": "SERAPHIEL", "b": "WANDERER", "q": "BEST HERO?"}
+}

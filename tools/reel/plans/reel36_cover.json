@@ -1,0 +1,8 @@
+{
+ "out": "v/2026-12-13_REEL36_these-wings-have-no-bones_cover.jpg",
+ "layout": "single",
+ "frames": [{"src": "/root/build/r36/cover_src.png", "t": 0.0, "focus": [540, 1250], "zoom": 1.25}],
+ "title": [["THESE WINGS", "#ffffff"], ["HAVE NO BONES", "#ffd08a"]],
+ "title_y": 1330,
+ "tag": "HOW IT'S MADE"
+}

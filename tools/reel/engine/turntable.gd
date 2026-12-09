@@ -41,6 +41,9 @@ const ANCHORS := {"head": Vector3(0.0, 0.78, 0.06), "crys": Vector3(0.22, 0.79, 
 	"legl": Vector3(0.08, -0.62, 0.02), "legr": Vector3(-0.08, -0.62, 0.02),
 	"top": Vector3(0.0, 0.95, 0.0), "foot": Vector3(0.0, -0.95, 0.0)}
 
+const ANGEL_ANCHORS := {"head": Vector3(0.5, 0.9, 0.5), "chest": Vector3(0.5, 0.62, 0.5), "wingl": Vector3(0.92, 0.72, 0.5),
+	"wingr": Vector3(0.08, 0.72, 0.5), "feet": Vector3(0.5, 0.04, 0.5)}
+
 const FRAG := {
 "wire": """
 void fragment(){
@@ -95,7 +98,7 @@ func _initialize() -> void:
 	if a.size() > 6: motion = a[6]
 	clock = t0
 	w0 = (SPIN - W1 * (DEC_B - DEC_A) * 0.5) / (DEC_A + (DEC_B - DEC_A) * 0.5)
-	var mod = load("res://scripts/ufon.gd")  # (lod: see setup_lod)
+	var mod = load("res://scripts/angel.gd") if model_name == "angel" else load("res://scripts/ufon.gd")  # (lod: see setup_lod)
 	H = mod.HEIGHT
 	var world := Node3D.new()
 	root.add_child(world)
@@ -116,7 +119,13 @@ func _initialize() -> void:
 	cam.fov = 30.0
 	world.add_child(cam)
 	var cpos := Vector3(0, 3.5, 14.15)
-	cam.transform = Transform3D(Basis.looking_at(Vector3(0, 2.85, 0) - cpos, Vector3.UP), cpos)
+	var ctar := Vector3(0, 2.85, 0)
+	if model_name == "angel":
+		var cd := float(OS.get_environment("CAMD")) if OS.get_environment("CAMD") != "" else 1.55
+		var cy := float(OS.get_environment("CAMY")) if OS.get_environment("CAMY") != "" else 3.2
+		cpos = Vector3(0, cy + 0.9, 14.15 * cd)
+		ctar = Vector3(0, cy, 0)
+	cam.transform = Transform3D(Basis.looking_at(ctar - cpos, Vector3.UP), cpos)
 	cam.current = true
 	var key := DirectionalLight3D.new()
 	key.light_energy = 1.6
@@ -177,6 +186,7 @@ func _initialize() -> void:
 	var meshes := model.find_children("*", "MeshInstance3D", true, false)
 	mesh_i = meshes[0] as MeshInstance3D
 	var box := mesh_i.get_aabb()
+	angel_box = box
 	var ref: ShaderMaterial = mod.make_material(glow)
 	var code: String = mod.SHADER
 	if pass_name != "lit" and FRAG.has(pass_name):
@@ -252,7 +262,7 @@ func lod_motion(t: float) -> Dictionary:
 	return {"thrust": thr, "cloak": clk, "phase": ph, "wreck": wr}
 
 func ang_at(t: float) -> float:
-	var a := A0 + w0 * minf(t, DEC_A)
+	var a := A0 + (float(OS.get_environment("A0OFF")) if OS.get_environment("A0OFF") != "" else 0.0) + w0 * minf(t, DEC_A)
 	if t > DEC_A:
 		var L := DEC_B - DEC_A
 		var u := clampf((t - DEC_A) / L, 0.0, 1.0)
@@ -276,8 +286,45 @@ static func cast_at(t: float, s: float, sd: float) -> Vector3:
 	var k := sm(u / 0.3) if u < 0.3 else (1.0 if u < 0.75 else 1.0 - sm((u - 0.75) / 0.4))
 	return Vector3(-1.45 * k, 0.0, 0.16 * k * sd)
 
+var angel_box := AABB()
+## Seraphiel: calm half-open wings while it spins, then a slow full spread, two flaps (feathers lag and fan out on
+## the downstroke) and golden light in the cracks.
+func angel_motion(t: float) -> Dictionary:
+	var st := {"cl": Vector3.ZERO, "cr": Vector3.ZERO}
+	if motion != "demo":
+		return st
+	var spread := 0.5 + 0.55 * ramp(t, 6.5, 7.9)
+	var lift := 0.0
+	var fan := 0.0
+	var lag := 0.0
+	var u := t - 8.1
+	if u > 0.0 and u < 2.4:
+		var ph := u / 1.2 * TAU          # two flaps, 1.2 s each
+		var k := sm(u / 0.3) * (1.0 - sm((u - 2.0) / 0.4))
+		spread -= k * 0.32 * (1.0 - cos(ph)) * 0.5
+		lift = k * 0.18 * sin(ph)
+		fan = k * maxf(0.0, sin(ph))     # downstroke = feathers spread like fingers
+		lag = k * cos(ph)
+	var back := -0.05 * ramp(t, 6.5, 7.9)
+	mat.set_shader_parameter("wing_l", Vector4(spread, back, lift, 0.0))
+	mat.set_shader_parameter("wing_r", Vector4(spread, back, lift, 0.0))
+	mat.set_shader_parameter("feath_l", Vector4(0.25 * lag, 0.15 * lag, 0.25, 0.35 + 0.4 * absf(lag)))
+	mat.set_shader_parameter("feath_r", Vector4(0.25 * lag, 0.15 * lag, 0.25, 0.35 + 0.4 * absf(lag)))
+	mat.set_shader_parameter("fan_l", fan)
+	mat.set_shader_parameter("fan_r", fan)
+	mat.set_shader_parameter("stretch", ramp(t, 6.5, 7.6) * (1.0 - ramp(t, 8.0, 8.4)))
+	var dv := ramp(t, 10.6, 11.4)
+	mat.set_shader_parameter("divine", dv)
+	mat.set_shader_parameter("breath", sin(t * 1.4))
+	st["spread"] = spread
+	st["fan"] = fan
+	st["divine"] = dv
+	return st
+
 func apply_motion(t: float) -> Dictionary:
 	mat.set_shader_parameter("anim_t", t)
+	if model_name == "angel":
+		return angel_motion(t)
 	var st := {"cl": Vector3.ZERO, "cr": Vector3.ZERO}
 	if motion != "demo":
 		return st
@@ -332,6 +379,18 @@ func _process(dt: float) -> bool:
 	var st := apply_motion(clock)
 	var rec := {"f": frame, "t": snappedf(clock, 0.0001), "cfx": 0.0, "cfz": 0.0, "cz": 1.0, "ang": snappedf(ang_at(clock), 0.01)}
 	var xf := mesh_i.global_transform
+	if model_name == "angel":
+		var bx := angel_box
+		for k in ANGEL_ANCHORS:
+			var q: Vector3 = ANGEL_ANCHORS[k]
+			var s4 := cam.unproject_position(xf * (bx.position + bx.size * q))
+			rec[k + "x"] = snappedf(s4.x, 0.1)
+			rec[k + "y"] = snappedf(s4.y, 0.1)
+		for k in st:
+			if not (st[k] is Vector3):
+				rec[k] = snappedf(float(st[k]), 0.001)
+		logf.store_line(JSON.stringify(rec))
+		return clock >= t1
 	for k in ANCHORS:
 		var s := cam.unproject_position(xf * (ANCHORS[k] as Vector3))
 		rec[k + "x"] = snappedf(s.x, 0.1)
