@@ -764,3 +764,36 @@ TikTok account daily views (TKEV12): 12-04 1,772 · 12-05 514 · **12-06 517** �
 Followers: TikTok 203 (Δ 0 on 12-05/06), Instagram 5 (gained 0 / lost 0 on 12-08), YouTube 4 (12-08). **Total follower change since start: +6** (TT −3, IG +5, YT +4; since last log: 0).
 
 Scheduled ahead (autoPublish=true, 3 separate posts per reel, covers unchanged): Wed 12-09 10:00 REEL 27 My Hero Has No Skeleton (TT 458760328 cover 1000 ms / IG 458760349 custom cover / YT 458760376 no thumbnail) · Wed 12-09 18:00 REEL 28 Black Holes Slow Down Time (459387172 / 459387200 / 459387246) · Thu 12-10 10:00 REEL 29 This Boss Has 28 Bones (459483945 / 459483990 / 459484038) · Thu 12-10 18:00 REEL 30 White Holes Shoot You Out (459513630 / 459513664 / 459513704) · Fri 12-11 10:00 REEL 31 This Star Clears the Room (459556111 / 459556146 / 459556176). No changes made today. **3 future days (Wed–Fri), but Fri 18:00 and Sat/Sun 12-12/13 are empty → new reels needed.**
+
+## 2026-12-09 (run 21:45 CET)
+Metricool timestamps are UTC → converted to CET. All posts went out, **no ERROR anywhere**:
+- REEL 30 "White Holes Shoot You Out" (HOW IT WORKS #3) went out **today 10:00** on TikTok ([link](https://www.tiktok.com/@void.survivors/video/7717227702981348647), caption tags @karls_jandis), Instagram ([link](https://www.instagram.com/reel/DguN84YBDqm/)), YouTube ([Short](https://www.youtube.com/shorts/x7yy6uryirc)) – all PUBLISHED.
+- REEL 27 "My Hero Has No Skeleton" went out **today** on YouTube 16:00 ([Short](https://www.youtube.com/shorts/lKyNwHYys1E)), TikTok 18:00 ([link](https://www.tiktok.com/@void.survivors/video/7717351637374766375)), Instagram 18:00 ([link](https://www.instagram.com/reel/DgvFFPlzIpZ/)) – all PUBLISHED. Today's posts are not in analytics yet.
+
+Numbers are lifetime totals at run time. TikTok avg watch = total time watched / views. Posts not listed are unchanged vs 12-08 (stalled).
+
+| Network | Post | Style | Age | Views | Δ vs 12-08 | Likes | Comments | Shares | Saves | Reach | Avg watch | View rate >3 s / skip rate | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| TikTok | **REEL 25 Planets Are Catapults** | HOW IT WORKS #1 (engine render + motion graphics), A-vs-B end card, cover 300 ms, Tue 18:07 | ~27.6 h | **564** | new | 5 | **2** | 0 | 0 | 0 (not synced) | **5.8 s** (3,279 s) | – | 98.7 % For You; **best TikTok hold since stickman EP 1/3**; first reel comments in weeks |
+| TikTok | **REEL 26 The Rarest Boss Is You** | boss (engine render), "Would you fight yourself?", cover 900 ms, **Tue 10:07** | ~35.6 h | **538** | new | 4 | 0 | 0 | 0 | 0 (not synced) | 3.0 s (1,590 s) | – | 98.5 % For You; first 10:00 post since EP 2 – same band as 18:00 reels |
+| TikTok | REEL 24 Angel's Scythe | making-of | ~52 h | 566 | +1 | 6 | 0 | 0 | 0 | 531 | 2.9 s | – | no day-2 wave |
+| TikTok | REEL 23 / 22 / 21 / 20 / 19 / 18 | – | – | 494 / 498 / 585 / 1,360 / 607 / 306 | 0 | 3 / 3 / 2 / 7 / 4 / 2 | 0 | 0 | – | 489 / 486 / 563 / 1,322 / 573 / 279 | 2.5 / 2.0 / 2.8 / 2.2 / 3.0 / 1.5 s | – | final |
+| Instagram | **REEL 26 The Rarest Boss Is You** ([link](https://www.instagram.com/reel/DgrpU90PUL3/)) | boss, custom cover, **10:09** | ~35.6 h | 70 | new | 1 | 0 | 0 | 0 | **61** | 3.9 s | 41.3 % / **58.7 %** | **best Kai-style skip rate ever**, best IG day 1 since REEL 19 |
+| Instagram | **REEL 25 Planets Are Catapults** ([link](https://www.instagram.com/reel/DgsgDRItgTp/)) | HOW IT WORKS #1, custom cover, 18:06 | ~27.6 h | 20 | new | 2 | 0 | 0 | 0 | 13 | **5.1 s** | 26.7 % / 73.3 % | best IG avg watch ever, but low reach |
+| Instagram | REEL 24 Angel's Scythe | making-of | ~52 h | 51 | +28 | 4 | 0 | 0 | 0 | 39 (+23) | 3.2 s | 24.4 % / 75.6 % | day-2 catch-up |
+| Instagram | REEL 23 / 22 / 21 / 20 / 19 / 18 | – | – | 48 / 25 / 55 / 42 / 119 / 78 | +1 / 0 / 0 / 0 / 0 / 0 | 4 / 4 / 5 / 4 / 4 / 2 | 0 | 0 | 0 | 45 / 25 / 43 / 39 / 106 / 68 | 2.7 / 1.7 / 4.4 / 2.7 / 3.6 / 2.3 s | – | final |
+| YouTube | REEL 23 Lord of Darkness Returns (keyword title) | boss | ~3.2 days | 47 | first data | 1 | 0 | 0 | – | – | 1 s | – | weak |
+| YouTube | REEL 22 16,217 Kills… Then One Hit (keyword title) | fail format | ~4.2 days | 69 | first data | 0 | 0 | 0 | – | – | 1 s | – | weak |
+| YouTube | REEL 21 / 20 / 19 / 18 | – | – | 181 / 79 / 918 / 187 | +5 / −10 (revised) / 0 / +1 | 0 / 0 / 1 / 2 | 0 / 0 / 0 / 1 | 0 | – | – | 2 / 2 / 4 / 3 s | – | REEL 24–30 not listed yet; older Shorts unchanged (REEL 10 219, REEL 4 268, stickman EP 1–3 1,101–1,156) |
+
+TikTok account daily views (TKEV12): 12-05 514 · 12-06 517 · **12-07 620** · 12-08+ not synced; profile views 12-07 6. YouTube channel daily views: 12-05 75 · **12-06 52** (12-07+ not synced). Instagram reel views per day (IGEV23, revised by Metricool): 12-06 48 · 12-07 51 · **12-08 90** (best since 12-02).
+
+Followers: **TikTok 204 (+1 on 12-08)**, Instagram 5 (gained 0 / lost 0 on 12-09), YouTube 4 (12-09). **Total follower change since start: +7** (TT −2, IG +5, YT +4; since last log: +1).
+
+Scheduled ahead (autoPublish=true, 3 separate posts per reel, covers unchanged; TT/IG 10:00 + 18:00, IG Fri 17:00, YT 10:00 + 16:00):
+- Thu 12-10: 10:00 REEL 29 This Boss Has 28 Bones (TT 459483945 / IG 459483990 / YT 459484038) · REEL 28 Black Holes Slow Down Time (YT 460225082 16:00, TT 460150357 + IG 460150365 18:00)
+- Fri 12-11: 10:00 REEL 31 This Star Clears the Room (459556111 / 459556146 / 459556176) · REEL 32 This Ship Can Vanish (YT 460225119 16:00, IG 460225148 17:00, TT 460096869 18:00)
+- Sat 12-12: 10:00 REEL 33 This Hole Is a Window (460103093 / 460103130 / 460103183) · REEL 34 This Star Will Explode (YT 460225163 16:00, TT 460123399 + IG 460123414 18:00)
+- Sun 12-13: 10:00 REEL 35 This Beam Burns Everything (460123452 / 460123465 / 460123481) · REEL 36 These Wings Have No Bones (YT 460225173 16:00, TT 460146712 + IG 460146728 18:00)
+
+No changes made today (hours already match best-time data; captions/titles follow the rules). **4 future days (Thu–Sun); Mon 12-14 onward empty → new reels needed for next week.**
