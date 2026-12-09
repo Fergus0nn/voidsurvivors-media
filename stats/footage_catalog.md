@@ -187,6 +187,8 @@ Workspace: /root/build/rec1130/rec1130_sparse.mp4 (66 parts of 50,331,648 B; sta
 - Engine render (reel 34 "THIS STAR WILL EXPLODE", 9. 12. 2026): out_nova (nova mode, SKIN 3, zoom 2.75, NFOC 0.45, NX 0.25, BOOMTS 0.5): frames proto 49, main 96, giant 183, unstable 283, warn 350 (real time from ~470), horde ~513, boom 647 (slow-mo to 839), remnant 839–990; used by frame: hook 640–742, rewind, life 49–350, warn 350–647, boom 647–839, remnant/end 839–990; cover = raw PNG 319 (unstable red star)
 - Engine render (reel 35 "THIS BEAM BURNS EVERYTHING", 9. 12. 2026): out_quasar (quasar mode, SKIN 1 = Seraphiel, zoom 2.0, QA0 −1.7, QEND 4.2): horde at 0.25, beam hits the hero at 2.93; used hook 0.7–2.75, hit 2.75–3.35 (slow-mo), sweep 3.35–6.3, end 6.3–7.13; cover = raw PNG 167
 
+- Engine turntables (reel 36 "THESE WINGS HAVE NO BONES", 9. 12. 2026): angel model, CAMD 1.95 / CAMY 3.0 / A0OFF 45: tt_angA (lit 6.3–11.8: spread 6.5–7.9, flaps 8.1–10.5, golden light 10.6–11.4), tt_angWc (wire 0.8–3.4, cleaned), tt_angV (vcol 3.2–6.4); in-game out_sera (hero mode, skin 1 = Seraphiel, ZOOM 0.55, dashes 1.8 / 3.9, 6.5 s); used hook angA 10.2–11.75, wire 0.8–3.3, vcol 3.3–6.35, lit 6.3–10.4, game 1.2–3.8, end 3.8–5.6; cover = angA frame 293 on the backdrop
+
 ## Notes
 - AUDIO (Daniel, 2026-11-13): Daniel had Spotify playing while recording REC C (and possibly other recordings) → NEVER use the recorded audio of any recording. Build the soundtrack only from game files (tools/reel/clean_audio.py).
 - REC C: elite enemy tags above enemies are in Czech ("OBŘÍ", "LÉČIVÁ" …) even in the English build – readable only in full-height ("tall") crops, so use "mid"/"wide" views for late-game shots.
