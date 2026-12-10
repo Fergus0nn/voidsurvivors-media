@@ -797,3 +797,39 @@ Scheduled ahead (autoPublish=true, 3 separate posts per reel, covers unchanged; 
 - Sun 12-13: 10:00 REEL 35 This Beam Burns Everything (460123452 / 460123465 / 460123481) · REEL 36 These Wings Have No Bones (YT 460225173 16:00, TT 460146712 + IG 460146728 18:00)
 
 No changes made today (hours already match best-time data; captions/titles follow the rules). **4 future days (Thu–Sun); Mon 12-14 onward empty → new reels needed for next week.**
+
+## 2026-12-10 (run 21:45 CET)
+Metricool timestamps are UTC → converted to CET. All posts went out, **no ERROR anywhere**:
+- REEL 29 "This Boss Has 28 Bones" went out **today 10:00** on TikTok ([link](https://www.tiktok.com/@void.survivors/video/7717598430071196967)), Instagram ([link](https://www.instagram.com/reel/Dgwy0F8AjWw/)), YouTube ([Short](https://www.youtube.com/shorts/rSgbxXGH9e4)) – all PUBLISHED.
+- REEL 28 "Black Holes Slow Down Time" (HOW IT WORKS #2) went out **today** on YouTube 16:00 ([Short](https://www.youtube.com/shorts/5eGPUVQYVPA)), TikTok 18:00 ([link](https://www.tiktok.com/@void.survivors/video/7717723893305281825)), Instagram 18:00 ([link](https://www.instagram.com/reel/DgxqH1Sgy6U/)) – all PUBLISHED. Today's posts are not in analytics yet.
+
+Numbers are lifetime totals at run time. TikTok avg watch = total time watched / views. Posts not listed are unchanged vs 12-09 (stalled).
+
+| Network | Post | Style | Age | Views | Δ vs 12-09 | Likes | Comments | Shares | Saves | Reach | Avg watch | View rate >3 s / skip rate | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| TikTok | **REEL 30 White Holes Shoot You Out** | HOW IT WORKS #3, caption tags @karls_jandis, cover 1900 ms, **Wed 10:04** | ~35.7 h | **560** | new | 3 | 0 | 0 | 0 | 0 (not synced) | 3.7 s (2,093 s) | – | 98.9 % For You; top of the ~500 band |
+| TikTok | **REEL 27 My Hero Has No Skeleton** | HOW IT'S MADE (engine turntable), "Bones or shader?", cover 1000 ms, Wed 18:05 | ~27.7 h | 526 | new | 5 | 0 | 0 | 0 | 0 (not synced) | **4.5 s** (2,391 s) | – | 99.4 % For You; 2nd-best Kai-era hold |
+| TikTok | REEL 25 Planets Are Catapults | HOW IT WORKS #1 | ~51.6 h | 566 | +2 | 5 | 2 | 0 | 0 | 533 | 5.8 s | – | **no day-2 wave** |
+| TikTok | REEL 26 The Rarest Boss Is You | boss, 10:07 | ~59.6 h | 538 | 0 | 4 | 0 | 0 | 0 | 517 | 3.0 s | – | final |
+| TikTok | REEL 24 / 23 / 22 / 21 / 20 / 19 / 18 | – | – | 566 / 494 / 498 / 585 / 1,360 / 607 / 306 | 0 | 6 / 3 / 3 / 2 / 7 / 4 / 2 | 0 | 0 | – | 533 / 490 / 488 / 564 / 1,323 / 573 / 279 | 2.9 / 2.5 / 2.0 / 2.8 / 2.2 / 3.0 / 1.5 s | – | final |
+| Instagram | **REEL 30 White Holes Shoot You Out** ([link](https://www.instagram.com/reel/DguN84YBDqm/)) | HOW IT WORKS #3, custom cover, **10:09** | ~35.6 h | **134** | new | 0 | 0 | 0 | 0 | **112** | **6.7 s** | **50.0 % / 50.0 %** | **best IG skip rate + avg watch ever**, best IG reach since REEL 15 (114) |
+| Instagram | **REEL 27 My Hero Has No Skeleton** ([link](https://www.instagram.com/reel/DgvFFPlzIpZ/)) | HOW IT'S MADE, custom cover, 18:08 | ~27.6 h | 11 | new | 2 | 0 | 0 | 0 | **11** | 4.3 s | 36.4 % / 63.6 % | weakest IG reach ever (2nd post of the day, 18:00) |
+| Instagram | REEL 25 Planets Are Catapults | HOW IT WORKS #1, 18:06 | ~51.6 h | 56 | +36 | 2 | 0 | 0 | 0 | 48 (+35) | 5.3 s | 38.8 % / 61.2 % | day-2 catch-up |
+| Instagram | REEL 26 The Rarest Boss Is You | boss, 10:09 | ~59.6 h | 75 | +5 | 1 | 0 | 0 | 0 | 66 (+5) | 3.8 s | 39.7 % / 60.3 % | final |
+| Instagram | REEL 24 / 23 / 22 / 21 / 20 / 19 / 18 | – | – | 51 / 48 / 25 / 55 / 42 / 119 / 78 | 0 | 4 / 4 / 4 / 5 / 4 / 4 / 2 | 0 | 0 | 0 | 39 / 45 / 25 / 43 / 39 / 106 / 68 | 3.2 / 2.7 / 1.7 / 4.4 / 2.7 / 3.6 / 2.3 s | – | final |
+| YouTube | **REEL 25 Gravity Slingshot… Planets Are Catapults (How It Works #1)** | explainer, keyword title, Tue 18:06 | ~2.2 days | **482** | first data | 2 | 0 | 0 | – | – | **6 s** | – | **2nd-best Kai-era Short** (after REEL 19 918); best YT avg duration since the stickman EPs |
+| YouTube | **REEL 26 The Rarest Boss in My Indie Game Is… You** | boss, keyword title, Tue 10:06 | ~2.5 days | 253 | first data | 1 | 0 | 0 | – | – | 3 s | – | solid |
+| YouTube | **REEL 24 How the Angel's Scythe Was Made** | making-of, Mon 18:24 | ~3.1 days | 163 | first data | 0 | 0 | 0 | – | – | 3 s | – | average |
+| YouTube | REEL 23 / 22 / 21 / 20 / 19 / 18 | – | – | 55 / 69 / 177 / 79 / 918 / 187 | +8 / 0 / −4 (revised) / 0 / 0 / 0 | 1 / 0 / 0 / 0 / 1 / 2 | 0 / 0 / 0 / 0 / 0 / 1 | 0 | – | – | 1 / 1 / 2 / 2 / 4 / 3 s | – | REEL 27–30 not listed yet; older Shorts unchanged (REEL 4 268, REEL 10 219, stickman EP 1–3 1,101–1,156) |
+
+TikTok account daily views (TKEV12): 12-06 517 · 12-07 620 · **12-08 1,190** (first 2-post day, ≈ 2×) · 12-09+ not synced; profile views 12-08 1. YouTube channel daily views: 12-06 52 · **12-07 120** (12-08+ not synced). Instagram reel views per day (IGEV23, revised by Metricool): 12-07 51 · 12-08 131 · **12-09 145** (best day since late November).
+
+Followers: TikTok 204 (12-09), Instagram 5 (gained 0 / lost 0 on 12-10), YouTube 4 (12-10). **Total follower change since start: +7** (TT −2, IG +5, YT +4; since last log: 0).
+
+Scheduled ahead (autoPublish=true, 3 separate posts per reel, covers unchanged; TT/IG 10:00 + 18:00, IG Fri 17:00, YT 10:00 + 16:00):
+- Fri 12-11: 10:00 REEL 31 This Star Clears the Room (TT 459556111 / IG 459556146 / YT 459556176) · REEL 32 This Ship Can Vanish (YT 460225119 16:00, IG 460225148 17:00, TT 460096869 18:00)
+- Sat 12-12: 10:00 REEL 33 This Hole Is a Window (460103093 / 460103130 / 460103183) · REEL 34 This Star Will Explode (YT 460225163 16:00, TT 460123399 + IG 460123414 18:00)
+- Sun 12-13: 10:00 REEL 35 This Beam Burns Everything (460123452 / 460123465 / 460123481) · REEL 36 These Wings Have No Bones (YT 460225173 16:00, TT 460146712 + IG 460146728 18:00)
+- Mon 12-14: 10:00 VOID FILES #1 Something Is Watching You (TT 461524607 / IG 461524684 / YT 461524782); evening slot empty
+
+No changes made today (hours match the best-time data; captions/titles follow the rules). **3 full future days (Fri–Sun) + Mon morning; Mon 12-14 evening and Tue 12-15 onward empty → new reels needed.**
