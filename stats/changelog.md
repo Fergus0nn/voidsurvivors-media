@@ -18,6 +18,7 @@ Pozn.: všechno z Update #4 výše je v demu v1.5.6 (3. 12. 2026 v 15:00, `Downl
 
 ### 🌑 Gameplay
 - Time bends around the Black Hole, just like in Interstellar: the closer you fly, the slower everything runs (down to half speed – the clock turns violet and shows the slowdown, e.g. "×0.6", and the world fades to grey). Fly away and the clock catches up: more time has passed outside than you lived through.
+- Game modes: pick EASY, NORMAL, HARD or SILENT right above the PLAY button (the game remembers your choice). EASY gives weaker enemies, thinner waves and more health (but less stardust), HARD brings tougher, harder-hitting enemies and denser waves (and 50% more stardust). SILENT is something else entirely: after the first minute the stars slowly go out, and by minute 10 the universe is almost pitch black – you only see a small circle of light around your hero, and beyond it just the glowing eyes and shots of whatever is hunting you (50% more stardust). Every mode keeps its own records.
 - Leap into the future: very rarely (once per run), diving into the Black Hole doesn't take you to the safe dimension – it spits you out 3 minutes later in a darker, redder universe. Enemies there are tougher and hit harder, but the cards are better (higher branch tiers and branch peaks show up far more often) and you get 3 extra rerolls. And waiting for you is a new boss – YOUR OTHER SELF, a dark copy of your own hero. Kill it and play on in that dimension.
 
 ### 🎨 Visuals
