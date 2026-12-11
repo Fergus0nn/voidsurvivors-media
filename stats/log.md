@@ -833,3 +833,40 @@ Scheduled ahead (autoPublish=true, 3 separate posts per reel, covers unchanged; 
 - Mon 12-14: 10:00 VOID FILES #1 Something Is Watching You (TT 461524607 / IG 461524684 / YT 461524782); evening slot empty
 
 No changes made today (hours match the best-time data; captions/titles follow the rules). **3 full future days (Fri–Sun) + Mon morning; Mon 12-14 evening and Tue 12-15 onward empty → new reels needed.**
+
+## 2026-12-11 (run 21:45 CET)
+Metricool timestamps are UTC → converted to CET. All posts went out, **no ERROR anywhere**:
+- REEL 31 "This Star Clears the Room" (HOW IT WORKS #4, magnetar) went out **today 10:00** on TikTok ([link](https://www.tiktok.com/@void.survivors/video/7717969725346630951)), Instagram ([link](https://www.instagram.com/reel/DgzXjSOtYyc/)), YouTube ([Short](https://www.youtube.com/shorts/cNXYsli1VJg)) – all PUBLISHED.
+- REEL 32 "This Ship Can Vanish" (HOW IT'S MADE, Mothership) went out **today** on YouTube 16:00 ([Short](https://www.youtube.com/shorts/Ray7MQ7xQ5I)), Instagram 17:00 ([link](https://www.instagram.com/reel/Dg0HPQHhQcg/)), TikTok 18:00 ([link](https://www.tiktok.com/@void.survivors/video/7718095276078124327)) – all PUBLISHED. Today's posts are not in analytics yet.
+
+Numbers are lifetime totals at run time. TikTok avg watch = total time watched / views. Posts not listed are unchanged vs 12-10 (stalled).
+
+| Network | Post | Style | Age | Views | Δ vs 12-10 | Likes | Comments | Shares | Saves | Reach | Avg watch | View rate >3 s / skip rate | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| TikTok | **REEL 28 Black Holes Slow Down Time** | HOW IT WORKS #2, "Would you fly in?", cover 1500 ms, Thu 18:10 | ~27.6 h | **579** | new | 1 | 0 | 0 | 0 | 0 (not synced) | **4.9 s** (2,851 s) | – | 99.6 % For You; top of the ~500–600 band |
+| TikTok | **REEL 29 This Boss Has 28 Bones** | HOW IT'S MADE (Leviathan skeleton), "Bones or shader?", cover 500 ms, **Thu 10:03** | ~35.7 h | 451 | new | **6** | 0 | 0 | 0 | 0 (not synced) | **5.0 s** (2,276 s) | – | 99.6 % For You; below the band despite 2nd-best hold |
+| TikTok | REEL 27 My Hero Has No Skeleton | HOW IT'S MADE, Wed 18:05 | ~51.6 h | 529 | +3 | 5 | 0 | 0 | 0 | 507 | 4.6 s | – | no day-2 wave |
+| TikTok | REEL 30 White Holes Shoot You Out | HOW IT WORKS #3, Wed 10:04 | ~59.6 h | 561 | +1 | 3 | 0 | 0 | 0 | 516 | 3.7 s | – | final |
+| TikTok | REEL 25 / 26 / 24 / 23 / 22 / 21 | – | – | 566 / 538 / 566 / 494 / 498 / 585 | 0 | 5 / 4 / 6 / 3 / 3 / 2 | 2 / 0 / 0 / 0 / 0 / 0 | 0 | 0 | 536 / 517 / 533 / 490 / 488 / 564 | 5.8 / 3.0 / 2.9 / 2.5 / 2.0 / 2.8 s | – | final |
+| Instagram | **REEL 29 This Boss Has 28 Bones** ([link](https://www.instagram.com/reel/Dgwy0F8AjWw/)) | HOW IT'S MADE, custom cover, **10:09** | ~35.6 h | 129 | new | 1 | 0 | 0 | 0 | **110** | 6.5 s | **56.4 % / 43.6 %** | **best IG skip rate ever** |
+| Instagram | **REEL 28 Black Holes Slow Down Time** ([link](https://www.instagram.com/reel/DgxqH1Sgy6U/)) | HOW IT WORKS #2, custom cover, **18:11** | ~27.6 h | 120 | new | 1 | 0 | 0 | 0 | **106** | 5.4 s | 54.6 % / 45.4 % | **18:00 IG post did NOT collapse** (12-08 48, 12-09 11) |
+| Instagram | REEL 30 White Holes Shoot You Out | HOW IT WORKS #3, 10:09 | ~59.6 h | 137 | +3 | 0 | 0 | 0 | 0 | 113 (+1) | 6.7 s | 49.6 % / 50.4 % | final |
+| Instagram | REEL 27 My Hero Has No Skeleton | HOW IT'S MADE, 18:08 | ~51.6 h | 27 | +16 | 2 | 0 | 0 | 0 | 25 (+14) | 5.0 s | 36.0 % / 64.0 % | small day-2 catch-up |
+| Instagram | REEL 25 / 26 / 24 / 23 / 22 / 21 | – | – | 56 / 75 / 51 / 48 / 25 / 55 | 0 | 2 / 1 / 4 / 4 / 4 / 5 | 0 | 0 | 0 | 48 / 66 / 39 / 45 / 25 / 43 | 5.3 / 3.8 / 3.2 / 2.7 / 1.7 / 4.4 s | – | final |
+| YouTube | **REEL 27 My Hero Has No Skeleton – How a Shader Moves Him (Indie Game Dev)** | HOW IT'S MADE, keyword title, Wed 16:09 | ~2.2 days | **953** | first data | **7** | **2** | 0 | – | – | **5 s** | – | **best Kai-era Short ever** (prev. REEL 19 918); first YT comments since REEL 18 |
+| YouTube | **REEL 25 Gravity Slingshot… Planets Are Catapults (How It Works #1)** | explainer, Tue 18:06 | ~3.2 days | **903** | **+421** | 6 | 2 | 0 | – | – | 6 s* | – | still climbing on day 3 |
+| YouTube | **REEL 30 White Holes Shoot You Out in My Indie Game (How It Works #3)** | explainer, Wed 10:05 | ~2.5 days | 102 | first data | 2 | 0 | 0 | – | – | – | – | weak so far |
+| YouTube | REEL 26 / 24 / 23 / 22 / 21 / 20 / 19 | – | – | 263 / 194 / 54 / 70 / 177 / 80 / 918 | +10 / +31 / −1 / +1 / 0 / +1 / 0 | 3 / 3 / 1 / 2 / 2 / 2 / 4 | 1 / 0 / 1 / 0 / 0 / 0 / 1 | 0 | – | – | – | – | REEL 28/29/31/32 not listed yet |
+
+\* avg view duration from 12-10 (not returned today).
+
+TikTok account daily views (TKEV12): 12-07 620 · 12-08 1,190 · **12-09 1,159** (2nd 2-post day, again ≈ 2×) · 12-10+ not synced; profile views 12-09 3. YouTube channel daily views: 12-07 120 · **12-08 787** (best day since the stickman launch; 12-09+ not synced). Instagram reel views per day (IGEV23): 12-08 131 · 12-09 164 · **12-10 249** (best day since November); reel reach 12-10 108.
+
+Followers: TikTok 204 (12-10), Instagram 5 (gained 0 / lost 0 on 12-11), YouTube 4 (12-11). **Total follower change since start: +7** (TT −2, IG +5, YT +4; since last log: 0).
+
+Scheduled ahead (autoPublish=true, 3 separate posts per reel, covers unchanged; TT/IG 10:00 + 18:00, YT 10:00 + 16:00):
+- Sat 12-12: 10:00 REEL 33 This Hole Is a Window (TT 460103093 / IG 460103130 / YT 460103183) · REEL 34 This Star Will Explode (YT 460225163 16:00, TT 460123399 + IG 460123414 18:00)
+- Sun 12-13: 10:00 REEL 35 This Beam Burns Everything (460123452 / 460123465 / 460123481) · REEL 36 These Wings Have No Bones (YT 460225173 16:00, TT 460146712 + IG 460146728 18:00)
+- Mon 12-14: 10:00 VOID FILES #1 Something Is Watching You (TT 461524607 / IG 461524684 / YT 461524782); evening slot empty
+
+No changes made today (hours match the best-time data; captions/titles follow the rules). **2 full future days (Sat–Sun) + Mon morning; Mon 12-14 evening and Tue 12-15 onward empty → new reels needed.**
