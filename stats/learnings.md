@@ -460,6 +460,16 @@ Video files (v/): only FINAL published versions, named `v/YYYY-MM-DD_TYPE##_slug
 - Followers: no change (TT 204, IG 5, YT 4; **+7 since 11-06**). Even 953- and 903-view Shorts gave 0 subscribers – no CTA asks to follow/subscribe on YT; an end-card "follow for #N" line could be tested in the next batch (Daniel's call, video edit).
 - Best-time (Sat 12 – Mon 14): TikTok 10:00 peak Sat/Sun (852 / 816), Mon 18:00 1096 ≈ 10:00 1089; IG 10:00 peak every day, 18:00 best evening hour; YT 16:00 peak every day. Scheduled hours match → **no hour changes**. No caption/title changes (A-vs-B / yes-no endings, keyword YT titles, no banned line, no AI/free/play/Steam claims).
 
+### 2026-12-12 (daily run)
+- All posts PUBLISHED, no ERROR: REEL 33 "This Hole Is a Window" at 10:00 (TT/IG/YT) and REEL 34 "This Star Will Explode" (YT 16:00, TT/IG 18:00). Neither is in analytics yet.
+- Scheduled: Sun 12-13 (REEL 35 + REEL 36) + Mon 12-14 10:00 VOID FILES #1 → **only 1 full future day; Mon evening and Tue 12-15 onward empty → new reels needed now.**
+- **TikTok band unchanged with engine reels (now n = 8):** REEL 31 magnetar 567 @ ~36 h (3.4 s), REEL 32 Mothership 515 @ ~28 h (4.2 s). Engine reels sit at 451–583 on day 1–2, gameplay reels REEL 21–24 at 491–585 → the format raised hold (3.4–5.8 s vs 2.0–3.0 s) but not TikTok reach per post. 11 reels in a row without a day-2 wave (REEL 28 +4). 3 two-post days in a row give ~1,090–1,190 account views/day (vs 514–620 on 1-post days) → volume stays the only TikTok growth lever.
+- **Instagram: the 2nd reel of the day is fine – now 4 days in a row** (12-10 106, 12-11 112 at Fri 17:00 vs the 10:00 reel 110 / 112). The 12-08/09 collapses (48, 11) look like one-off noise. IG reel views/day 255 and 251 on 12-10/11 = two best days since November. Engine reels hold IG well (REEL 32 6.4 s / 45 % skip; REEL 31 4.1 s / 56 % skip is the weakest of the last 6 but still better than every gameplay reel before REEL 25).
+- **YouTube: 12-09 = best YT channel day ever (1,528 views)**, driven by REEL 27 (953) + REEL 25 (903). Per-video data has not refreshed since 12-11, so REEL 28–34 can't be judged yet. Still 0 net subscribers from them (+1 / −1 on 12-09) → a follow/subscribe line in the end card remains the open test (video edit, Daniel's call).
+- Topic signal (weak, n = 1 each): on TikTok the star/space-object explainers (REEL 28 583, REEL 31 567, REEL 30 561, REEL 25 566) sit slightly above the model making-of reels (REEL 27 530, REEL 32 515, REEL 29 452); on IG and YT it's the other way round for hold/views (making-of REEL 27 = YT record). Not enough to change the mix – keep alternating.
+- Followers: no change (TT 204, IG 5, YT 4; **+7 since 11-06**).
+- Best-time (Sun 13 + Mon 14): TikTok Sun 10:00 816 (peak) / 18:00 677, Mon 18:00 1096 ≈ 10:00 1089; IG 10:00 peak both days, 18:00 best evening hour; YT 16:00 peak both days. Scheduled hours match → **no hour changes**. No caption/title changes (A-vs-B / yes-no endings, keyword YT titles, no banned line, no AI/free/play/Steam claims).
+
 ## Discord – týdenní updaty
 - Každý pátek 18:00 (Praha) post do #🚀・updates (oznamovací kanál, publikovat), ping @🔔 Update Ping.
 - Zdroj: stats/changelog.md, sekce Unreleased. Každou změnu ve hře hned zapsat do changelogu.
