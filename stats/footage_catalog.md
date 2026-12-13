@@ -148,6 +148,7 @@ Only demo heroes (Daniel 13. 12.: no Ser Aldric, no Victor in reels). Per-second
 - **REC G `menu.mp4`** (1920x1080@30, 35 s): title 2.5–4.5, Lone Wanderer select 4.5 (empty rune temple, drop 6.2, landing ring 6.8, idle with crystals 8–15.5), Seraphiel select 15.6 (golden temple fades in to 16.8, idle halo/rain to 35), mode chips clicked EASY 27.6 / NORMAL 29.2 / HARD 30.8 / SILENT 32.4 (chips x 940–1240, y 590–618 in 1280 px). Bottom portrait row shows Knight + Victor icons → crop above it (crop 600, cy 14).
 - **REC H `future.mp4`** (1920x1080@30, 72 s): Seraphiel, NORMAL, leap into the future (forced, hero kept at full hp, boss fight shortened). 05:0x flight to the black hole 4–20, clock ×0.6–0.5 at 20–22, safe dimension 24–27, cards 28 + 34 + 68.6–69.6 (avoid), arrival 08:24 pink clock 29.5, YOUR OTHER SELF banner 31.5–33.3, fight by the hole 36–44, DARK SPIRAL 44.5, FURY 55 (red), kill flash 67.8.
 - **REC I `silent.mp4`** (1920x1080@30, 54 s): Lone Wanderer, **SILENT**, clock sped up ×18 from rec 4 s so the stars fade 01:00 → 10:00 in ~30 s (dark 0 at 9.5 s, 0.42 at 22, 0.74 at 28, 0.97 at 35, 1.0 from 38.6). Pitch-black horde with glowing eyes 39–54 (cards 46–48.3 avoid).
+- **REC K `normal.mp4`** (1920x1080@30, 17 s): Lone Wanderer, **NORMAL**, 06:58 → 07:14, NEW THREAT: MUTATIONS 3–6, Lord of Darkness + horde 10–16.5 (hero kept at full hp).
 - **REC J `hard.mp4`** (1920x1080@30, 31 s): Lone Wanderer, **HARD**, 09:55 → 10:21, ANCIENT LEVIATHAN arrives ~7, jaw glow 12.5–13.5, dense red horde 15–25 (hero kept at full hp).
 
 ## Engine renders (cloud)
@@ -200,8 +201,8 @@ Only demo heroes (Daniel 13. 12.: no Ser Aldric, no Victor in reels). Per-second
 - REC I (reel 37 "SILENT MODE", 13. 12. 2026): 49.0–51.2, 5.0–6.8, 19.8–21.6, 25.4–27.2, 40.4–42.8, 50.3–53.3, cover 49.6
 - REC G (reel 38 "WHO DO YOU PICK?" – new hero scenes, 13. 12. 2026): 6.25–8.45, 8.6–10.6, 15.8–17.8, 18.6–20.8, 22.6–25.2, cover 7.0 / 20.0
 - REC H (reel 39 "8% CHANCE – YOUR OTHER SELF", 13. 12. 2026): 31.6–33.6, 18.1–20.0, 20.0–21.9, 29.3–31.0, 54.6–56.4, 67.0–68.32 (0.6×), 36.0–38.6, cover 36.3
-- REC F (reel 40 "ONE FULL RUN – 20:00 SURVIVED", 13. 12. 2026): 1303.4–1305.2, 18.0–19.2, 299.0–300.2, 379.6–380.8, 624.6–625.8, 741.6–742.8, 1089.6–1090.8, 1134.6–1135.8, 1221.6–1222.8, 1309.0–1312.2, cover 18.0 / 1305.0
-- REC J + G + F + H + I (reel 41 "PICK YOUR PAIN" – 4 game modes, 13. 12. 2026): J 12.4–14.4, G 27.2–33.7 (2.4×, chips zoom), F 560.0–561.8, H 44.0–45.8, J 17.0–18.8, I 43.0–45.0, J 23.0–25.4, cover J 13.0
+- REC F (reel 40 "ONE FULL RUN – 20:00 SURVIVED", 13. 12. 2026): 1303.4–1305.2, 18.0–19.2, 299.0–300.2, 379.6–380.8, 624.6–625.8, 741.6–742.8, 1089.6–1090.8, 1134.6–1135.8, 1221.6–1222.8, 1309.0–1312.2, cover 1305.0
+- REC J + G + F + K + I (reel 41 "PICK YOUR PAIN" – 4 game modes, 13. 12. 2026): J 12.4–14.4, G 27.2–33.7 (2.4×, chips zoom), F 560.0–561.8, K 13.4–15.2, J 17.0–18.8, I 43.0–45.0, J 23.0–25.4, cover J 13.0
 
 ## Notes
 - AUDIO (Daniel, 2026-11-13): Daniel had Spotify playing while recording REC C (and possibly other recordings) → NEVER use the recorded audio of any recording. Build the soundtrack only from game files (tools/reel/clean_audio.py).
