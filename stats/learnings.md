@@ -470,6 +470,15 @@ Video files (v/): only FINAL published versions, named `v/YYYY-MM-DD_TYPE##_slug
 - Followers: no change (TT 204, IG 5, YT 4; **+7 since 11-06**).
 - Best-time (Sun 13 + Mon 14): TikTok Sun 10:00 816 (peak) / 18:00 677, Mon 18:00 1096 ≈ 10:00 1089; IG 10:00 peak both days, 18:00 best evening hour; YT 16:00 peak both days. Scheduled hours match → **no hour changes**. No caption/title changes (A-vs-B / yes-no endings, keyword YT titles, no banned line, no AI/free/play/Steam claims).
 
+### 2026-12-13 (daily run)
+- All posts PUBLISHED, no ERROR: REEL 35 "This Beam Burns Everything" at 10:00 (TT/IG/YT) and REEL 36 "These Wings Have No Bones" (YT 16:00, TT/IG 18:00). Neither is in analytics yet.
+- Scheduled: only Mon 12-14 10:00 VOID FILES #1 → **0 full future days; Mon evening and Tue 12-15 onward empty → new reels needed now.** Past data (11-14/15, 11-22/23): with no new post, TikTok account views drop to ~0–400/day within 1–2 days.
+- **TikTok band unchanged (engine reels n = 9):** REEL 33 wormholes 546 @ ~36 h (3.6 s), REEL 32 518 final, REEL 31 569 final. 12 reels in a row without a day-2 wave. 4 two-post days in a row = 1,092–1,190 account views/day → volume remains the only TikTok lever. REEL 34's 18 views @ ~28 h is almost certainly a partial sync (seen before on 11-09) – re-check tomorrow before reading anything into it.
+- **Instagram keeps improving with engine reels:** REEL 34 dying star = **7.6 s avg watch (best IG ever, prev. 6.7 s)** with 43.9 % skip (ties the best); REEL 33 = 124 reach (best engine-reel IG reach at ~36 h). IG reel views/day 267 on both 12-11 and 12-12 = best since November; the evening (18:00) IG post landed for the 5th day in a row (107 reach) → the 12-08/09 collapses were noise. The cold-open-then-rewind structure (REEL 34 starts with the supernova, then VHS rewind) held IG viewers best of all (n = 1).
+- YouTube per-video data has not refreshed since 12-11 (3rd day) → REEL 28–36 still unmeasurable on YT. Channel views 12-10 = 1,487 (2nd-best day ever after 12-09 1,528) → the engine-reel period is the best YT stretch of the account, even though per-video numbers lag.
+- Followers: no change for the 5th day (TT 204, IG 5, YT 4; **+7 since 11-06**). Even 1,500-view YT days and 267-view IG days convert ~0 → reach is growing, follows are not; an explicit follow/subscribe line in the end card (video edit, Daniel's call) is still untested.
+- Best-time (Mon 14 + Tue 15): TikTok Mon 10:00 1089 ≈ 18:00 1096, Tue 10:00 1136 ≈ 18:00 1119 (12:00 1050–1082 is a close 3rd); IG 10:00 peak (5528 / 4942), Tue 18:00 4788 close; YT 16:00 peak (9351 / 10353), 10:00 ≈ 83 %. Mon 10:00 VOID FILES matches TT/IG → **no hour change**. Real YT results hint that 16–18:00 Shorts do better than 10:00 ones (953 / 903 vs 263 / 102, n = 2 vs 2, topics differ) – not enough to override the morning-first rule; worth checking once REEL 28–36 sync. No caption/title changes.
+
 ## Discord – týdenní updaty
 - Každý pátek 18:00 (Praha) post do #🚀・updates (oznamovací kanál, publikovat), ping @🔔 Update Ping.
 - Zdroj: stats/changelog.md, sekce Unreleased. Každou změnu ve hře hned zapsat do changelogu.

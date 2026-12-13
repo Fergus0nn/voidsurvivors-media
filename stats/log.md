@@ -901,3 +901,34 @@ Scheduled ahead (autoPublish=true, 3 separate posts per reel, covers unchanged; 
 - Mon 12-14: 10:00 VOID FILES #1 Something Is Watching You (TT 461524607 / IG 461524684 / YT 461524782); evening slot empty
 
 No changes made today (hours match the best-time data; captions/titles follow the rules). **Only 1 full future day (Sun) + Mon morning; Mon 12-14 evening and Tue 12-15 onward empty → new reels needed now.**
+
+## 2026-12-13 (run 21:45 CET)
+Metricool timestamps are UTC → converted to CET. All posts went out, **no ERROR anywhere**:
+- REEL 35 "This Beam Burns Everything" (HOW IT WORKS #7, quasar) went out **today 10:00** on TikTok ([link](https://www.tiktok.com/@void.survivors/video/7718712186322947367)), Instagram ([link](https://www.instagram.com/reel/Dg4hDcmpHt6/)), YouTube ([Short](https://www.youtube.com/shorts/-TFSwf_3Aow)) – all PUBLISHED.
+- REEL 36 "These Wings Have No Bones" (HOW IT'S MADE, Seraphiel's wings) went out **today** on YouTube 16:00 ([Short](https://www.youtube.com/shorts/PJ8Ile-m-9w)), TikTok 18:00 ([link](https://www.tiktok.com/@void.survivors/video/7718836092564229415)), Instagram 18:00 ([link](https://www.instagram.com/reel/Dg5X_wZPpm9/)) – all PUBLISHED. Today's posts are not in analytics yet.
+
+Numbers are lifetime totals at run time. TikTok avg watch = total time watched / views. Posts not listed are unchanged vs 12-12 (stalled).
+
+| Network | Post | Style | Age | Views | Δ vs 12-12 | Likes | Comments | Shares | Saves | Reach | Avg watch | View rate >3 s / skip rate | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| TikTok | **REEL 33 This Hole Is a Window** | HOW IT WORKS #5 (wormholes), "Wormhole or white hole?", cover 1800 ms, **Sat 10:05** | ~35.7 h | **546** | new | 2 | 0 | 0 | 0 | 0 (not synced) | 3.6 s (1,979 s) | – | 99.8 % For You; normal band |
+| TikTok | REEL 34 This Star Will Explode | HOW IT WORKS #6 (dying star), "Run or lure them in?", cover 500 ms, Sat 18:03 | ~27.7 h | **18** ⚠️ | new | 1 | 0 | 0 | 0 | 0 (not synced) | 1.8 s (32 s) | – | almost certainly a partial early sync (same as REEL Combo on 11-09) – re-check tomorrow; post itself is PUBLISHED |
+| TikTok | REEL 32 This Ship Can Vanish | HOW IT'S MADE | ~51.6 h | 518 | +3 | 2 | 0 | 0 | 0 | 503 | 4.2 s | – | no day-2 wave |
+| TikTok | REEL 31 This Star Clears the Room | HOW IT WORKS #4 | ~59.7 h | 569 | +2 | 2 | 0 | 0 | 0 | 543 | 3.4 s | – | final |
+| TikTok | REEL 28 / 29 / 27 / 30 / 25 / 26 / 24 | – | – | 583 / 452 / 530 / 561 / 566 / 538 / 566 | 0 | 1 / 6 / 5 / 3 / 5 / 4 / 6 | 0 / 0 / 0 / 0 / 2 / 0 / 0 | 0 | 0 | 571 / 442 / 510 / 517 / 536 / 517 / 533 | 4.9 / 5.0 / 4.6 / 3.7 / 5.8 / 3.0 / 2.9 s | – | final |
+| Instagram | **REEL 33 This Hole Is a Window** ([link](https://www.instagram.com/reel/Dg18W6LSLEO/)) | HOW IT WORKS #5, custom cover, **10:09** | ~35.6 h | **140** | new | 0 | 0 | 0 | 0 | **124** | 4.6 s | 52.4 % / 47.6 % | best IG reach of any engine reel at day 1.5 |
+| Instagram | **REEL 34 This Star Will Explode** ([link](https://www.instagram.com/reel/Dg2zhf3h5X-/)) | HOW IT WORKS #6, custom cover, **18:09** | ~27.6 h | 127 | new | 0 | 0 | 0 | 0 | 107 | **7.6 s = best IG avg watch ever** | **56.1 % / 43.9 %** | ties the best skip rate (REEL 29 43.6 %) |
+| Instagram | REEL 32 This Ship Can Vanish | HOW IT'S MADE, Fri 17:03 | ~52.7 h | 149 | +16 | 2 | 0 | 0 | 0 | 126 (+14) | 6.3 s | 53.6 % / 46.4 % | small day-2 catch-up |
+| Instagram | REEL 31 This Star Clears the Room | HOW IT WORKS #4, 10:08 | ~59.6 h | 118 | 0 | 2 | 0 | 0 | 0 | 113 (+1) | 4.1 s | 43.7 % / 56.3 % | final |
+| Instagram | REEL 28 / 29 / 27 / 30 / 25 / 26 / 24 | – | – | 123 / 132 / 27 / 137 / 56 / 75 / 51 | 0 | 1 / 2 / 2 / 0 / 2 / 1 / 4 | 0 | 0 | 0 | 108 / 111 / 25 / 113 / 48 / 66 / 39 | 5.4 / 6.4 / 5.0 / 6.7 / 5.3 / 3.8 / 3.2 s | – | final |
+| YouTube | per-video data **still not refreshed** since 12-11 (REEL 27 953, REEL 25 903, REEL 19 918, REEL 26 263, REEL 24 194, REEL 30 102 – identical) | – | – | – | 0 | – | – | – | – | – | – | – | REEL 28/29/31–36 not listed yet |
+
+TikTok account daily views (TKEV12): 12-09 1,159 · 12-10 1,092 · **12-11 1,162** (4th 2-post day in a row ≈ 2× a 1-post day) · 12-12+ not synced; profile views 12-11 1. YouTube channel daily views (YTEV02): 12-09 1,528 · **12-10 1,487** (2nd-best YT day ever; 12-11+ not synced). Instagram reel views per day (IGEV23): 12-10 255 · **12-11 267** · **12-12 267** (best days since November); reel reach/day ≈ 110–120.
+
+Followers: TikTok 204 (12-12), Instagram 5 (gained 0 / lost 0 on 12-13), YouTube 4 (12-13; 12-10 +0 / −0). **Total follower change since start: +7** (TT −2, IG +5, YT +4; since last log: 0).
+
+Scheduled ahead (autoPublish=true, 3 separate posts per reel, covers unchanged):
+- Mon 12-14: 10:00 VOID FILES #1 Something Is Watching You (TT 461524607 cover 1500 ms / IG 461524684 custom cover / YT 461524782) – the **last scheduled post**
+- Mon 12-14 evening and Tue 12-15 onward: **nothing scheduled**
+
+No changes made today (Mon 10:00 matches TikTok's Monday peak 1089 ≈ 18:00 1096 and Instagram's 10:00 peak; YT 16:00 would be +20 % by audience data, but the morning-slot rule stays and the real YT 10:00 vs 16–18:00 comparison is confounded by topic; captions/titles follow the rules). **Only Mon morning left – 0 full future days → new reels needed NOW.**
