@@ -1,0 +1,128 @@
+{
+ "shots": [
+  {
+   "src": "C:/Users/GameBox/Desktop/nahrávky ze hry/claude_2026-12-13/full.mp4",
+   "ss": 1303.4,
+   "dur": 1.8,
+   "clock": "19:51",
+   "label": "ONE FULL RUN - EASY MODE",
+   "glow": true
+  },
+  {
+   "src": "C:/Users/GameBox/Desktop/nahrávky ze hry/claude_2026-12-13/full.mp4",
+   "ss": 18.0,
+   "dur": 1.2,
+   "clock": "00:01",
+   "label": "MINUTE 0"
+  },
+  {
+   "src": "C:/Users/GameBox/Desktop/nahrávky ze hry/claude_2026-12-13/full.mp4",
+   "ss": 299.0,
+   "dur": 1.2,
+   "clock": "04:30",
+   "label": "THE HORDE GROWS"
+  },
+  {
+   "src": "C:/Users/GameBox/Desktop/nahrávky ze hry/claude_2026-12-13/full.mp4",
+   "ss": 379.6,
+   "dur": 1.2,
+   "clock": "05:48",
+   "label": "BOSS: LORD OF DARKNESS"
+  },
+  {
+   "src": "C:/Users/GameBox/Desktop/nahrávky ze hry/claude_2026-12-13/full.mp4",
+   "ss": 624.6,
+   "dur": 1.2,
+   "clock": "09:32",
+   "label": "BLOOD MOON"
+  },
+  {
+   "src": "C:/Users/GameBox/Desktop/nahrávky ze hry/claude_2026-12-13/full.mp4",
+   "ss": 741.6,
+   "dur": 1.2,
+   "clock": "11:18",
+   "label": "TITAN: THE LEVIATHAN"
+  },
+  {
+   "src": "C:/Users/GameBox/Desktop/nahrávky ze hry/claude_2026-12-13/full.mp4",
+   "ss": 1089.6,
+   "dur": 1.2,
+   "clock": "16:39",
+   "label": "BOSS: THE MOTHERSHIP"
+  },
+  {
+   "src": "C:/Users/GameBox/Desktop/nahrávky ze hry/claude_2026-12-13/full.mp4",
+   "ss": 1134.6,
+   "dur": 1.2,
+   "clock": "17:20",
+   "label": "ECLIPSE"
+  },
+  {
+   "src": "C:/Users/GameBox/Desktop/nahrávky ze hry/claude_2026-12-13/full.mp4",
+   "ss": 1221.6,
+   "dur": 1.2,
+   "clock": "18:38",
+   "label": "FINAL PHASE"
+  },
+  {
+   "src": "C:/Users/GameBox/Desktop/nahrávky ze hry/claude_2026-12-13/full.mp4",
+   "ss": 1309.0,
+   "dur": 3.2,
+   "clock": "19:57",
+   "label": "",
+   "push": 0.06
+  }
+ ],
+ "pop": true,
+ "end_glow": true,
+ "end_text": [
+  [
+   "20:00 SURVIVED",
+   "#5ff2ff"
+  ],
+  [
+   "FOLLOW FOR MORE",
+   "#ffffff"
+  ]
+ ],
+ "end_at": 12.4,
+ "kai": [
+  {
+   "t0": 0.05,
+   "t1": 1.7,
+   "expr": "smirk",
+   "text": "One run. Twenty minutes."
+  },
+  {
+   "t0": 1.95,
+   "t1": 3.0,
+   "expr": "neutral",
+   "text": "Minute zero. Calm."
+  },
+  {
+   "t0": 4.3,
+   "t1": 6.4,
+   "expr": "surprised",
+   "text": "Bosses. A blood moon. A titan."
+  },
+  {
+   "t0": 7.9,
+   "t1": 9.9,
+   "expr": "annoyed",
+   "text": "Then the mothership. Then darkness."
+  },
+  {
+   "t0": 11.5,
+   "t1": 12.7,
+   "expr": "happy",
+   "text": "Still standing."
+  },
+  {
+   "t0": 13.0,
+   "t1": 14.5,
+   "expr": "smirk",
+   "text": "Follow for more chaos."
+  }
+ ],
+ "_note": "REEL 40 = one full run 00:00 -> 20:00 (Lone Wanderer, EASY), own recording 13. 12. 2026 full.mp4 (1280x720@30, 1318 s; menus 0-16, run starts ~16.6, 20:00 at 1311.6; cards e.g. 290 avoid). Shot times verified on a centre-crop sheet."
+}

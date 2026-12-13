@@ -1,0 +1,122 @@
+{
+ "shots": [
+  {
+   "src": "C:/Users/GameBox/Desktop/nahrávky ze hry/claude_2026-12-13/future.mp4",
+   "ss": 31.6,
+   "dur": 2.0,
+   "label": "8% CHANCE TO MEET",
+   "big": "YOUR OTHER SELF",
+   "color": "#ff4f7a",
+   "glow": true
+  },
+  {
+   "src": "C:/Users/GameBox/Desktop/nahrávky ze hry/claude_2026-12-13/future.mp4",
+   "ss": 18.1,
+   "dur": 1.9,
+   "label": "STEP 1:",
+   "big": "BLACK HOLE",
+   "color": "#b98cff",
+   "glow": true
+  },
+  {
+   "src": "C:/Users/GameBox/Desktop/nahrávky ze hry/claude_2026-12-13/future.mp4",
+   "ss": 20.0,
+   "dur": 1.9,
+   "label": "TIME SLOWS DOWN",
+   "big": "x0.6",
+   "color": "#b98cff",
+   "glow": true
+  },
+  {
+   "src": "C:/Users/GameBox/Desktop/nahrávky ze hry/claude_2026-12-13/future.mp4",
+   "ss": 29.3,
+   "dur": 1.7,
+   "label": "+3 MINUTES LATER",
+   "big": "THE FUTURE",
+   "color": "#ff9ad0",
+   "glow": true
+  },
+  {
+   "src": "C:/Users/GameBox/Desktop/nahrávky ze hry/claude_2026-12-13/future.mp4",
+   "ss": 54.6,
+   "dur": 1.8,
+   "label": "IT FIGHTS LIKE YOU:",
+   "big": "FURY",
+   "color": "#ff3b4f",
+   "glow": true
+  },
+  {
+   "src": "C:/Users/GameBox/Desktop/nahrávky ze hry/claude_2026-12-13/future.mp4",
+   "ss": 67.0,
+   "dur": 2.2,
+   "speed": 0.6,
+   "label": "AND THEN...",
+   "big": "SHATTERED",
+   "color": "#ffffff",
+   "glow": true,
+   "shake": [
+    1.2,
+    14
+   ]
+  },
+  {
+   "src": "C:/Users/GameBox/Desktop/nahrávky ze hry/claude_2026-12-13/future.mp4",
+   "ss": 36.0,
+   "dur": 2.6,
+   "push": 0.08,
+   "big": ""
+  }
+ ],
+ "pop": true,
+ "end_glow": true,
+ "end_text": [
+  [
+   "COULD YOU BEAT",
+   "#ffffff"
+  ],
+  [
+   "YOURSELF?",
+   "#ff4f7a"
+  ]
+ ],
+ "end_at": 11.5,
+ "kai": [
+  {
+   "t0": 0.05,
+   "t1": 1.8,
+   "expr": "surprised",
+   "text": "Eight percent. You meet yourself."
+  },
+  {
+   "t0": 2.2,
+   "t1": 3.6,
+   "expr": "neutral",
+   "text": "Fly into the black hole."
+  },
+  {
+   "t0": 4.1,
+   "t1": 5.4,
+   "expr": "surprised",
+   "text": "Time slows down."
+  },
+  {
+   "t0": 5.9,
+   "t1": 7.4,
+   "expr": "smirk",
+   "text": "It spits you out later."
+  },
+  {
+   "t0": 7.6,
+   "t1": 9.2,
+   "expr": "annoyed",
+   "text": "And it fights just like you."
+  },
+  {
+   "t0": 11.6,
+   "t1": 13.6,
+   "expr": "smirk",
+   "text": "Could you beat yourself?"
+  }
+ ],
+ "_note": "REEL 39 = black hole time + leap into the future + YOUR OTHER SELF in real gameplay (reel 26/28 were engine renders), own recording 13. 12. 2026 future.mp4 (Seraphiel, future_force, god mode, boss fight shortened: hp cut to 62/30/3 %). Clock x0.6 at 21, safe dimension 24-27, cards 28 + 34 + 68.6-69.6 (avoid), future 29.5 (08:24), YOUR OTHER SELF banner 31.5-33.3, DARK SPIRAL 44.5, FURY 55, kill flash 67.8."
+}

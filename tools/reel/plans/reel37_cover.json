@@ -1,0 +1,26 @@
+{
+ "out": "v/2026-12-13_REEL37_silent-mode_cover.jpg",
+ "layout": "single",
+ "frames": [
+  {
+   "src": "C:/Users/GameBox/Desktop/nahrávky ze hry/claude_2026-12-13/silent.mp4",
+   "t": 49.6,
+   "focus": [
+    960,
+    560
+   ],
+   "zoom": 1.0
+  }
+ ],
+ "title": [
+  [
+   "THE STARS",
+   "#ffffff"
+  ],
+  [
+   "GO OUT",
+   "#9a8cff"
+  ]
+ ],
+ "tag": "VOID SURVIVORS"
+}

@@ -1,0 +1,26 @@
+{
+ "out": "v/2026-12-13_REEL39_your-other-self_cover.jpg",
+ "layout": "single",
+ "frames": [
+  {
+   "src": "C:/Users/GameBox/Desktop/nahrávky ze hry/claude_2026-12-13/future.mp4",
+   "t": 36.3,
+   "focus": [
+    960,
+    520
+   ],
+   "zoom": 1.0
+  }
+ ],
+ "title": [
+  [
+   "8% CHANCE",
+   "#ffffff"
+  ],
+  [
+   "TO MEET YOU",
+   "#ff4f7a"
+  ]
+ ],
+ "tag": "VOID SURVIVORS"
+}

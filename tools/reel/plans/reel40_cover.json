@@ -1,0 +1,41 @@
+{
+ "out": "v/2026-12-13_REEL40_full-run-20-minutes_cover.jpg",
+ "layout": "split",
+ "frames": [
+  {
+   "src": "C:/Users/GameBox/Desktop/nahrávky ze hry/claude_2026-12-13/full.mp4",
+   "t": 18.0,
+   "focus": [
+    640,
+    360
+   ]
+  },
+  {
+   "src": "C:/Users/GameBox/Desktop/nahrávky ze hry/claude_2026-12-13/full.mp4",
+   "t": 1305.0,
+   "focus": [
+    640,
+    360
+   ]
+  }
+ ],
+ "title": [
+  [
+   "MINUTE 0",
+   "#5ad8ff"
+  ],
+  [
+   "VS",
+   "#ffffff"
+  ],
+  [
+   "MINUTE 20",
+   "#ff3b4f"
+  ]
+ ],
+ "labels": [
+  "00:01",
+  "19:53"
+ ],
+ "tag": "VOID SURVIVORS"
+}

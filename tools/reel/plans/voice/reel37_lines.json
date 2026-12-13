@@ -1,0 +1,26 @@
+{
+ "voice": "am_michael",
+ "speed": 1.08,
+ "lines": [
+  [
+   0.05,
+   "New mode. The stars go out."
+  ],
+  [
+   2.35,
+   "Minute one. All bright."
+  ],
+  [
+   4.15,
+   "Then the light starts dying."
+  ],
+  [
+   7.75,
+   "Minute ten. Only your circle."
+  ],
+  [
+   10.4,
+   "Can you fight in the dark?"
+  ]
+ ]
+}

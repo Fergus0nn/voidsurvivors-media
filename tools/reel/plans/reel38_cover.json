@@ -1,0 +1,33 @@
+{
+ "out": "v/2026-12-13_REEL38_hero-scenes_cover.jpg",
+ "layout": "split",
+ "frames": [
+  {
+   "src": "C:/Users/GameBox/Desktop/nahrávky ze hry/claude_2026-12-13/menu.mp4",
+   "t": 7.0,
+   "focus": [
+    960,
+    520
+   ]
+  },
+  {
+   "src": "C:/Users/GameBox/Desktop/nahrávky ze hry/claude_2026-12-13/menu.mp4",
+   "t": 20.0,
+   "focus": [
+    960,
+    480
+   ]
+  }
+ ],
+ "title": [
+  [
+   "WHO DO",
+   "#ffffff"
+  ],
+  [
+   "YOU PICK?",
+   "#ffd27a"
+  ]
+ ],
+ "tag": "VOID SURVIVORS"
+}

@@ -1,0 +1,34 @@
+{
+ "voice": "am_michael",
+ "speed": 1.08,
+ "lines": [
+  [
+   0.05,
+   "Hard mode. Pick your pain."
+  ],
+  [
+   2.2,
+   "Four new modes."
+  ],
+  [
+   4.85,
+   "Easy. More health."
+  ],
+  [
+   6.6,
+   "Normal. As intended."
+  ],
+  [
+   8.4,
+   "Hard. Everything hits harder."
+  ],
+  [
+   10.2,
+   "Silent. The stars die."
+  ],
+  [
+   12.3,
+   "Which one first?"
+  ]
+ ]
+}

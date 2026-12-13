@@ -1,0 +1,127 @@
+{
+ "shots": [
+  {
+   "src": "C:/Users/GameBox/Desktop/nahrávky ze hry/claude_2026-12-13/hard.mp4",
+   "ss": 12.4,
+   "dur": 2.0,
+   "label": "PICK YOUR PAIN:",
+   "big": "HARD",
+   "color": "#ff8a3d",
+   "glow": true
+  },
+  {
+   "src": "C:/Users/GameBox/Desktop/nahrávky ze hry/claude_2026-12-13/menu.mp4",
+   "ss": 27.2,
+   "dur": 2.7,
+   "speed": 2.4,
+   "crop": 300,
+   "cx": 930,
+   "cy": 410,
+   "label": "NEW IN VOID SURVIVORS",
+   "big": "4 MODES",
+   "color": "#ffffff",
+   "glow": true
+  },
+  {
+   "src": "C:/Users/GameBox/Desktop/nahrávky ze hry/claude_2026-12-13/full.mp4",
+   "ss": 560.0,
+   "dur": 1.8,
+   "label": "MORE HEALTH, THINNER WAVES",
+   "big": "EASY",
+   "color": "#7dff9a",
+   "glow": true
+  },
+  {
+   "src": "C:/Users/GameBox/Desktop/nahrávky ze hry/claude_2026-12-13/future.mp4",
+   "ss": 44.0,
+   "dur": 1.8,
+   "label": "THE GAME AS MEANT",
+   "big": "NORMAL",
+   "color": "#8fd4ff",
+   "glow": true
+  },
+  {
+   "src": "C:/Users/GameBox/Desktop/nahrávky ze hry/claude_2026-12-13/hard.mp4",
+   "ss": 17.0,
+   "dur": 1.8,
+   "label": "TOUGHER AND DENSER",
+   "big": "HARD",
+   "color": "#ff8a3d",
+   "glow": true
+  },
+  {
+   "src": "C:/Users/GameBox/Desktop/nahrávky ze hry/claude_2026-12-13/silent.mp4",
+   "ss": 43.0,
+   "dur": 2.0,
+   "label": "THE STARS GO OUT",
+   "big": "SILENT",
+   "color": "#9a8cff",
+   "glow": true
+  },
+  {
+   "src": "C:/Users/GameBox/Desktop/nahrávky ze hry/claude_2026-12-13/hard.mp4",
+   "ss": 23.0,
+   "dur": 2.4,
+   "push": 0.07,
+   "big": ""
+  }
+ ],
+ "pop": true,
+ "end_glow": true,
+ "end_text": [
+  [
+   "WHICH ONE",
+   "#ffffff"
+  ],
+  [
+   "FIRST?",
+   "#ff8a3d"
+  ]
+ ],
+ "end_at": 12.1,
+ "kai": [
+  {
+   "t0": 0.05,
+   "t1": 1.8,
+   "expr": "smirk",
+   "text": "Hard mode. Pick your pain."
+  },
+  {
+   "t0": 2.2,
+   "t1": 3.6,
+   "expr": "happy",
+   "text": "Four new modes."
+  },
+  {
+   "t0": 4.85,
+   "t1": 6.3,
+   "expr": "happy",
+   "text": "Easy. More health."
+  },
+  {
+   "t0": 6.6,
+   "t1": 8.1,
+   "expr": "neutral",
+   "text": "Normal. As intended."
+  },
+  {
+   "t0": 8.4,
+   "t1": 9.9,
+   "expr": "annoyed",
+   "text": "Hard. Everything hits harder."
+  },
+  {
+   "t0": 10.2,
+   "t1": 11.8,
+   "expr": "surprised",
+   "text": "Silent. The stars die."
+  },
+  {
+   "t0": 12.3,
+   "t1": 14.0,
+   "expr": "smirk",
+   "text": "Which one first?"
+  }
+ ],
+ "_note": "REEL 41 = game modes EASY / NORMAL / HARD / SILENT (new 11. 12.), own recordings 13. 12. 2026: hard.mp4 (Lone Wanderer, HARD, t0 595 -> Ancient Leviathan from ~10:00), menu.mp4 mode chips 27.6/29.2/30.8/32.4 (zoomed crop 360), full.mp4 EASY, future.mp4 NORMAL, silent.mp4 SILENT."
+}

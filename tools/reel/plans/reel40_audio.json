@@ -1,0 +1,84 @@
+{
+ "video": "C:/Users/GameBox/AppData/Local/Temp/claude/s/891548824224/scratchpad/r40/noaudio.mp4",
+ "out": "C:/Users/GameBox/Downloads/voidsurvivors-media/v/2026-12-13_REEL40_full-run-20-minutes.mp4",
+ "work": "C:/Users/GameBox/AppData/Local/Temp/claude/s/891548824224/scratchpad/r40/audio",
+ "sfx_dir": "C:/Users/GameBox/Downloads/VOID_SURVIVORS_v0_6_3D_UNIVERSE/assets/audio/sfx",
+ "music": "C:/Users/GameBox/Downloads/VOID_SURVIVORS_v0_6_3D_UNIVERSE/assets/audio/music/hra_boj.ogg",
+ "music_start": 40.0,
+ "bed_lufs": -16,
+ "duck_db": 4,
+ "target": -14,
+ "fade_out": 1.0,
+ "accents": [
+  [
+   0.0,
+   "zlata_horda",
+   -6,
+   1.6
+  ],
+  [
+   1.8,
+   "udalost_konec",
+   -8,
+   1.0
+  ],
+  [
+   4.2,
+   "boss_prichod",
+   -3,
+   1.2
+  ],
+  [
+   5.4,
+   "krvavy_mesic",
+   -3,
+   1.2
+  ],
+  [
+   6.6,
+   "leviatan_rev",
+   -3,
+   1.2
+  ],
+  [
+   7.8,
+   "lod_prichod",
+   -3,
+   1.2
+  ],
+  [
+   9.0,
+   "zatmeni",
+   -3,
+   1.2
+  ],
+  [
+   10.2,
+   "boss_salva",
+   -5,
+   1.0
+  ],
+  [
+   12.4,
+   "rekord",
+   -2,
+   2.0
+  ]
+ ],
+ "action": [
+  [
+   0.0,
+   1.8
+  ],
+  [
+   3.0,
+   12.4
+  ]
+ ],
+ "action_db": -14,
+ "seed": 40,
+ "voice": "C:/Users/GameBox/AppData/Local/Temp/claude/s/891548824224/scratchpad/r40/voice/voice.json",
+ "voice_lufs": -15,
+ "voice_duck_db": 8,
+ "voice_duck_sfx_db": 4
+}

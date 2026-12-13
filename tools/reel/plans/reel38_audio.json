@@ -1,0 +1,56 @@
+{
+ "video": "C:/Users/GameBox/AppData/Local/Temp/claude/s/891548824224/scratchpad/r38/noaudio.mp4",
+ "out": "C:/Users/GameBox/Downloads/voidsurvivors-media/v/2026-12-13_REEL38_hero-scenes.mp4",
+ "work": "C:/Users/GameBox/AppData/Local/Temp/claude/s/891548824224/scratchpad/r38/audio",
+ "sfx_dir": "C:/Users/GameBox/Downloads/VOID_SURVIVORS_v0_6_3D_UNIVERSE/assets/audio/sfx",
+ "music": "C:/Users/GameBox/Downloads/VOID_SURVIVORS_v0_6_3D_UNIVERSE/assets/audio/music/menu.ogg",
+ "music_start": 0.0,
+ "bed_lufs": -16,
+ "duck_db": 4,
+ "target": -14,
+ "fade_out": 1.0,
+ "accents": [
+  [
+   0.45,
+   "meteor_dopad",
+   -1,
+   1.6
+  ],
+  [
+   0.5,
+   "portal",
+   -8,
+   1.5
+  ],
+  [
+   2.2,
+   "krystal",
+   -6,
+   0.8
+  ],
+  [
+   4.4,
+   "ui_hrdina",
+   -4,
+   0.8
+  ],
+  [
+   4.5,
+   "evoluce",
+   -6,
+   1.5
+  ],
+  [
+   8.4,
+   "oznameni",
+   -6,
+   1.0
+  ]
+ ],
+ "action": [],
+ "seed": 38,
+ "voice": "C:/Users/GameBox/AppData/Local/Temp/claude/s/891548824224/scratchpad/r38/voice/voice.json",
+ "voice_lufs": -15,
+ "voice_duck_db": 8,
+ "voice_duck_sfx_db": 4
+}

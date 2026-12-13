@@ -1,0 +1,108 @@
+{
+ "video": "C:/Users/GameBox/AppData/Local/Temp/claude/s/891548824224/scratchpad/r41/noaudio.mp4",
+ "out": "C:/Users/GameBox/Downloads/voidsurvivors-media/v/2026-12-13_REEL41_game-modes.mp4",
+ "work": "C:/Users/GameBox/AppData/Local/Temp/claude/s/891548824224/scratchpad/r41/audio",
+ "sfx_dir": "C:/Users/GameBox/Downloads/VOID_SURVIVORS_v0_6_3D_UNIVERSE/assets/audio/sfx",
+ "music": "C:/Users/GameBox/Downloads/VOID_SURVIVORS_v0_6_3D_UNIVERSE/assets/audio/music/hra_boj.ogg",
+ "music_start": 80.0,
+ "bed_lufs": -16,
+ "duck_db": 4,
+ "target": -14,
+ "fade_out": 1.0,
+ "music_dips": [
+  [
+   10.2,
+   12.1,
+   -10,
+   0.3
+  ]
+ ],
+ "accents": [
+  [
+   0.0,
+   "leviatan_rev",
+   -2,
+   1.8
+  ],
+  [
+   2.4,
+   "ui_klik",
+   -2,
+   0.4
+  ],
+  [
+   3.0,
+   "ui_klik",
+   -2,
+   0.4
+  ],
+  [
+   3.6,
+   "ui_klik",
+   -2,
+   0.4
+  ],
+  [
+   4.2,
+   "ui_klik",
+   -2,
+   0.4
+  ],
+  [
+   4.7,
+   "loot",
+   -6,
+   0.9
+  ],
+  [
+   8.3,
+   "boss_vypad",
+   -4,
+   1.2
+  ],
+  [
+   10.1,
+   "zatmeni",
+   -3,
+   1.8
+  ],
+  [
+   12.1,
+   "srdce",
+   -3,
+   0.7
+  ],
+  [
+   12.8,
+   "srdce",
+   -3,
+   0.7
+  ],
+  [
+   13.5,
+   "srdce",
+   -4,
+   0.7
+  ]
+ ],
+ "action": [
+  [
+   0.0,
+   2.0
+  ],
+  [
+   4.7,
+   10.1
+  ],
+  [
+   12.1,
+   14.5
+  ]
+ ],
+ "action_db": -14,
+ "seed": 41,
+ "voice": "C:/Users/GameBox/AppData/Local/Temp/claude/s/891548824224/scratchpad/r41/voice/voice.json",
+ "voice_lufs": -15,
+ "voice_duck_db": 8,
+ "voice_duck_sfx_db": 4
+}

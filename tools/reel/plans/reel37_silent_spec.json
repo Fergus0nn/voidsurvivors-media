@@ -1,0 +1,102 @@
+{
+ "shots": [
+  {
+   "src": "C:/Users/GameBox/Desktop/nahrávky ze hry/claude_2026-12-13/silent.mp4",
+   "ss": 49.0,
+   "dur": 2.2,
+   "label": "NEW MODE:",
+   "big": "SILENT",
+   "color": "#9a8cff",
+   "glow": true
+  },
+  {
+   "src": "C:/Users/GameBox/Desktop/nahrávky ze hry/claude_2026-12-13/silent.mp4",
+   "ss": 5.0,
+   "dur": 1.8,
+   "label": "MINUTE 1",
+   "big": "ALL BRIGHT",
+   "color": "#8fd4ff",
+   "glow": true
+  },
+  {
+   "src": "C:/Users/GameBox/Desktop/nahrávky ze hry/claude_2026-12-13/silent.mp4",
+   "ss": 19.8,
+   "dur": 1.8,
+   "label": "MINUTE 4",
+   "big": "FADING...",
+   "color": "#b9b4ff",
+   "glow": true
+  },
+  {
+   "src": "C:/Users/GameBox/Desktop/nahrávky ze hry/claude_2026-12-13/silent.mp4",
+   "ss": 25.4,
+   "dur": 1.8,
+   "label": "MINUTE 6",
+   "big": "ALMOST GONE",
+   "color": "#7d74d6",
+   "glow": true
+  },
+  {
+   "src": "C:/Users/GameBox/Desktop/nahrávky ze hry/claude_2026-12-13/silent.mp4",
+   "ss": 40.4,
+   "dur": 2.4,
+   "label": "MINUTE 10",
+   "big": "PITCH BLACK",
+   "color": "#ffffff",
+   "glow": true
+  },
+  {
+   "src": "C:/Users/GameBox/Desktop/nahrávky ze hry/claude_2026-12-13/silent.mp4",
+   "ss": 50.3,
+   "dur": 3.0,
+   "push": 0.08,
+   "big": ""
+  }
+ ],
+ "pop": true,
+ "end_glow": true,
+ "end_text": [
+  [
+   "CAN YOU FIGHT",
+   "#ffffff"
+  ],
+  [
+   "IN THE DARK?",
+   "#9a8cff"
+  ]
+ ],
+ "end_at": 10.0,
+ "kai": [
+  {
+   "t0": 0.05,
+   "t1": 1.9,
+   "expr": "surprised",
+   "text": "New mode. The stars go out."
+  },
+  {
+   "t0": 2.35,
+   "t1": 3.7,
+   "expr": "happy",
+   "text": "Minute one. All bright."
+  },
+  {
+   "t0": 4.15,
+   "t1": 5.7,
+   "expr": "annoyed",
+   "text": "Then the light starts dying."
+  },
+  {
+   "t0": 7.75,
+   "t1": 9.6,
+   "expr": "surprised",
+   "text": "Minute ten. Only your circle."
+  },
+  {
+   "t0": 10.4,
+   "t1": 12.3,
+   "expr": "smirk",
+   "text": "Can you fight in the dark?"
+  }
+ ],
+ "_note": "REEL 37 = SILENT mode (new 11. 12.), own recording 13. 12. 2026 (silent.mp4: Lone Wanderer, difficulty 3, clock sped up x18 from 4 s so the stars fade 60 s -> 600 s in ~30 s; cards 46-48.3 avoid)"
+}

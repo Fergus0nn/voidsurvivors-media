@@ -1,0 +1,30 @@
+{
+ "voice": "am_michael",
+ "speed": 1.08,
+ "lines": [
+  [
+   0.05,
+   "One run. Twenty minutes."
+  ],
+  [
+   1.95,
+   "Minute zero. Calm."
+  ],
+  [
+   4.3,
+   "Bosses. A blood moon. A titan."
+  ],
+  [
+   7.9,
+   "Then the mothership. Then darkness."
+  ],
+  [
+   11.5,
+   "Still standing."
+  ],
+  [
+   13.0,
+   "Follow for more chaos."
+  ]
+ ]
+}

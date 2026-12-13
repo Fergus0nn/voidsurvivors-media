@@ -29,8 +29,24 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 W, H, FPS = 1080, 1920, 30
 FG_Y = 470
-FONT = "/root/build/proj/assets/fonts/ChakraPetch-SemiBold.ttf"
+HERE = os.path.dirname(os.path.abspath(__file__))
+FONT = next((p for p in ["/root/build/proj/assets/fonts/ChakraPetch-SemiBold.ttf",
+                         os.path.join(HERE, "../../../VOID_SURVIVORS_v0_6_3D_UNIVERSE/assets/fonts/ChakraPetch-SemiBold.ttf")]
+             if os.path.exists(p)), "/root/build/proj/assets/fonts/ChakraPetch-SemiBold.ttf")
 DEV = "/root/build/dev"
+# Kai layer: the repo's kai_overlay.py (Windows PC, 13. 12. 2026) or the cloud copy in /root/build/dev
+KAI_OVERLAY = os.path.join(HERE, "kai_overlay.py") if os.path.exists(os.path.join(HERE, "kai_overlay.py")) else f"{DEV}/kai_overlay.py"
+
+
+def src_size(path):
+    """(w, h) of a source video; the square crop scales with it (704 of 720 rows, like the 1280x720 recordings)."""
+    out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height",
+                          "-of", "csv=p=0", path], capture_output=True, text=True).stdout.strip()
+    try:
+        w, h = (int(x) for x in out.split(",")[:2])
+        return w, h
+    except ValueError:
+        return 1280, 720
 
 
 def run(cmd):
@@ -131,6 +147,9 @@ def main(spec_p, out):
             mk += (f"{src_lbl}split[mb{j}][mc{j}];[mc{j}]crop={mw}:{mh}:{mx}:{my},boxblur=7:2[mm{j}];"
                    f"[mb{j}][mm{j}]overlay={mx}:{my}[mo{j}];")
             src_lbl = f"[mo{j}]"
+        sw, sh_ = src_size(s["src"])
+        k_src = sh_ / 720.0                 # crop numbers in the spec are in 1280x720 pixels
+        sq = int(round(float(s.get("crop", 704)) * k_src))   # optional "crop": square side in 1280x720 pixels (smaller = zoom in)
         spd = float(s.get("speed", 1.0))
         push = float(s.get("push", 0.0))   # slow zoom-in over the whole shot, e.g. 0.08 = +8 % by the end
         if s.get("freeze"):                # hold the frame at "ss" for the whole shot (freeze-frame ending)
@@ -141,7 +160,7 @@ def main(spec_p, out):
             read = f"{s['dur'] * spd + 0.05:.3f}"
         fc = (head +
               "[a]scale=-2:1920,crop=1080:1920,boxblur=22:2,eq=brightness=-0.30:saturation=1.15[bg];" + mk +
-              src_lbl + "crop=704:704:" + str(s.get("cx", 288)) + ":4,"
+              src_lbl + f"crop={sq}:{sq}:{int(round(s.get('cx', 288) * k_src))}:{int(round(s.get('cy', 4) * k_src))},"
               f"scale=w='1080*(1+0.07*max(0,1-t/0.28)+{push}*t/{s['dur']})':h=-2:eval=frame,"
               "crop=1080:1080[fg];")
         if s.get("shake"):
@@ -256,7 +275,7 @@ def main(spec_p, out):
     kj = f"{work}/kai.json"
     json.dump(sp.get("kai", []), open(kj, "w"))
     kdir = f"{work}/kai"
-    run(["python3", f"{DEV}/kai_overlay.py", kj, kdir, str(dur)])
+    run([sys.executable, KAI_OVERLAY, kj, kdir, str(dur)])
     # 4) compose (no audio; clean_audio.py adds the sound)
     run(["ffmpeg", "-v", "error", "-y", "-i", base, "-framerate", "30", "-i", f"{odir}/%04d.png",
          "-framerate", "30", "-i", f"{kdir}/%04d.png", "-f", "lavfi", "-t", f"{dur:.3f}", "-i", "anullsrc=r=48000:cl=stereo",

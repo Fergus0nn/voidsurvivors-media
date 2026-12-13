@@ -1,0 +1,30 @@
+{
+ "voice": "am_michael",
+ "speed": 1.08,
+ "lines": [
+  [
+   0.05,
+   "Eight percent. You meet yourself."
+  ],
+  [
+   2.2,
+   "Fly into the black hole."
+  ],
+  [
+   4.1,
+   "Time slows down."
+  ],
+  [
+   5.9,
+   "It spits you out later."
+  ],
+  [
+   7.6,
+   "And it fights just like you."
+  ],
+  [
+   11.6,
+   "Could you beat yourself?"
+  ]
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "out": "v/2026-12-13_REEL41_game-modes_cover.jpg",
+ "layout": "single",
+ "frames": [
+  {
+   "src": "C:/Users/GameBox/Desktop/nahrávky ze hry/claude_2026-12-13/hard.mp4",
+   "t": 13.0,
+   "focus": [
+    960,
+    560
+   ],
+   "zoom": 1.0
+  }
+ ],
+ "title": [
+  [
+   "PICK YOUR",
+   "#ffffff"
+  ],
+  [
+   "PAIN",
+   "#ff8a3d"
+  ]
+ ],
+ "tag": "VOID SURVIVORS"
+}
