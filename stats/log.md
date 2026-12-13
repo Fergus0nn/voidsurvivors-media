@@ -932,3 +932,12 @@ Scheduled ahead (autoPublish=true, 3 separate posts per reel, covers unchanged):
 - Mon 12-14 evening and Tue 12-15 onward: **nothing scheduled**
 
 No changes made today (Mon 10:00 matches TikTok's Monday peak 1089 ≈ 18:00 1096 and Instagram's 10:00 peak; YT 16:00 would be +20 % by audience data, but the morning-slot rule stays and the real YT 10:00 vs 16–18:00 comparison is confounded by topic; captions/titles follow the rules). **Only Mon morning left – 0 full future days → new reels needed NOW.**
+
+### 2026-12-13 ~22:50 – REEL 37–41 scheduled (Daniel's OK)
+Own real-game recordings 13. 12. (demo heroes only, up to 20:00). autoPublish=true, 3 separate posts per reel; TikTok cover = videoCoverMilliseconds 1200 (big title frame, checked), Instagram = custom cover (videoThumbnailUrl), YouTube = no thumbnail. Media from commit-pinned raw.githubusercontent URLs (8c962d5) – Metricool copied them in full (sizes match).
+- Mon 12-14 18:00 (YT 16:00): REEL 39 8% Chance to Meet Yourself – "Could you beat yourself?" (TT 466761341 / IG 466762325 / YT 466762348)
+- Tue 12-15 10:00: REEL 38 He Doesn't Walk In. He Lands. (live 3D hero select) – "Who do you pick?" (TT 466762380 / IG 466762410 / YT 466762441)
+- Tue 12-15 18:00 (YT 16:00): REEL 40 One Run. Twenty Minutes. (Wanderer, EASY, 00:00 → 20:00) – "Which minute would get you?" (TT 466762494 / IG 466762531 / YT 466762569)
+- Wed 12-16 10:00: REEL 37 SILENT – the stars go out – "Can you fight in the dark?" (TT 466762600 / IG 466762639 / YT 466762663; YT caption says the clock is sped up)
+- Wed 12-16 18:00 (YT 16:00): REEL 41 Pick Your Pain (4 modes) – "Which one first?" (TT 466762702 / IG 466762720 / YT 466762750)
+- Thu 12-17 onward: **nothing scheduled**.
