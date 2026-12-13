@@ -14,6 +14,7 @@ Pozn.: všechno z Update #4 výše je v demu v1.5.6 (3. 12. 2026 v 15:00, `Downl
 
 ### 🐛 Fixes
 - Seraphiel's cloak no longer flaps along with the wings – the side panels of the feathered skirt now hang naturally while the wings beat.
+- The Lone Wanderer moves cleanly now: when he raises his arms or his legs trail behind him in flight, only the parts that really belong together move – the cloak strips next to his arms are no longer dragged along and stretched like rubber, his boots keep their shape, the rings around his forearms, neck and head move as one piece instead of tearing apart, and the gems on his body stay where they are. Seraphiel's hair no longer stretches along with the wingbeats either.
 - Saturn's rings now turn smoothly on the title screen – the rocks in the rings no longer stutter and jump as they orbit (the same goes for the shards circling the dead moon).
 
 ### 🌑 Gameplay
