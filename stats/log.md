@@ -941,3 +941,42 @@ Own real-game recordings 13. 12. (demo heroes only, up to 20:00). autoPublish=tr
 - Wed 12-16 10:00: REEL 37 SILENT – the stars go out – "Can you fight in the dark?" (TT 466762600 / IG 466762639 / YT 466762663; YT caption says the clock is sped up)
 - Wed 12-16 18:00 (YT 16:00): REEL 41 Pick Your Pain (4 modes) – "Which one first?" (TT 466762702 / IG 466762720 / YT 466762750)
 - Thu 12-17 onward: **nothing scheduled**.
+
+## 2026-12-14 (run 21:45 CET)
+Metricool timestamps are UTC → converted to CET. All posts went out, **no ERROR anywhere**:
+- VOID FILES #1 "Something Is Watching You" went out **today 10:00** on TikTok ([link](https://www.tiktok.com/@void.survivors/video/7719083528784186657)), Instagram ([link](https://www.instagram.com/reel/Dg7F-hMSx6q/)), YouTube ([Short](https://www.youtube.com/shorts/vH_7I3ehDqg)) – all PUBLISHED.
+- REEL 39 "8% Chance to Meet Yourself" went out **today** on YouTube 16:00 ([Short](https://www.youtube.com/shorts/8XQFcQiL8Jo)), TikTok 18:00 ([link](https://www.tiktok.com/@void.survivors/video/7719208492115971367)), Instagram 18:00 ([link](https://www.instagram.com/reel/Dg79FXqv_6p/)) – all PUBLISHED. Today's posts are not in analytics yet.
+
+Numbers are lifetime totals at run time. TikTok avg watch = total time watched / views. Posts not listed are unchanged vs 12-13 (stalled).
+
+| Network | Post | Style | Age | Views | Δ vs 12-13 | Likes | Comments | Shares | Saves | Reach | Avg watch | View rate >3 s / skip rate | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| TikTok | **REEL 36 These Wings Have No Bones** | HOW IT'S MADE (Seraphiel wings), "Seraphiel or Wanderer?", cover 800 ms, Sun 18:06 | ~27.6 h | **694** | new | 2 | 0 | 0 | 0 | 0 (not synced) | 3.8 s (2,604 s) | – | 99.8 % For You; **best TT post since REEL 20 (1,360)** |
+| TikTok | **REEL 35 This Beam Burns Everything** | HOW IT WORKS #7 (quasar), "Quasar or magnetar?", cover 1200 ms, **Sun 10:05** | ~35.6 h | **658** | new | 2 | 0 | 0 | 0 | 0 (not synced) | 3.8 s (2,469 s) | – | 99.7 % For You; above the 450–585 band |
+| TikTok | REEL 34 This Star Will Explode | HOW IT WORKS #6, Sat 18:03 | ~51.7 h | 533 | +515 (12-13 was a partial sync) | 3 | 0 | 0 | 0 | 17 (not synced) | **4.7 s** (2,492 s) | – | normal band, confirmed partial-sync artefact |
+| TikTok | REEL 33 / 32 / 31 | – | – | 548 / 519 / 570 | +2 / +1 / +1 | 2 / 2 / 3 | 0 | 0 | 0 | 533 / 506 / 545 | 3.6 / 4.1 / 3.4 s | – | final |
+| TikTok | REEL 28 / 29 / 27 / 30 / 25 / 26 / 24 | – | – | 583 / 452 / 530 / 561 / 566 / 539 / 566 | 0 / 0 / 0 / 0 / 0 / +1 / 0 | 1 / 6 / 5 / 3 / 5 / 4 / 6 | 0 / 0 / 0 / 0 / 2 / 0 / 0 | 0 | 0 | 571 / 442 / 510 / 517 / 536 / 517 / 533 | – | – | final |
+| Instagram | **REEL 35 This Beam Burns Everything** ([link](https://www.instagram.com/reel/Dg4hDcmpHt6/)) | HOW IT WORKS #7, custom cover, **10:06** | ~35.6 h | **233** | new | 1 | 0 | 0 | 0 | **192** | 4.9 s | 53.7 % / 46.3 % | **best IG reel of the Kai era** (prev. 149 / 126 reach) |
+| Instagram | REEL 36 These Wings Have No Bones ([link](https://www.instagram.com/reel/Dg5X_wZPpm9/)) | HOW IT'S MADE, custom cover, 18:06 | ~27.6 h | 114 | new | 1 | 0 | 0 | 0 | 104 | 4.5 s | 36.2 % / 63.8 % | normal reach, weaker hold |
+| Instagram | REEL 34 This Star Will Explode | HOW IT WORKS #6, 18:09 | ~51.6 h | 135 | +8 | 2 | 0 | 0 | 0 | 114 (+7) | 7.3 s | 52.2 % / 47.8 % | final |
+| Instagram | REEL 33 / 32 / 31 / 28 / 29 / 27 / 30 | – | – | 140 / 149 / 118 / 123 / 132 / 27 / 137 | 0 | 0 / 2 / 2 / 1 / 2 / 2 / 0 | 0 | 0 | 0 | 124 / 126 / 113 / 108 / 111 / 25 / 113 | – | – | final |
+| YouTube | **REEL 27 My Hero Has No Skeleton – How a Shader Moves Him** | HOW IT'S MADE, Wed 16:09 | ~5.2 days | **1,132** | +179 | 5 | 2 | 0 | – | – | **7 s** | – | **best Kai-era Short** |
+| YouTube | **REEL 29 This Boss Has 28 Bones – X-Ray of My Leviathan** | HOW IT'S MADE, **Thu 10:07** | ~4.5 days | **1,031** | first data | 2 | 0 | 0 | – | – | **7 s** | – | 2nd-best Kai-era Short |
+| YouTube | **REEL 32 This Ship Can Turn Invisible – How My Mothership Boss Was Made** | HOW IT'S MADE, Fri 16:04 | ~3.2 days | **951** | first data | 3 | 0 | 0 | – | – | **9 s = best YT avg duration of the Kai era** | – | |
+| YouTube | REEL 25 Gravity Slingshot… Planets Are Catapults (How It Works #1) | explainer, Tue 18:06 | ~6.2 days | 945 | +42 | 2 | 0 | 0 | – | – | 6 s | – | |
+| YouTube | **REEL 31 This Star Clears the Room – The Magnetar (How It Works #4)** | explainer, **Fri 10:04** | ~3.5 days | **919** | first data | 3 | 0 | 1 | – | – | 3 s | – | first Kai-era YT share since REEL 18 |
+| YouTube | **REEL 33 This Hole Is a Live Window – Wormholes (How It Works #5)** | explainer, **Sat 10:06** | ~2.5 days | **759** | first data | 2 | 0 | 0 | – | – | 2 s | – | still climbing |
+| YouTube | REEL 28 Black Holes Slow Down Time (How It Works #2) | explainer, Thu 16:10 | ~4.2 days | 461 | first data | 1 | 0 | 0 | – | – | 4 s | – | weaker |
+| YouTube | REEL 34 This Star Will Explode (How It Works #6) | explainer, Sat 16:07 | ~2.2 days | 407 | first data | 2 | 0 | 0 | – | – | 3 s | – | still climbing |
+| YouTube | REEL 26 / 24 / 30 / 23 / 22 / 21 / 20 / 19 / 18 | – | – | 271 / 192 / 109 / 57 / 70 / 177 / 80 / 918 / 188 | +8 / −2 / +7 / +3 / 0 / 0 / 0 / 0 / +1 | 1 / 0 / 0 / 1 / 0 / 0 / 0 / 1 / 2 | 0 / 0 / 0 / 0 / 0 / 0 / 0 / 0 / 1 | 0 | – | – | 3 / 4 / 3 / 2 / 2 / 2 / 2 / 4 / 3 s | – | REEL 35/36 not listed yet. Column order re-checked today (views, avg duration, likes, comments, shares) – the 12-11 row "REEL 27 7 likes / 2 comments / 5 s" had likes and avg duration swapped |
+
+TikTok account daily views (TKEV12): 12-10 1,092 · 12-11 1,162 · 12-12 611 (probably partial; REEL 33+34 together ≈ 1,080 lifetime) · 12-13+ not synced; profile views 12-12 1. YouTube channel daily views (YTEV02): 12-09 1,528 · 12-10 1,487 · **12-11 1,695 = best YT day ever** (12-12+ not synced). Instagram reel views per day (IGEV23): 12-11 267 · 12-12 275 · **12-13 347 = best IG day since November**; reel reach 12-13 148.
+
+Followers: TikTok 204 (12-12), Instagram 5 (gained 0 / lost 0 on 12-14), YouTube 4 (12-14). **Total follower change since start: +7** (TT −2, IG +5, YT +4; since last log: 0).
+
+Scheduled ahead (autoPublish=true, 3 separate posts per reel, covers unchanged; TT/IG 10:00 + 18:00, YT 10:00 + 16:00):
+- Tue 12-15: 10:00 REEL 38 He Doesn't Walk In. He Lands. (TT **468406001** / IG **468406090** – new ids after the caption edit / YT 466762441) · REEL 40 One Run. Twenty Minutes. (YT 466762569 16:00, TT 466762494 + IG 466762531 18:00)
+- Wed 12-16: 10:00 REEL 37 SILENT (TT 466762600 / IG 466762639 / YT 466762663) · REEL 41 Pick Your Pain (YT 466762750 16:00, TT 466762702 + IG 466762720 18:00)
+- Thu 12-17 onward: **nothing scheduled**
+
+Changes today: REEL 38 TikTok + Instagram caption "and Seraphiel gets a golden temple of his own" → "and Seraphiel gets a golden temple too" (neutral wording for Seraphiel, as in REEL 36 and the changelog). Media, cover (TT 1200 ms / IG custom image), hour, autoPublish unchanged. **2 full future days (Tue–Wed); Thu 12-17 onward empty → new reels needed.**
