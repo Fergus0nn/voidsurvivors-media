@@ -980,3 +980,34 @@ Scheduled ahead (autoPublish=true, 3 separate posts per reel, covers unchanged; 
 - Thu 12-17 onward: **nothing scheduled**
 
 Changes today: REEL 38 TikTok + Instagram caption "and Seraphiel gets a golden temple of his own" → "and Seraphiel gets a golden temple too" (neutral wording for Seraphiel, as in REEL 36 and the changelog). Media, cover (TT 1200 ms / IG custom image), hour, autoPublish unchanged. **2 full future days (Tue–Wed); Thu 12-17 onward empty → new reels needed.**
+
+## 2026-12-15 (run 21:45 CET)
+Metricool timestamps are UTC → converted to CET. All posts went out, **no ERROR anywhere**:
+- REEL 38 "He Doesn't Walk In. He Lands." went out **today 10:00** on TikTok ([link](https://www.tiktok.com/@void.survivors/video/7719455045984505127)), Instagram ([link](https://www.instagram.com/reel/Dg9qlRcBLeG/)), YouTube ([Short](https://www.youtube.com/shorts/5ioVp7yoyWs)) – all PUBLISHED.
+- REEL 40 "One Run. Twenty Minutes." went out **today** on YouTube 16:00 ([Short](https://www.youtube.com/shorts/W1VdMeYO4bA)), TikTok 18:00 ([link](https://www.tiktok.com/@void.survivors/video/7719579682219248935)), Instagram 18:00 ([link](https://www.instagram.com/reel/Dg-iROkzzWu/)) – all PUBLISHED. Today's posts are not in analytics yet.
+
+Numbers are lifetime totals at run time. TikTok avg watch = total time watched / views. Posts not listed are unchanged vs 12-14 (stalled).
+
+| Network | Post | Style | Age | Views | Δ vs 12-14 | Likes | Comments | Shares | Saves | Reach | Avg watch | View rate >3 s / skip rate | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| TikTok | **REEL 39 8% Chance to Meet Yourself** | real gameplay (Seraphiel vs Other Self), "Could you beat yourself?", cover 1200 ms, Mon 18:11 | ~27.6 h | **747** | new | 2 | 0 | 0 | n/a | 0 (not synced) | 2.7 s (2,029 s) | – | 99.9 % For You; **best TT post since REEL 20 (1,360)** |
+| TikTok | **VOID FILES #1 Something Is Watching You** | mystery, "Would you go in?", cover 1500 ms, **Mon 10:06** | ~35.6 h | **726** | new | 2 | 0 | 0 | n/a | 0 (not synced) | 3.1 s (2,284 s) | – | 99.9 % For You; best 10:00 post of the 2-a-day period |
+| TikTok | REEL 36 These Wings Have No Bones | HOW IT'S MADE, Sun 18:06 | ~51.6 h | 697 | +3 | 2 | 0 | 0 | n/a | 0 (not synced) | 3.8 s | – | no day-2 wave |
+| TikTok | REEL 35 This Beam Burns Everything | HOW IT WORKS #7, Sun 10:05 | ~59.7 h | 658 | 0 | 2 | 0 | 0 | n/a | 0 (not synced) | 3.8 s | – | final |
+| TikTok | REEL 34 / 33 / 32 / 31 / 28 / 29 | – | – | 533 / 548 / 519 / 570 / 583 / 452 | 0 | 3 / 2 / 2 / 3 / 1 / 6 | 0 | 0 | n/a | 17 (not synced) / 533 / 506 / 545 / 571 / 442 | 4.7 / 3.6 / 4.1 / 3.4 / 4.9 / 5.0 s | – | final |
+| Instagram | **VOID FILES #1 Something Is Watching You** ([link](https://www.instagram.com/reel/Dg7F-hMSx6q/)) | mystery, custom cover, **Mon 10:08** | ~35.6 h | **34** ⚠️ | new | 3 | 0 | 0 | 0 | **26** | 10.1 s (26 people only) | 38.5 % / 61.5 % | far below the 108–193 reach of the previous 8 reels |
+| Instagram | **REEL 39 8% Chance to Meet Yourself** ([link](https://www.instagram.com/reel/Dg79FXqv_6p/)) | real gameplay, custom cover, Mon 18:10 | ~27.6 h | **7** ⚠️ | new | 1 | 0 | 0 | 0 | **6** | 4.8 s | 16.7 % / 83.3 % | lowest start so far; post itself is PUBLISHED, re-check tomorrow |
+| Instagram | REEL 36 These Wings Have No Bones | HOW IT'S MADE, Sun 18:06 | ~51.6 h | 137 | +23 | 1 | 0 | 0 | 0 | 123 (+19) | 4.3 s | 35.5 % / 64.5 % | small day-2 catch-up |
+| Instagram | REEL 35 This Beam Burns Everything | HOW IT WORKS #7, Sun 10:06 | ~59.6 h | **234** | +1 | 1 | 0 | 0 | 0 | 193 (+1) | 4.9 s | 53.9 % / 46.1 % | best Kai-era IG reel, final |
+| Instagram | REEL 34 / 33 / 32 / 31 / 28 / 29 / 27 / 30 | – | – | 135 / 140 / 149 / 118 / 123 / 132 / 27 / 137 | 0 | 2 / 0 / 2 / 2 / 1 / 2 / 2 / 0 | 0 | 0 | 0 | 114 / 124 / 127 / 113 / 108 / 111 / 25 / 113 | – | – | final |
+| YouTube | per-video data **not refreshed** since 12-14 (REEL 27 1,132 · REEL 29 1,031 · REEL 32 951 · REEL 25 945 · REEL 31 919 · REEL 33 759 · REEL 28 461 · REEL 34 407 – identical) | – | – | – | 0 | – | – | – | – | – | – | – | REEL 35/36/39, VOID FILES #1 not listed yet |
+
+TikTok account daily views (TKEV12): 12-11 1,162 · 12-12 611 · **12-13 1,984** (12-12 looks under-counted and 12-13 seems to include the catch-up; average of the two ≈ 1,298/day) · 12-14+ not synced; profile views 12-13 5. YouTube channel daily views (YTEV02): 12-11 1,695 · **12-12 1,611** (4th day in a row ≥ 1,487; 12-13+ not synced). Instagram reel views per day (IGEV23): 12-12 275 · **12-13 371** (revised from 347, best since November) · **12-14 41** ⚠️; reel reach 12-13 158 · 12-14 16.
+
+Followers: TikTok 204 (12-14), Instagram 5 (12-14; gained 0 / lost 0 on 12-15), YouTube 4 (12-15). **Total follower change since start: +7** (TT −2, IG +5, YT +4; since last log: 0).
+
+Scheduled ahead (autoPublish=true, 3 separate posts per reel, covers unchanged):
+- Wed 12-16: 10:00 REEL 37 SILENT (TT 466762600 / IG 466762639 / YT 466762663) · REEL 41 Pick Your Pain (YT 466762750 16:00, TT **470137198** + IG **470137216** 18:00 – new ids after the caption edit)
+- Thu 12-17 onward: **nothing scheduled**
+
+Changes today: REEL 41 TikTok + Instagram caption "Four ways to play now: EASY…" → "The game now has four modes: EASY…" (the old wording could read as "you can play it now"; there is no public demo). Media, cover (TT 1200 ms / IG custom image), hour, autoPublish unchanged. **Only 1 full future day (Wed); Thu 12-17 onward empty → new reels needed now.**

@@ -491,6 +491,17 @@ Video files (v/): only FINAL published versions, named `v/YYYY-MM-DD_TYPE##_slug
 - Best-time (Tue 15 + Wed 16): TikTok 10:00 1136 / 1432 and 18:00 1119 / 1386 = the two daily peaks; IG 10:00 peak (4942 / 6506), 18:00 best evening hour; YT 16:00 peak (10353 / 12033). Scheduled hours match → **no hour changes**.
 - Caption change: REEL 38 TikTok + Instagram "Seraphiel gets a golden temple of his own" → "…a golden temple too" (Seraphiel is described without pronouns everywhere else – REEL 36 note, changelog). Nothing else changed: all endings are questions about the video, no banned line, no AI/free/play/Steam claims, covers/media/autoPublish untouched.
 
+### 2026-12-15 (daily run)
+- All posts PUBLISHED, no ERROR: REEL 38 "He Doesn't Walk In. He Lands." at 10:00 (TT/IG/YT) and REEL 40 "One Run. Twenty Minutes." (YT 16:00, TT/IG 18:00). Neither is in analytics yet.
+- Scheduled: only Wed 12-16 (REEL 37 + REEL 41) → **1 full future day; Thu 12-17 onward empty → new reels needed now.**
+- **TikTok: 4 posts in a row above the 450–585 band** – REEL 35 658, REEL 36 697, VOID FILES #1 **726**, REEL 39 **747** (best since REEL 20). The last two ran on a Monday, so the 12-14 "maybe it's just Sunday" explanation is weaker. The four have four different formats (explainer, making-of, mystery, real gameplay) → the lift looks account-level, not caused by one topic or style (n = 4). Still no day-2 wave (REEL 36 +3) and only 2 likes each.
+- **TikTok hold does not predict reach:** REEL 39 has the most views with only 2.7 s avg watch, REEL 29 held 5.0 s and got 452. Real gameplay footage is not worse than engine renders for TT views (n = 1 new-recording reel so far; REEL 38/40/37/41 will show more).
+- **Instagram dropped on Monday 12-14:** VOID FILES #1 26 reach @ ~36 h, REEL 39 6 reach @ ~28 h, vs 108–193 for the previous 8 reels; reel views/day 371 → 41. Both hours were hit (10:00 and 18:00), so the hour is not the cause. Single evening posts also fell on 12-08/09 (48 and 11 reach at ~28 h) and it recovered by itself on 12-10, but this is the first day when BOTH posts fell (n = 1 day, could also be a partial sync) → treat as a probable temporary dip, **do not change hours or format from it**; re-check tomorrow whether REEL 38/40 are back to ~110. The 10.1 s avg watch of VOID FILES is from 26 people – not evidence.
+- YouTube per-video data not refreshed since 12-14. Channel views 12-12 = 1,611 (4th day in a row ≥ 1,487).
+- Followers: no change for the 7th day (TT 204, IG 5, YT 4; **+7 since 11-06**). A follow/subscribe end-card line remains the open test (video edit, Daniel's call).
+- Best-time (Wed 16 + Thu 17): TikTok 10:00 1432 / 1471 and 18:00 1386 / 1378 = the two daily peaks; IG 10:00 peak (6506 / 6275), 18:00 best evening hour (4869 / 5078); YT 16:00 peak (12033 / 11979). Scheduled hours match → **no hour changes**.
+- Caption change: REEL 41 TikTok + Instagram "Four ways to play now" → "The game now has four modes". Wording rule for future captions: avoid "play now" / "ways to play" – describe what the game has, since there is no public demo.
+
 ## Discord – týdenní updaty
 - Každý pátek 18:00 (Praha) post do #🚀・updates (oznamovací kanál, publikovat), ping @🔔 Update Ping.
 - Zdroj: stats/changelog.md, sekce Unreleased. Každou změnu ve hře hned zapsat do changelogu.
