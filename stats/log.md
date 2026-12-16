@@ -1011,3 +1011,39 @@ Scheduled ahead (autoPublish=true, 3 separate posts per reel, covers unchanged):
 - Thu 12-17 onward: **nothing scheduled**
 
 Changes today: REEL 41 TikTok + Instagram caption "Four ways to play now: EASY…" → "The game now has four modes: EASY…" (the old wording could read as "you can play it now"; there is no public demo). Media, cover (TT 1200 ms / IG custom image), hour, autoPublish unchanged. **Only 1 full future day (Wed); Thu 12-17 onward empty → new reels needed now.**
+
+## 2026-12-16 (run 21:43 CET)
+Metricool timestamps are UTC → converted to CET. All posts went out, **no ERROR anywhere**:
+- REEL 37 "SILENT – the stars go out" went out **today 10:00** on TikTok ([link](https://www.tiktok.com/@void.survivors/video/7719825978322652449)), Instagram ([link](https://www.instagram.com/reel/DhAPH16BM1W/)), YouTube ([Short](https://www.youtube.com/shorts/qbqsZfOjuNg)) – all PUBLISHED.
+- REEL 41 "Pick Your Pain" went out **today** on YouTube 16:00 ([Short](https://www.youtube.com/shorts/eu3rfc94jEU)), TikTok 18:00 ([link](https://www.tiktok.com/@void.survivors/video/7719950651022708007)), Instagram 18:00 ([link](https://www.instagram.com/reel/DhBHA9etmTt/)) – all PUBLISHED. Today's posts are not in analytics yet.
+
+Numbers are lifetime totals at run time. TikTok avg watch = total time watched / views.
+
+| Network | Post | Style | Age | Views | Δ vs 12-15 | Likes | Comments | Shares | Saves | Reach | Avg watch | View rate >3 s / skip rate | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| TikTok | **REEL 38 He Doesn't Walk In. He Lands.** | live 3D hero select, "Who do you pick?", cover 1200 ms, **Tue 10:08** | ~35.6 h | **237** ⚠️ | new | 3 | 0 | 0 | n/a | 0 (not synced) | 2.8 s (672 s) | – | 99.6 % For You; far below the band, possibly a partial sync – re-check |
+| TikTok | **REEL 40 One Run. Twenty Minutes.** | real gameplay timelapse, "Which minute would get you?", cover 1200 ms, Tue 18:11 | ~27.5 h | **229** ⚠️ | new | 1 | 0 | 0 | n/a | 0 (not synced) | **1.2 s** (271 s) | – | 99.6 % For You; weakest hold of the 12-08…12-15 posts; re-check |
+| TikTok | REEL 39 8% Chance to Meet Yourself | real gameplay | ~51.5 h | **751** | +4 | 2 | 0 | 0 | n/a | 714 | 2.7 s | – | no day-2 wave |
+| TikTok | VOID FILES #1 Something Is Watching You | mystery | ~59.6 h | 727 | +1 | 2 | 0 | 0 | n/a | 693 | 3.1 s | – | final |
+| TikTok | REEL 36 / 35 | – | – | 698 / 658 | +1 / 0 | 2 / 2 | 0 | 0 | n/a | 681 / 646 | 3.8 / 3.8 s | – | final |
+| TikTok | REEL 34 / 33 / 32 / 31 / 28 / 29 / 27 / 30 / 25 / 26 | – | – | 533 / 548 / 519 / 570 / 583 / 452 / 530 / 561 / 566 / 539 | 0 | 3 / 2 / 2 / 3 / 1 / 6 / 5 / 3 / 5 / 4 | 0 (REEL 25: 2) | 0 | n/a | 508 / 534 / 506 / 546 / 571 / 442 / 510 / 517 / 536 / 518 | – | – | final |
+| Instagram | **REEL 38 He Doesn't Walk In. He Lands.** ([link](https://www.instagram.com/reel/Dg9qlRcBLeG/)) | live 3D hero select, custom cover, **Tue 10:07** | ~35.6 h | **24** ⚠️ | new | 1 | 0 | 0 | 0 | 21 | 3.4 s | 28.6 % / 71.4 % | weak |
+| Instagram | **REEL 40 One Run. Twenty Minutes.** ([link](https://www.instagram.com/reel/Dg-iROkzzWu/)) | real gameplay timelapse, custom cover, Tue 18:12 | ~27.5 h | **32** ⚠️ | new | 0 | 0 | 0 | 0 | 30 | 2.3 s | 18.7 % / 81.3 % | weak |
+| Instagram | REEL 39 8% Chance to Meet Yourself | real gameplay, Mon 18:10 | ~51.5 h | 80 | +73 | 1 | 0 | 0 | 0 | 77 (+71) | 1.5 s | 7.8 % / **92.2 %** | late catch-up in reach, but almost everybody skips |
+| Instagram | VOID FILES #1 Something Is Watching You | mystery, Mon 10:08 | ~59.6 h | 40 | +6 | 3 | 0 | 0 | 0 | 32 (+6) | 8.5 s (32 people only) | 34.4 % / 65.6 % | stays weak |
+| Instagram | REEL 36 / 35 / 34 / 33 / 32 / 31 / 28 / 29 / 27 / 30 / 25 / 26 | – | – | 137 / 234 / 135 / 140 / 149 / 118 / 123 / 132 / 27 / 137 / 56 / 75 | 0 | 1 / 1 / 2 / 0 / 2 / 2 / 1 / 2 / 2 / 0 / 2 / 1 | 0 | 0 | 0 | 123 / 193 / 114 / 124 / 127 / 113 / 108 / 111 / 25 / 113 / 48 / 66 | – | skip 64.5 / 46.1 / 47.8 / 47.6 / 46.4 / 56.3 / 45.9 / 45.1 / 64.0 / 50.4 / 61.2 / 60.3 % | final |
+| YouTube | **REEL 36 These Wings Have No Bones – How Seraphiel's Wings Move** | HOW IT'S MADE, Sun 16:07 | ~3.2 days | **581** | first data | 2 | 0 | 0 | – | – | 7 s | – | |
+| YouTube | **REEL 35 This Beam Burns Everything – The Quasar (How It Works #7)** | explainer, Sun 10:04 | ~3.5 days | **196** | first data | 2 | 0 | 0 | – | – | 2 s | – | weak, although it is the best Kai-era IG reel |
+| YouTube | REEL 34 This Star Will Explode (How It Works #6) | explainer, Sat 16:07 | ~4.2 days | 512 | +105 | 3 | 0 | 0 | – | – | 3 s | – | still climbing |
+| YouTube | REEL 33 This Hole Is a Live Window (How It Works #5) | explainer, Sat 10:06 | ~4.5 days | 814 | +55 | 2 | 0 | 0 | – | – | 2 s | – | still climbing |
+| YouTube | REEL 32 This Ship Can Turn Invisible | HOW IT'S MADE, Fri 16:04 | ~5.2 days | **1,001** | +50 | 3 | 0 | 0 | – | – | 9 s | – | 3rd making-of over 1,000 |
+| YouTube | REEL 27 / 29 / 25 / 31 / 28 | – | – | 1,138 / 1,032 / 948 / 930 / 461 | +6 / +1 / +3 / +11 / 0 | 5 / 2 / 2 / 3 / 1 | 2 / 0 / 0 / 0 / 0 | 0 / 0 / 0 / 1 / 0 | – | – | 7 / 7 / 6 / 3 / 4 s | – | – |
+| YouTube | REEL 26 / 24 / 30 / 19 | – | – | 273 / 193 / 109 / 918 | +2 / +1 / 0 / 0 | 1 / 0 / 0 / 1 | 0 | 0 | – | – | 3 / 4 / 3 / 4 s | – | VOID FILES #1, REEL 37–41 not listed yet |
+
+TikTok account daily views (TKEV12): 12-12 611 · 12-13 1,984 · **12-14 1,559** · 12-15+ not synced; profile views 12-14 3. YouTube channel daily views (YTEV02): 12-11 1,695 · 12-12 1,611 · **12-13 1,011** (lowest of the last 5 days) · 12-14+ not synced. Instagram reel views per day (IGEV23): 12-13 371 · **12-14 120** (revised from 41) · **12-15 56** ⚠️; reel reach 12-14 54.5 · 12-15 25.5.
+
+Followers: TikTok 204 (12-15), Instagram 5 (12-15; gained 0 / lost 0 on 12-16), YouTube 4 (12-16). **Total follower change since start: +7** (TT −2, IG +5, YT +4; since last log: 0).
+
+Scheduled ahead: **nothing** (checked 12-17 → 2027-01-15, 0 posts on all networks).
+
+No changes made today (there is no future post to edit). **0 future days – the first day without a post is Thu 12-17 → new reels needed NOW.**
