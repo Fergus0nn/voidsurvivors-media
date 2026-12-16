@@ -1,0 +1,13 @@
+{
+  "name": "void-survivors-leaderboard",
+  "private": true,
+  "version": "1.0.0",
+  "description": "VOID SURVIVORS – tabulka hráčů pro webovou verzi na CrazyGames",
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}
