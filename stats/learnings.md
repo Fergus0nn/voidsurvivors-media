@@ -515,6 +515,19 @@ Video files (v/): only FINAL published versions, named `v/YYYY-MM-DD_TYPE##_slug
 - Best-time (Thu 17 – Wed 23): TikTok peaks at 10:00 (Mon 18:00 is level with it), 18:00 is second except Fri–Sun, when 12:00 is slightly ahead (Fri 1251 vs 1222, Sat 815 vs 709, Sun 720 vs 677); IG 10:00 peak every day, evening best at 18:00 (Fri 17:00); YT 16:00 peak every day. Differences are small → keep TT/IG 10:00 + 18:00 (IG Fri 17:00), YT 10:00 + 16:00 for the next batch.
 - **Suggested next batch:** mostly engine explainers / making-ofs. The new material in the changelog (hero Kage'thal, the Void Ronin: skeleton + katana draw) fits the making-of format, which is the strongest one on YT.
 
+### 2026-12-17 (daily run)
+- **No post today, nothing scheduled through 2027-01-16 → 0 future days, new reels needed now.** REEL 37 + REEL 41 (12-16) are PUBLISHED everywhere, no ERROR. No hour/caption changes possible.
+- **The last batch (12-14…12-16: VOID FILES #1, REEL 37–41 = mystery / real gameplay / hero select) is clearly weaker than the engine-render batch before it (REEL 27–36), and now YouTube shows it too.** Same-age comparison on YT: ~2.2 days REEL 40 72 vs REEL 34 407; ~2.5 days REEL 38 79 vs REEL 33 759; ~3.2 days REEL 39 132 vs REEL 32 951 and REEL 36 581; ~3.5 days VOID FILES 188 vs REEL 31 919 – but also only REEL 35 196 (n = 4 vs 5).
+- **Instagram: 6 reels in a row below 80 reach** (32 / 77 / 23 / 40 / 41 / 26, skip 62–92 %) vs 108–193 for REEL 28–36. REEL 41 skips at only 62 % and still reached 26 → early skips alone do not explain the reach.
+- **TikTok: REEL 38 238 and REEL 40 231 did not recover → probably not a partial sync.** REEL 37 (227) and REEL 41 (246) landed at the same level = 4 in a row at 227–246. This level was seen before (REEL 4 / 5 / 7 / 8: 217–276). The 12-15 idea of an "account-level lift" is **wrong**. But TikTok does not follow the format story cleanly: VOID FILES (727) and REEL 39 (752) are from the same weak batch and are the best of the period.
+- **What this does and does not prove:** three networks point the same way, so format is the most likely cause on YT and IG. Format and date are still fully confounded (all engine reels ran before all the others), so a general account dip is not excluded. **Test for the next batch: start with an engine making-of / explainer;** back to ≥ 100 IG reach and ≥ 400 YT views after ~2–3 days = format, otherwise account.
+- **YouTube engine making-ofs are the most reliable format of all: 1,141 / 1,030 / 991 / 943** (n = 4, 6–9 s avg duration; REEL 36 gained +362 between day 3 and 4 → never judge a Short before day ~4–5). This corrects the 12-16 note "no longer always ≥ 950": 581 was just an early reading. HOW IT WORKS: 948 / 926 / 811 / 508 / 461 / 203 / 110 (n = 7, median 508).
+- YT 10:00 vs 16–18:00 (n = 8 vs 8, since 12-08): median ≈ 239 vs ≈ 726, but 3 of the 4 making-ofs ran in the afternoon and both slots have flops (79 / 110 vs 72 / 132) → topic matters more than the hour. Keep: the stronger reel of the day at YT 16:00.
+- Daily views are falling on all networks even before the empty day: TT 1,559 → 501 (12-15), YT 1,011 → 642 (12-14), IG 70–75 (12-15/16) vs 371 on 12-13.
+- Followers: no change for the 9th day (TT 204, IG 5, YT 4; **+7 since 11-06**).
+- Best-time (Fri 18 – Thu 24): unchanged – TT 10:00 (Mon 18:00 level), second 18:00, Fri–Sun 12:00; IG 10:00 every day; YT 16:00 every day (Fri 10:00 almost level, 10537 vs 10698). No reason to change the hours.
+- **Suggested next batch (Daniel's call):** 1) making-of of the Void Ronin (skeleton, katana draw/sheathe – in the changelog since 12-16), 2) another engine explainer or making-of, 3) real gameplay only as the second reel of a day.
+
 ## Discord – týdenní updaty
 - Každý pátek 18:00 (Praha) post do #🚀・updates (oznamovací kanál, publikovat), ping @🔔 Update Ping.
 - Zdroj: stats/changelog.md, sekce Unreleased. Každou změnu ve hře hned zapsat do changelogu.

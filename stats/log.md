@@ -1047,3 +1047,38 @@ Followers: TikTok 204 (12-15), Instagram 5 (12-15; gained 0 / lost 0 on 12-16), 
 Scheduled ahead: **nothing** (checked 12-17 → 2027-01-15, 0 posts on all networks).
 
 No changes made today (there is no future post to edit). **0 future days – the first day without a post is Thu 12-17 → new reels needed NOW.**
+
+## 2026-12-17 (run 21:42 CET)
+Metricool timestamps are UTC → converted to CET. **No post went out today – nothing was scheduled** (first empty day since the 2-a-day cadence started on 12-08). Both 12-16 reels (REEL 37, REEL 41) are PUBLISHED on all three networks, **no ERROR anywhere**.
+
+Numbers are lifetime totals at run time. TikTok avg watch = total time watched / views.
+
+| Network | Post | Style | Age | Views | Δ vs 12-16 | Likes | Comments | Shares | Saves | Reach | Avg watch | View rate >3 s / skip rate | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| TikTok | **REEL 41 Pick Your Pain** | real gameplay (4 modes), "Which one first?", cover 1200 ms, Wed 18:11 | ~27.5 h | **246** ⚠️ | new | 1 | 0 | 0 | n/a | 0 (not synced) | 2.4 s (594 s) | – | 99.6 % For You; best TT post of 12-16, still about half the usual band |
+| TikTok | **REEL 37 SILENT – the stars go out** | real gameplay (sped-up clock), "Can you fight in the dark?", cover 1200 ms, **Wed 10:07** | ~35.6 h | **227** ⚠️ | new | 1 | 0 | 0 | n/a | 0 (not synced) | 2.7 s (608 s) | – | 100 % For You |
+| TikTok | REEL 38 He Doesn't Walk In. He Lands. | live 3D hero select, Tue 10:08 | ~59.6 h | 238 | +1 | 3 | 0 | 0 | n/a | 0 (not synced) | 2.8 s | – | did not recover → probably not a partial sync |
+| TikTok | REEL 40 One Run. Twenty Minutes. | real gameplay timelapse, Tue 18:11 | ~51.5 h | 231 | +2 | 1 | 0 | 0 | n/a | 0 (not synced) | 1.2 s | – | did not recover |
+| TikTok | REEL 39 / VOID FILES #1 / REEL 36 / 35 | – | – | 752 / 727 / 698 / 658 | +1 / 0 / 0 / 0 | 2 / 2 / 2 / 2 | 0 | 0 | n/a | 714 / 693 / 681 / 646 | 2.7 / 3.1 / 3.8 / 3.8 s | – | final |
+| TikTok | REEL 34 / 33 / 32 / 31 / 28 / 29 / 27 / 30 / 25 / 26 | – | – | 533 / 548 / 519 / 570 / 583 / 452 / 530 / 561 / 566 / 539 | 0 | 3 / 2 / 2 / 3 / 1 / 6 / 5 / 3 / 5 / 4 | 0 (REEL 25: 2) | 0 | n/a | – | – | – | final |
+| Instagram | **REEL 37 SILENT** ([link](https://www.instagram.com/reel/DhAPH16BM1W/)) | real gameplay, custom cover, **Wed 10:04** | ~35.6 h | **44** ⚠️ | new | 1 | 0 | 0 | 0 | 41 | 2.4 s | 14.6 % / 85.4 % | weak |
+| Instagram | **REEL 41 Pick Your Pain** ([link](https://www.instagram.com/reel/DhBHA9etmTt/)) | real gameplay, custom cover, Wed 18:12 | ~27.5 h | **31** ⚠️ | new | 0 | 0 | 0 | 0 | 26 | 2.4 s | 37.9 % / 62.1 % | weak |
+| Instagram | REEL 40 One Run. Twenty Minutes. | real gameplay timelapse | ~51.5 h | 44 | +12 | 1 | 0 | 0 | 0 | 40 (+10) | 2.4 s | 18.6 % / 81.4 % | |
+| Instagram | REEL 38 He Doesn't Walk In. He Lands. | live 3D hero select | ~59.6 h | 26 | +2 | 1 | 0 | 0 | 0 | 23 (+2) | 3.2 s | 26.1 % / 73.9 % | |
+| Instagram | REEL 39 / VOID FILES #1 | – | – | 80 / 40 | 0 | 1 / 3 | 0 | 0 | 0 | 77 / 32 | 1.5 / 8.5 s | skip 92.2 / 65.6 % | final |
+| Instagram | REEL 36 / 35 / 34 / 33 / 32 / 31 / 28 / 29 / 27 / 30 / 25 / 26 | – | – | 137 / 234 / 135 / 140 / 149 / 118 / 123 / 132 / 27 / 137 / 56 / 75 | 0 | – | 0 | 0 | 0 | 123 / 193 / 114 / 124 / 127 / 113 / 108 / 111 / 25 / 113 / 48 / 66 | – | – | final |
+| YouTube | **REEL 36 These Wings Have No Bones** | HOW IT'S MADE, Sun 16:07 | ~4.2 days | **943** | **+362** | 2 | 0 | 0 | – | – | 6 s | – | biggest mover; 4th engine making-of ≥ 943 |
+| YouTube | **VOID FILES #1 Something Is Watching You** | mystery, Mon 10:05 | ~3.5 days | **188** | first data | 0 | 0 | 0 | – | – | 2 s | – | |
+| YouTube | **REEL 39 8% Chance to Fight Yourself** | real gameplay, Mon 16:05 | ~3.2 days | **132** | first data | 1 | 0 | 0 | – | – | 3 s | – | |
+| YouTube | **REEL 38 He Doesn't Walk In, He Lands** | live 3D hero select, Tue 10:07 | ~2.5 days | **79** | first data | 0 | 0 | 0 | – | – | 3 s | – | |
+| YouTube | **REEL 40 One Full 20-Minute Run in 15 Seconds** | real gameplay timelapse, Tue 16:09 | ~2.2 days | **72** | first data | 0 | 0 | 0 | – | – | 2 s | – | |
+| YouTube | REEL 27 / 29 / 32 / 25 / 31 / 33 | – | – | 1,141 / 1,030 / 991 / 948 / 926 / 811 | +3 / −2 / −10 / 0 / −4 / −3 | 5 / 2 / 3 / 2 / 3 / 2 | 2 / 0 / 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 / 1 / 0 | – | – | 7 / 7 / 9 / 6 / 3 / 2 s | – | finished (small minus = YouTube recount) |
+| YouTube | REEL 34 / 28 / 26 / 35 / 24 / 30 | – | – | 508 / 461 / 274 / 203 / 193 / 110 | −4 / 0 / +1 / +7 / 0 / +1 | 3 / 1 / 1 / 2 / 0 / 0 | 0 | 0 | – | – | 3 / 4 / 3 / 2 / 4 / 3 s | – | REEL 37 / 41 not listed yet |
+
+TikTok account daily views (TKEV12): 12-13 1,984 · 12-14 1,559 · **12-15 501** ⚠️ · 12-16+ not synced; profile views 12-15 0. YouTube channel daily views (YTEV02): 12-12 1,611 · 12-13 1,011 · **12-14 642** ⚠️ · 12-15+ not synced. Instagram reel views per day (IGEV23): 12-14 120 · 12-15 70 (revised from 56) · **12-16 75**; reel reach 12-15 31.5 · 12-16 33.5.
+
+Followers: TikTok 204 (12-16), Instagram 5 (12-16; gained 0 / lost 0 on 12-17), YouTube 4 (12-17). **Total follower change since start: +7** (TT −2, IG +5, YT +4; since last log: 0).
+
+Scheduled ahead: **nothing** (checked 12-17 → 2027-01-16, 0 posts on all networks).
+
+No changes made today (there is no future post to edit). **0 future days, 1 day already missed → new reels needed NOW.**
