@@ -528,6 +528,16 @@ Video files (v/): only FINAL published versions, named `v/YYYY-MM-DD_TYPE##_slug
 - Best-time (Fri 18 – Thu 24): unchanged – TT 10:00 (Mon 18:00 level), second 18:00, Fri–Sun 12:00; IG 10:00 every day; YT 16:00 every day (Fri 10:00 almost level, 10537 vs 10698). No reason to change the hours.
 - **Suggested next batch (Daniel's call):** 1) making-of of the Void Ronin (skeleton, katana draw/sheathe – in the changelog since 12-16), 2) another engine explainer or making-of, 3) real gameplay only as the second reel of a day.
 
+### 2026-12-18 (daily run)
+- **No post today and nothing scheduled → 2nd empty day in a row (12-17, 12-18), 0 future days, new reels needed now.** No ERROR; REEL 37 + REEL 41 are PUBLISHED everywhere. No hour/caption changes possible.
+- **Instagram: REEL 41 "Pick Your Pain" (real gameplay) caught up on day 2 – 26 → 102 reach, 31 → 110 views** – the first IG reel ≥ 100 reach since REEL 36 (12-13). Skip 68.9 %, 2.7 s – no better hold than the other weak reels. So the 12-17 "6 reels in a row below 80 = format" story gets its **first counter-example**: a real-gameplay reel can still reach a normal ~100 on IG, just late (like REEL 16/12 in November). Correct reading now: IG day 1 is noisy, judge only at ≥ 48 h; of the last batch 1 of 6 reached ~100 vs 10 of 11 engine reels (REEL 27 and REEL 25 the exceptions) → engine reels are still the safer IG bet, but "format = the only cause" is not proven (n = 6 vs 11, dates still confounded).
+- **TikTok: REEL 41 247 and REEL 37 227 are final** (no day-2 wave) → 4 in a row at 227–247. The 2-post day 12-16 gave only **493 account views** vs 1,092–1,984 on the 2-post days 12-08…12-14 → the "volume = the only TikTok lever" rule (12-10…12-13) only holds while each post lands in the ~500+ band; with this batch two posts gave less than one engine reel used to (n = 2 days, 12-15 501 / 12-16 493).
+- **YouTube:** per-video data not refreshed (2nd day); channel views 12-15 = **215** – lowest since the 2-a-day cadence started (12-09…12-12: 1,487–1,695/day). Nothing new on the 12-17 verdict: the last batch is far below the engine reels on YT (72–188 vs 407–1,141 at the same age).
+- **Gaps cost reach quickly (again):** the account was already falling before the empty days (TT 1,559 → ~500/day, YT 1,011 → 215/day); from earlier gaps (11-16…18, 11-22) TikTok drops to ~0–200/day within 1–2 days without a post. Expect the 12-17/18 numbers (synced tomorrow) to be the lowest since November.
+- Followers: no change for the 10th day (TT 204, IG 5, YT 4; **+7 since 11-06**).
+- Best-time (Sat 19 – Mon 21): unchanged – TikTok 10:00 peak (852 / 816 / 1089), 12:00 second on Sat/Sun (815 / 720), Mon 18:00 1096 ≈ 10:00; IG 10:00 peak every day (3409 / 2582 / 5528), 18:00 best evening hour; YT 16:00 peak every day (5880 / 5648 / 9351). Keep TT/IG 10:00 + 18:00, YT 10:00 + 16:00 for the next batch.
+- **Next batch (unchanged suggestion, Daniel's call):** start with an engine making-of (Void Ronin skeleton / katana draw) – it is both the strongest YT format (4 of 4 ≥ 943) and the test for the IG/YT format question; real gameplay as the 2nd reel of a day.
+
 ## Discord – týdenní updaty
 - Každý pátek 18:00 (Praha) post do #🚀・updates (oznamovací kanál, publikovat), ping @🔔 Update Ping.
 - Zdroj: stats/changelog.md, sekce Unreleased. Každou změnu ve hře hned zapsat do changelogu.

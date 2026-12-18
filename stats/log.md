@@ -1082,3 +1082,29 @@ Followers: TikTok 204 (12-16), Instagram 5 (12-16; gained 0 / lost 0 on 12-17), 
 Scheduled ahead: **nothing** (checked 12-17 → 2027-01-16, 0 posts on all networks).
 
 No changes made today (there is no future post to edit). **0 future days, 1 day already missed → new reels needed NOW.**
+
+## 2026-12-18 (run 21:45 CET)
+Metricool timestamps are UTC → converted to CET. **No post went out today – nothing was scheduled** (2nd empty day in a row, 12-17 and 12-18). No ERROR anywhere; the last posts (REEL 37, REEL 41 on 12-16) are PUBLISHED on all three networks.
+
+Numbers are lifetime totals at run time. TikTok avg watch = total time watched / views. YouTube per-video data has **not refreshed since 12-17** (identical values, REEL 37 / 41 still not listed).
+
+| Network | Post | Style | Age | Views | Δ vs 12-17 | Likes | Comments | Shares | Saves | Reach | Avg watch | View rate >3 s / skip rate | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| TikTok | REEL 41 Pick Your Pain | real gameplay (4 modes), Wed 18:11 | ~51.5 h | **247** | +1 | 1 | 0 | 0 | 0 | 228 | 2.4 s (599 s) | – | 99.6 % For You; no day-2 wave |
+| TikTok | REEL 37 SILENT – the stars go out | real gameplay, Wed 10:07 | ~59.6 h | **227** | 0 | 1 | 0 | 0 | 0 | 227 | 2.7 s (608 s) | – | final |
+| TikTok | REEL 40 / 38 | – | – | 233 / 238 | +2 / 0 | 1 / 3 | 0 | 0 | 0 | 216 / 238 | 1.2 / 2.8 s | – | final |
+| TikTok | REEL 39 / VOID FILES #1 / REEL 36 / 35 | – | – | 752 / 727 / 698 / 658 | 0 | 2 / 2 / 2 / 2 | 0 | 0 | 0 | 722 / 693 / 682 / 646 | 2.7 / 3.1 / 3.8 / 3.8 s | – | final |
+| TikTok | REEL 34 / 33 / 32 / 31 / 28 / 29 / 27 / 30 / 25 / 26 / 24 | – | – | 533 / 548 / 519 / 570 / 583 / 452 / 530 / 561 / 566 / 539 / 566 | 0 | 3 / 2 / 2 / 3 / 1 / 6 / 5 / 3 / 5 / 4 / 6 | 0 (REEL 25: 2) | 0 | – | – | – | – | final |
+| Instagram | **REEL 41 Pick Your Pain** ([link](https://www.instagram.com/reel/DhBHA9etmTt/)) | real gameplay, custom cover, Wed 18:12 | ~51.5 h | **110** | **+79** | 0 | 0 | 0 | 0 | **102 (+76)** | 2.7 s | 31.1 % / 68.9 % | late day-2 catch-up – first IG reel ≥ 100 reach since REEL 36 (12-13) |
+| Instagram | REEL 37 SILENT ([link](https://www.instagram.com/reel/DhAPH16BM1W/)) | real gameplay, Wed 10:04 | ~59.6 h | 46 | +2 | 1 | 0 | 0 | 0 | 43 (+2) | 2.3 s | 14.0 % / 86.0 % | stays weak |
+| Instagram | REEL 40 / 38 / 39 / VOID FILES #1 | – | – | 44 / 26 / 80 / 40 | 0 | 1 / 1 / 1 / 3 | 0 | 0 | 0 | 40 / 23 / 77 / 32 | 2.4 / 3.2 / 1.5 / 8.5 s | skip 81.4 / 73.9 / 92.2 / 65.6 % | final |
+| Instagram | REEL 36 / 35 / 34 / 33 / 32 / 31 / 28 / 29 / 27 / 30 / 25 / 26 | – | – | 137 / 234 / 135 / 140 / 149 / 118 / 123 / 132 / 27 / 137 / 56 / 75 | 0 | – | 0 | 0 | 0 | 123 / 193 / 114 / 124 / 127 / 113 / 108 / 111 / 25 / 113 / 48 / 66 | – | – | final |
+| YouTube | all Shorts | – | – | REEL 27 1,141 · 29 1,030 · 32 991 · 25 948 · 36 943 · 31 926 · 33 811 · 34 508 · 28 461 · 26 274 · 35 203 · 24 193 · VOID FILES 188 · 39 132 · 30 110 · 38 79 · 40 72 | 0 (not refreshed) | – | – | – | – | – | – | – | REEL 37 / 41 not listed yet |
+
+TikTok account daily views (TKEV12): 12-14 1,559 · 12-15 501 · **12-16 493** (a 2-post day, vs 1,092–1,984 on the 2-post days 12-08…12-14) · 12-17+ not synced; profile views 12-16 1. YouTube channel daily views (YTEV02): 12-13 1,011 · 12-14 642 · **12-15 215** ⚠️ (lowest since the 2-a-day cadence started) · 12-16+ not synced. Instagram reel views per day (IGEV23): 12-14 120 · 12-15 70 · **12-16 156** (revised from 75 – REEL 41's catch-up); reel reach 12-16 72.5 (revised from 33.5).
+
+Followers: TikTok 204 (12-17), Instagram 5 (12-17), YouTube 4 (12-18). **Total follower change since start: +7** (TT −2, IG +5, YT +4; since last log: 0).
+
+Scheduled ahead: **nothing** (checked 12-17 → 2027-01-02, 0 posts on all networks).
+
+No changes made today (there is no future post to edit). **0 future days, 2 days already missed (12-17, 12-18) → new reels needed NOW.**
