@@ -20,7 +20,7 @@ Databázová tabulka se vytvoří sama při prvním dotazu.
 
 - `GET /` – kontrola, že běží
 - `GET /top?limit=100&period=d` – nejlepší hráči: nejdelší čas, nejvíc zabití, nejvyšší úroveň (+ moje pořadí, když přijde token).
-  Období `period`: `d` = dnešek, `w` = tento týden (od pondělí), `m` = tento měsíc, `y` = tento rok, `all` = celkově (výchozí).
+  Období `period`: `d` = dnešek, `w` = tento týden (od pondělí), `m` = tento měsíc, `all` = celkově (výchozí).
   Počítá se ve světovém čase UTC, staré dny/týdny/měsíce server sám občas smaže.
 - `POST /submit` – uložení nejlepších výsledků (hlavička `Authorization: Bearer <token CrazyGames>`)
 

@@ -14,13 +14,13 @@ Přenos z Update #4: v Discordu jsme je jen naznačili v sekci „🔜 Already i
 - New hero KAGE'THAL, the Void Ronin (skeleton and animation, ninja flight, draws and sheathes the katana with his hands, natural arms).
 - Game modes EASY / NORMAL / HARD / SILENT.
 - The Ancient Leviathan reborn (new look, real skeleton, snake movement, COBRA and Scale Volley).
-- Leaderboards by period + the DISCORD button (body níže v této sekci).
+- Leaderboards by period + the DISCORD button (body níže v této sekci). Pozor: v postu stálo „daily, weekly, monthly and yearly“ – Daniel pak (19. 12. 5:44) chtěl místo ročního celkový (ALL TIME).
 V Update #4 nezazněly vůbec (ověřit, jestli jsou v příštím demu, a případně oznámit): poutník se hýbe čistě (Fixes), Saturnovy prstence se točí plynule (Fixes).
 
 Pozn.: body níže (19. 12.) jsou zatím jen ve větvi `crazygames` repa hry (nesloučeno do `main`, takže ve Steam demu zatím nejsou). Tlačítko DISCORD se ve hře ukáže, až do ní doplníme odkaz-pozvánku.
 
 ### 🌑 Gameplay
-- Leaderboards by period: switch between DAILY, WEEKLY, MONTHLY and YEARLY rankings for the longest time, most kills and highest level – every day is a fresh chance to take the top spot. Days reset at midnight UTC and weeks start on Monday; only NORMAL runs count, just like your all-time records.
+- Leaderboards by period: switch between DAILY, WEEKLY, MONTHLY and ALL TIME rankings for the longest time, most kills and highest level – every day is a fresh chance to take the top spot. Days reset at midnight UTC and weeks start on Monday; only NORMAL runs count, just like your all-time records.
 - New DISCORD button on the title screen – one click takes you to our community server.
 
 ### 🐛 Fixes

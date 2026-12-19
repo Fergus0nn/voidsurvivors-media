@@ -3,18 +3,18 @@
 // Hra pošle token hráče CrazyGames (getUserToken) a jeho nejlepší výsledky. Server token ověří veřejným
 // klíčem CrazyGames, takže do tabulky se dostanou jen přihlášení hráči a cizí jméno nejde podvrhnout.
 // Pro každého hráče se drží nejlepší čas, nejvíc zabití a nejvyšší úroveň (a hrdina, se kterým to uhrál),
-// a to celkově i zvlášť za aktuální den, týden, měsíc a rok (světový čas UTC, týden začíná v pondělí).
+// a to celkově i zvlášť za aktuální den, týden a měsíc (světový čas UTC, týden začíná v pondělí).
 //
 //   GET  /                     – kontrola, že server běží
 //   GET  /top?limit=N&period=P – nejlepších N hráčů v každé kategorii (+ moje pořadí, když přijde token);
-//                                P = d (den), w (týden), m (měsíc), y (rok), all (celkově, výchozí)
+//                                P = d (den), w (týden), m (měsíc), all (celkově, výchozí)
 //   POST /submit               – uložit výsledky (hlavička Authorization: Bearer <token CrazyGames>)
 //
 // Databáze D1 (vazba DB) se založí sama při prvním dotazu.
 
 const KEY_URL = "https://sdk.crazygames.com/publicKey.json";
 const CATS = ["cas", "zabiti", "uroven"];
-const PERIODS = ["d", "w", "m", "y"];
+const PERIODS = ["d", "w", "m"];
 const PERIOD_GRACE_MS = 5 * 60 * 1000;   // výsledek z běhu, který skončil těsně před půlnocí, se ještě započítá
 const MAX_LIMIT = 100;
 const SUBMIT_GAP_MS = 4000;   // jeden hráč smí posílat nejvýš jednou za 4 s
@@ -39,7 +39,7 @@ function json(data, status) {
 }
 
 // Klíč období (stejně jako ve hře, scripts/game_3d.gd → lb_period_key):
-// d20261219 = den, w20261214 = týden od pondělí, m202612 = měsíc, y2026 = rok, all = celkově.
+// d20261219 = den, w20261214 = týden od pondělí, m202612 = měsíc, all = celkově.
 function periodKey(p, ms) {
   const pad = (n, w) => String(n).padStart(w, "0");
   const day = Math.floor(ms / 86400000);   // dny od 1. 1. 1970 (UTC), ten den byl čtvrtek
@@ -52,7 +52,6 @@ function periodKey(p, ms) {
     case "d": return "d" + ymd(day);
     case "w": return "w" + ymd(day - (((day + 3) % 7) + 7) % 7);
     case "m": return "m" + pad(d.getUTCFullYear(), 4) + pad(d.getUTCMonth() + 1, 2);
-    case "y": return "y" + pad(d.getUTCFullYear(), 4);
   }
   return "all";
 }
@@ -187,7 +186,7 @@ async function submit(request, env) {
   const num = (v) => (typeof v === "number" && isFinite(v) ? v : 0);
   const hero = (v) => Math.max(0, Math.min(9, Math.floor(num(v))));
   const now = Date.now();
-  // celkové nejlepší výsledky + nejlepší za aktuální den / týden / měsíc / rok (jen když hra posílá aktuální období)
+  // celkové nejlepší výsledky + nejlepší za aktuální den / týden / měsíc (jen když hra posílá aktuální období)
   const entries = [["all", b]];
   const per = (b.periods && typeof b.periods === "object") ? b.periods : {};
   for (const p of PERIODS) {
@@ -236,7 +235,7 @@ async function submit(request, env) {
     "  uroven = MAX(best.uroven, excluded.uroven)," +
     "  updated = excluded.updated");
   await env.DB.batch(rows.map((r) => stmt.bind(r[0], uid, name, r[1], r[2], r[3], r[4], r[5], r[6], now)));
-  // občas uklidit stará období (dny starší než týden, týdny než 4 týdny, měsíce než 3 měsíce; roky zůstávají)
+  // občas uklidit stará období (dny starší než týden, týdny než 4 týdny, měsíce než 3 měsíce)
   if (Math.random() < 0.02) {
     await env.DB.prepare(
       "DELETE FROM best WHERE (period LIKE 'd%' AND period < ?1) OR (period LIKE 'w%' AND period < ?2)" +
