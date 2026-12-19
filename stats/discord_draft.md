@@ -19,6 +19,11 @@ Time itself breaks – fly too close to the Black Hole and you might meet… you
 • **A 5th hero: KAGE'THAL, the Void Ronin** – an alien samurai with lightning katana quickdraws.
 • **Game modes** – EASY, NORMAL, HARD and SILENT – in SILENT the stars go out until only glowing eyes remain.
 • **The Ancient Leviathan reborn** – a jet-black serpent-dragon with new COBRA and Scale Volley attacks.
+• **Daily, weekly, monthly and yearly leaderboards** – a fresh chance to take the top spot every day.
+• **A Discord button** right on the title screen, so new survivors find their way here.
 
 Found a bug? → <#1567718497579044894> · Got an idea? → <#1567718511344885800>
 See you next Friday, survivors! 🌌
+@🔔 Update Ping
+
+<!-- ✅ Posted to #🚀・updates on 19. 12. 2026 at 05:41 (Prague). The next draft will be Update #5. -->

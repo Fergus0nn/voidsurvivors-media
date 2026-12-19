@@ -7,7 +7,26 @@ Pravidla:
 - Nikdy nezmiňovat AI. Nepsat, že je hra zdarma.
 - Ping: `@🔔 Update Ping` (ne @everyone).
 
-## Unreleased (Update #4 – pátek 4. 12. 2026)
+## Unreleased (Update #5 – pátek 25. 12. 2026)
+Sem zapisovat všechny změny ve hře od 19. 12. ráno (anglicky, ve stejném stylu jako níže).
+
+Přenos z Update #4: v Discordu jsme je jen naznačili v sekci „🔜 Already in the works“ – až budou v novém demu, oznámit je pořádně (podrobné body viz Update #4 níže):
+- New hero KAGE'THAL, the Void Ronin (skeleton and animation, ninja flight, draws and sheathes the katana with his hands, natural arms).
+- Game modes EASY / NORMAL / HARD / SILENT.
+- The Ancient Leviathan reborn (new look, real skeleton, snake movement, COBRA and Scale Volley).
+- Leaderboards by period + the DISCORD button (body níže v této sekci).
+V Update #4 nezazněly vůbec (ověřit, jestli jsou v příštím demu, a případně oznámit): poutník se hýbe čistě (Fixes), Saturnovy prstence se točí plynule (Fixes).
+
+Pozn.: body níže (19. 12.) jsou zatím jen ve větvi `crazygames` repa hry (nesloučeno do `main`, takže ve Steam demu zatím nejsou). Tlačítko DISCORD se ve hře ukáže, až do ní doplníme odkaz-pozvánku.
+
+### 🌑 Gameplay
+- Leaderboards by period: switch between DAILY, WEEKLY, MONTHLY and YEARLY rankings for the longest time, most kills and highest level – every day is a fresh chance to take the top spot. Days reset at midnight UTC and weeks start on Monday; only NORMAL runs count, just like your all-time records.
+- New DISCORD button on the title screen – one click takes you to our community server.
+
+### 🐛 Fixes
+- The speed readout (km/s) no longer shows up on the leaderboard, settings and credits screens.
+
+## Update #4 – 19. 12. 2026 (v1.5.7) ✅ posted 19. 12. 05:41 – poslal Claude ručně přes vestavěný prohlížeč po Danielově „ano pošli“ (páteční úloha 18. 12. selhala); text = stats/discord_draft.md + v „Already in the works“ navíc žebříčky po obdobích a tlačítko Discord; ping @🔔 Update Ping. „Publikovat“ (rozeslání sledujícím) zatím nekliknuto – čeká na Daniela.
 Sem zapisovat všechny změny ve hře od 27. 11. večer (anglicky, ve stejném stylu jako níže).
 
 Pozn.: všechno z Update #4 výše je v demu v1.5.6 (3. 12. 2026 v 15:00, `Downloads\VOID_SURVIVORS_DEMO_v1.5.6.zip`) – i čas u černé díry, skok do budoucnosti a boss YOUR OTHER SELF se všemi vylepšeními. Předchozí demo v1.5.5 (29. 11. večer) mělo jen to, co přibylo do 29. 11. (včetně videa příchodu Seraphiela ve výběru hrdiny). Co přibude po 3. 12. 15:00, v demu ještě není – např. plynule zpomalený konec příchodu Seraphiela s jiskrami (5. 12.).
