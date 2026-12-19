@@ -19,7 +19,9 @@ Databázová tabulka se vytvoří sama při prvním dotazu.
 ## Co server umí
 
 - `GET /` – kontrola, že běží
-- `GET /top?limit=100` – nejlepší hráči: nejdelší čas, nejvíc zabití, nejvyšší úroveň (+ moje pořadí, když přijde token)
+- `GET /top?limit=100&period=d` – nejlepší hráči: nejdelší čas, nejvíc zabití, nejvyšší úroveň (+ moje pořadí, když přijde token).
+  Období `period`: `d` = dnešek, `w` = tento týden (od pondělí), `m` = tento měsíc, `y` = tento rok, `all` = celkově (výchozí).
+  Počítá se ve světovém čase UTC, staré dny/týdny/měsíce server sám občas smaže.
 - `POST /submit` – uložení nejlepších výsledků (hlavička `Authorization: Bearer <token CrazyGames>`)
 
 Volitelně jde v nastavení Workeru přidat proměnnou `GAME_ID` (ID hry na CrazyGames) – pak server
