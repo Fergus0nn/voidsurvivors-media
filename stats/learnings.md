@@ -538,6 +538,15 @@ Video files (v/): only FINAL published versions, named `v/YYYY-MM-DD_TYPE##_slug
 - Best-time (Sat 19 – Mon 21): unchanged – TikTok 10:00 peak (852 / 816 / 1089), 12:00 second on Sat/Sun (815 / 720), Mon 18:00 1096 ≈ 10:00; IG 10:00 peak every day (3409 / 2582 / 5528), 18:00 best evening hour; YT 16:00 peak every day (5880 / 5648 / 9351). Keep TT/IG 10:00 + 18:00, YT 10:00 + 16:00 for the next batch.
 - **Next batch (unchanged suggestion, Daniel's call):** start with an engine making-of (Void Ronin skeleton / katana draw) – it is both the strongest YT format (4 of 4 ≥ 943) and the test for the IG/YT format question; real gameplay as the 2nd reel of a day.
 
+### 2026-12-20 (daily run)
+- **No post since 12-16 → 4 empty days (12-17 … 12-20), nothing scheduled, 0 future days.** No ERROR; REEL 37 + REEL 41 PUBLISHED everywhere. No 12-19 log entry exists (that run left no commit). No hour/caption changes possible.
+- **A gap now costs practically everything, measured:** TikTok account views 493 (12-16, last post day) → **17 (12-17) → 3 (12-18)**; YouTube channel views 278 → **20 (12-17)**. Even the YT making-ofs that used to keep earning for days (REEL 36 +362 on day 4) add ~0 now (all YT Shorts ±5 in 2 days). So neither network keeps serving the back catalogue – every day without a new reel ≈ 0 views (n = 4 gaps: 11-16…18, 11-22, 12-17…20; the drop is faster now than in November, ~97 % in one day).
+- **YouTube final read of the last batch (first refresh since 12-17, all ≥ 4 days old):** REEL 41 "Easy, Normal, Hard or Silent? – 4 Game Modes" 180 (1 comment) · VOID FILES 186 · REEL 39 146 · REEL 37 84 · REEL 38 81 · REEL 40 73 → median ≈ 115 vs median ≈ 930 for the engine reels REEL 25–36 at the same age (n = 6 vs 12; 10 of 12 engine reels ≥ 465). This confirms the 12-17 verdict on YouTube with final numbers: the real-gameplay / hero-select / mystery batch is ~8× weaker on YT. Dates are still confounded (all weak reels came last), so the next batch should start with an engine making-of as the test (unchanged).
+- TikTok and Instagram: all last-batch reels are final (TT 227–752, IG 23–102 reach); nothing new beyond 12-18.
+- Followers: no change for the 12th day (TT 204, IG 5, YT 4; **+7 since 11-06**).
+- Best-time (Mon 21 – Wed 23): unchanged – TikTok 10:00 and 18:00 are the two daily peaks (Mon 1089 / 1096, Tue 1136 / 1119, Wed 1432 / 1386), 12:00 a close third; IG 10:00 peak every day (5528 / 4942 / 6506), 18:00 best evening hour; YT 16:00 peak every day (9351 / 10353 / 12033). Keep TT/IG 10:00 + 18:00, YT 10:00 + 16:00 for the next batch.
+- Christmas note (no data yet, only best-time audience curves which don't cover holidays): the week of 12-21 is the first holiday period for this account – compare its first reels against the 12-08…12-14 engine batch carefully, not against November.
+
 ## Discord – týdenní updaty
 - Každý pátek 18:00 (Praha) post do #🚀・updates (oznamovací kanál, publikovat), ping @🔔 Update Ping.
 - Zdroj: stats/changelog.md, sekce Unreleased. Každou změnu ve hře hned zapsat do changelogu.
