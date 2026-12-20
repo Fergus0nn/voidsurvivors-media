@@ -16,6 +16,11 @@ CrazyGames – do tabulky se tak dostanou jen přihlášení hráči a cizí jm�
 
 Databázová tabulka se vytvoří sama při prvním dotazu.
 
+**Nasazeno 20. 12. 2026:** `https://void-survivors-leaderboard.karlovsky-daniel4.workers.dev`
+(Cloudflare účet Daniela, databáze D1 `void-survivors-leaderboard`). Nasazený kód je v soukromé kopii
+`Fergus0nn/void-survivors-leaderboard` – každý push do její větve `main` se sám nasadí. Změny serveru
+proto dělat tam (a sem je pro přehled zkopírovat).
+
 ## Co server umí
 
 - `GET /` – kontrola, že běží
