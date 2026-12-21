@@ -547,6 +547,14 @@ Video files (v/): only FINAL published versions, named `v/YYYY-MM-DD_TYPE##_slug
 - Best-time (Mon 21 – Wed 23): unchanged – TikTok 10:00 and 18:00 are the two daily peaks (Mon 1089 / 1096, Tue 1136 / 1119, Wed 1432 / 1386), 12:00 a close third; IG 10:00 peak every day (5528 / 4942 / 6506), 18:00 best evening hour; YT 16:00 peak every day (9351 / 10353 / 12033). Keep TT/IG 10:00 + 18:00, YT 10:00 + 16:00 for the next batch.
 - Christmas note (no data yet, only best-time audience curves which don't cover holidays): the week of 12-21 is the first holiday period for this account – compare its first reels against the 12-08…12-14 engine batch carefully, not against November.
 
+### 2026-12-21 (daily run)
+- **5th empty day (12-17 … 12-21), nothing scheduled through 2027-01-05 → 0 future days.** No ERROR; REEL 37 + REEL 41 PUBLISHED everywhere. No hour/caption changes possible.
+- **TikTok account views hit 0 on 12-19** (493 → 17 → 3 → 0). YouTube stays at ~20/day (12-17 20, 12-18 21). Confirms the 12-20 note: without a new post the accounts earn practically nothing; the back catalogue does not carry them.
+- All per-post numbers are final: TT and IG unchanged vs 12-20; YT only ±0–6 per Short (REEL 31 +6, REEL 36 +5). Nothing new to learn about format/hook/hour from today's data – the open question (engine making-of vs real gameplay, confounded with date) can only be answered by the next batch.
+- Followers: no change for the 13th day (TT 204, IG 5, YT 4; **+7 since 11-06**).
+- Best-time (Tue 22 – Thu 24): unchanged – TikTok 10:00 then 18:00 (Tue 1136 / 1119, Wed 1432 / 1386, Thu 1471 / 1378); IG 10:00 peak, evening 18:00 (Tue) / 11–12:00 close second; YT 16:00 every day (Thu 10:00 second). Keep TT/IG 10:00 + 18:00, YT 10:00 + 16:00.
+- **Restart plan when new reels exist (unchanged):** 1st reel = engine making-of (e.g. Void Ronin skeleton / katana) in the YT 16:00 + TT/IG 18:00 slot; judge it after ≥ 48 h on IG and ≥ 4 days on YT. Expect the first 1–2 posts after a 5+-day gap to start lower than the 12-08…12-14 band (holiday week + cold account), so don't over-read them.
+
 ## Discord – týdenní updaty
 - Každý pátek 18:00 (Praha) post do #🚀・updates (oznamovací kanál, publikovat), ping @🔔 Update Ping.
 - Zdroj: stats/changelog.md, sekce Unreleased. Každou změnu ve hře hned zapsat do changelogu.

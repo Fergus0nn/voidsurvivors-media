@@ -1135,3 +1135,27 @@ Followers: TikTok 204 (12-19), Instagram 5 (12-19), YouTube 4 (12-20). **Total f
 Scheduled ahead: **nothing** (checked 12-17 → 2027-01-04, 0 posts on all networks).
 
 No changes made today (there is no future post to edit). **0 future days, 4 days already missed (12-17 … 12-20) → new reels needed NOW.**
+
+## 2026-12-21 (run 21:45 CET)
+Metricool timestamps are UTC → converted to CET. **No post went out today – nothing was scheduled** (5th empty day in a row: 12-17 … 12-21). No ERROR anywhere; the last posts (REEL 37, REEL 41 on 12-16) are PUBLISHED on all three networks.
+
+Numbers are lifetime totals at run time. Δ is vs the 12-20 log. Everything is final/stalled – only the rows that moved are listed in detail.
+
+| Network | Post | Style | Age | Views | Δ vs 12-20 | Likes | Comments | Shares | Saves | Reach | Avg watch | Skip rate | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| TikTok | REEL 41 / 37 / 40 / 38 | last batch | 5–6.5 days | 248 / 227 / 233 / 238 | 0 | 1 / 1 / 1 / 3 | 0 | 0 | 0 | 243 / 227 / 218 / 238 | 2 / 2 / 1 / 2 s | – | final |
+| TikTok | REEL 39 / VOID FILES #1 / REEL 36 / 35 | – | – | 752 / 727 / 698 / 658 | 0 | 2 / 2 / 2 / 2 | 0 | 0 | 0 | 722 / 693 / 682 / 646 | – | – | final |
+| TikTok | REEL 34 / 33 / 32 / 31 / 28 / 29 / 27 / 30 / 25 / 26 | – | – | 533 / 548 / 519 / 570 / 583 / 453 / 530 / 561 / 566 / 539 | 0 | 3 / 2 / 2 / 3 / 1 / 6 / 5 / 3 / 5 / 4 | 0 (REEL 25: 2) | 0 | 0 | – | – | – | final |
+| Instagram | REEL 41 / 37 / 40 / 38 / 39 / VOID FILES #1 | – | – | 110 / 46 / 44 / 26 / 80 / 40 | 0 | 0 / 1 / 1 / 1 / 1 / 3 | 0 | 0 | 0 | 102 / 43 / 40 / 23 / 77 / 32 | 2.7 / 2.3 / 2.4 / 3.2 / 1.5 / 8.5 s | 68.9 / 86.0 / 81.4 / 73.9 / 92.2 / 65.6 % | final |
+| Instagram | REEL 36 / 35 / 34 / 33 / 32 / 31 / 28 / 29 / 27 / 30 / 25 / 26 | – | – | 137 / 234 / 135 / 140 / 149 / 118 / 124 / 132 / 27 / 137 / 56 / 75 | 0 | – | 0 | 0 | 0 | 123 / 193 / 114 / 124 / 127 / 113 / 109 / 111 / 25 / 113 / 48 / 66 | – | – | final |
+| YouTube | REEL 41 Easy, Normal, Hard or Silent? – 4 Game Modes | real gameplay, Wed 16:07 | ~5.2 days | **183** | +3 | 1 | 0 | 0 | – | – | 3 s | – | likes 2 → 1, comment 1 → 0 (YouTube recount) |
+| YouTube | REEL 37 / 39 / VOID FILES #1 / REEL 38 / REEL 40 | – | 5.5–7.5 days | 84 / 146 / 189 / 81 / 70 | 0 / 0 / +3 / 0 / −3 | 0 / 1 / 0 / 0 / 0 | 0 | 0 | – | – | 2 / 3 / 2 / 2 / 2 s | – | stalled |
+| YouTube | REEL 27 / 29 / 32 / 25 / 36 / 31 / 33 / 34 / 28 / 26 / 35 / 24 / 30 | – | – | 1,146 / 1,030 / 994 / 949 / 943 / 932 / 812 / 509 / 469 / 274 / 203 / 194 / 110 | +3 / 0 / +2 / 0 / +5 / +6 / +1 / +2 / +4 / 0 / 0 / 0 / 0 | 5 / 2 / 3 / 2 / 2 / 3 / 2 / 3 / 1 / 1 / 2 / 0 / 0 | 2 / 0 / … | 0 (REEL 31: 1) | – | – | 7 / 7 / 9 / 6 / 6 / 4 / 2 / 3 / 4 / 3 / 2 / 3 / 3 s | – | finished |
+
+TikTok account daily views (TKEV12): 12-16 493 · 12-17 17 · 12-18 3 · **12-19 0** · 12-20+ not synced. YouTube channel daily views (YTEV02): 12-16 278 · 12-17 20 · **12-18 21** · 12-19+ not synced. Instagram reel views per day (IGEV23): 12-16 156 · 12-17+ not synced.
+
+Followers: TikTok 204 (12-20), Instagram 5 (12-20), YouTube 4 (12-21). **Total follower change since start: +7** (TT −2, IG +5, YT +4; since last log: 0).
+
+Scheduled ahead: **nothing** (checked 12-20 → 2027-01-05, 0 posts on all networks).
+
+No changes made today (there is no future post to edit). **0 future days, 5 days already missed (12-17 … 12-21) → new reels needed NOW.**
