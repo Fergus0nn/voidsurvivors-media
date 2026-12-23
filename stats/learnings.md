@@ -562,6 +562,13 @@ Video files (v/): only FINAL published versions, named `v/YYYY-MM-DD_TYPE##_slug
 - Best-time (Wed 23 + Thu 24): TikTok 10:00 1432 / 1471 peak, 18:00 1386 / 1378 second, 12:00 1359 / 1299 third – identical to previous weeks; Christmas Eve is not reflected in these curves. Keep TT/IG 10:00 + 18:00, YT 10:00 + 16:00.
 - Restart plan unchanged (see 12-21). Holiday note: posts around 12-24…12-26 will likely start lower; don't compare them with the 12-08…12-14 batch without that caveat.
 
+### 2026-12-23 (daily run)
+- **7th empty day (12-17 … 12-23), nothing scheduled through 2027-01-07 → 0 future days.** No ERROR; REEL 37 + REEL 41 PUBLISHED everywhere. No hour/caption changes possible.
+- Accounts stay at the floor: TikTok 1 view/day (12-20, 12-21), YouTube 10/day (12-20). Per-post numbers unchanged (YT ±0–3). Nothing new to learn – the open question (engine making-of vs real gameplay, confounded with date) needs the next batch.
+- Followers: no change for the 15th day (TT 204, IG 5, YT 4; **+7 since 11-06**).
+- Best-time (Thu 24 + Fri 25): TikTok 10:00 1471 / 1379 peak, 18:00 1378 / 1222 second, 12:00 1299 / 1251 third – same curves as every week (they don't model Christmas). Keep TT/IG 10:00 + 18:00, YT 10:00 + 16:00.
+- Restart plan unchanged (see 12-21); posts on 12-24…12-26 would start in a holiday week from a cold account – judge them separately.
+
 ## Discord – týdenní updaty
 - Každý pátek 18:00 (Praha) post do #🚀・updates (oznamovací kanál, publikovat), ping @🔔 Update Ping.
 - Zdroj: stats/changelog.md, sekce Unreleased. Každou změnu ve hře hned zapsat do changelogu.
