@@ -1210,3 +1210,20 @@ Followers: TikTok 204 (12-23), Instagram 5 (12-23), YouTube 4 (12-24). **Total f
 Scheduled ahead: **nothing** (checked 12-23 → 2027-01-08, 0 posts on all networks).
 
 No changes made today (there is no future post to edit). **0 future days, 8 days already missed (12-17 … 12-24) → new reels needed NOW.**
+
+## 2026-12-25 (run 21:45 CET)
+**No post went out today – nothing was scheduled** (9th empty day in a row: 12-17 … 12-25). No ERROR anywhere; the last posts (REEL 37, REEL 41 on 12-16) are PUBLISHED on all three networks.
+
+Per-post numbers are final and identical to the 12-24 log (YouTube per-video list re-pulled: REEL 27 1,147 · 29 1,031 · 32 995 · 25 950 · 36 948 · 31 932 · 33 813 · 34 509 · 28 469 · 26 274 · 35 206 · VOID FILES 191 · 41 184 · 39 149 · 37 86 · 38 81 · 40 71). TikTok/Instagram posts stalled since 12-18.
+
+| Network | Metric | 12-16 | 12-17 | 12-18 | 12-19 | 12-20 | 12-21 | 12-22 | 12-23 | 12-24 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| TikTok | account video views (TKEV12) | 493 | 17 | 3 | 0 | 1 | 1 | 0 | **0** | not synced |
+| YouTube | channel views (YTEV02) | 278 | 20 | 21 | 13 | 10 | 11 | **4** | not synced | – |
+| Instagram | reel views (IGEV23) | 156 | not synced | – | – | – | – | – | – | – |
+
+Followers: TikTok 204 (12-24), Instagram 5 (12-24), YouTube 4 (12-25). **Total follower change since start: +7** (TT −2, IG +5, YT +4; since last log: 0).
+
+Scheduled ahead: **nothing** (checked 12-16 → 2027-01-09, 0 posts on all networks).
+
+No changes made today (there is no future post to edit). **0 future days, 9 days already missed (12-17 … 12-25) → new reels needed NOW.**
