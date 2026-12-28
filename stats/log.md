@@ -1261,3 +1261,20 @@ Followers: TikTok **203** (12-26, −1), Instagram 5 (12-25), YouTube 4 (12-27).
 Scheduled ahead: **nothing** (checked 12-16 → 2027-01-11, 0 posts on all networks).
 
 No changes made today (there is no future post to edit). **0 future days, 11 days already missed (12-17 … 12-27) → new reels needed NOW.** Without new posts the account is decaying (TikTok 0 views/day, first follower loss since the pause).
+
+## 2026-12-28 (run 21:45 CET)
+**No post went out today – nothing was scheduled** (12th empty day in a row: 12-17 … 12-28). No ERROR anywhere; the last posts (REEL 37, REEL 41 on 12-16) are PUBLISHED on all three networks.
+
+Per-post numbers are final; YouTube per-video list re-pulled, ±0–3 vs 12-27 (top: EP 1 1,156 · REEL 27 1,150 · EP 2 1,127 · EP 3 1,101 · REEL 29 1,031 · REEL 32 995; all 49 videos together 16,982). TikTok/Instagram posts stalled since 12-18.
+
+| Network | Metric | 12-20 | 12-21 | 12-22 | 12-23 | 12-24 | 12-25 | 12-26 | 12-27 |
+|---|---|---|---|---|---|---|---|---|---|
+| TikTok | account video views (TKEV12) | 1 | 1 | 0 | 0 | 0 | **0** | not synced | – |
+| YouTube | channel views (YTEV02) | 10 | 11 | 4 | 4 | 3 | **1** | not synced | – |
+| Instagram | reel views (IGEV23) | – | – | – | – | – | – | – | 0 (12-28) |
+
+Followers: TikTok **202** (12-27, −1 vs 12-26, −2 vs 12-25), Instagram 5 (12-27), YouTube 4 (12-28). **Total follower change since start: +5** (TT −4, IG +5, YT +4; since last log: −1).
+
+Scheduled ahead: **nothing** (checked 12-27 → 2027-01-12, 0 posts on all networks).
+
+No changes made today (there is no future post to edit). **0 future days, 12 days already missed (12-17 … 12-28) → new reels needed NOW.** TikTok is now losing ~1 follower/day; YouTube fell to 1 view/day (lowest ever).
