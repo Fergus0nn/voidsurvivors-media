@@ -1,0 +1,366 @@
+{
+ "fps": 60,
+ "takes": {
+  "cut": {
+   "frames": "/root/build/rec/out_cut/f%08d.png",
+   "log": "/root/build/rec/out_cut/cut_log.jsonl",
+   "fov": 24.0
+  }
+ },
+ "segments": [
+  {
+   "name": "hook",
+   "take": "cut",
+   "by": "frame",
+   "dur": 2.0,
+   "map": [
+    [
+     0,
+     394
+    ],
+    [
+     0.45,
+     418
+    ],
+    [
+     2.0,
+     470
+    ]
+   ],
+   "fx": {
+    "counter": [
+     0.0,
+     2.0,
+     "kills",
+     "KILLS",
+     700
+    ],
+    "flash": [
+     [
+      0.45,
+      160
+     ]
+    ],
+    "punch": [
+     [
+      0.0,
+      0.05
+     ],
+     [
+      0.45,
+      0.07
+     ]
+    ],
+    "shake": [
+     [
+      0.45,
+      18
+     ]
+    ],
+    "aberr": [
+     [
+      0.45,
+      1.0,
+      10
+     ]
+    ]
+   }
+  },
+  {
+   "name": "rewind",
+   "take": "cut",
+   "by": "frame",
+   "dur": 0.25,
+   "map": [
+    [
+     0,
+     470
+    ],
+    [
+     0.25,
+     150
+    ]
+   ],
+   "fx": {
+    "rewind": true
+   }
+  },
+  {
+   "name": "setup",
+   "take": "cut",
+   "by": "frame",
+   "dur": 2.05,
+   "map": [
+    [
+     0,
+     120
+    ],
+    [
+     1.0,
+     169
+    ],
+    [
+     2.05,
+     196
+    ]
+   ],
+   "fx": {}
+  },
+  {
+   "name": "dash",
+   "take": "cut",
+   "by": "frame",
+   "dur": 2.1,
+   "map": [
+    [
+     0,
+     196
+    ],
+    [
+     2.1,
+     300
+    ]
+   ],
+   "fx": {}
+  },
+  {
+   "name": "wait",
+   "take": "cut",
+   "by": "frame",
+   "dur": 2.4,
+   "map": [
+    [
+     0,
+     300
+    ],
+    [
+     2.4,
+     417
+    ]
+   ],
+   "fx": {
+    "timer": [
+     0.0,
+     2.4,
+     "rleft",
+     "UNTIL THE RIFT OPENS",
+     540,
+     700
+    ]
+   }
+  },
+  {
+   "name": "rift",
+   "take": "cut",
+   "by": "frame",
+   "dur": 2.2,
+   "map": [
+    [
+     0,
+     417
+    ],
+    [
+     2.2,
+     560
+    ]
+   ],
+   "fx": {
+    "counter": [
+     0.0,
+     2.2,
+     "kills",
+     "KILLS",
+     700
+    ],
+    "flash": [
+     [
+      0.02,
+      170
+     ]
+    ],
+    "punch": [
+     [
+      0.02,
+      0.07
+     ]
+    ],
+    "shake": [
+     [
+      0.02,
+      18
+     ]
+    ],
+    "aberr": [
+     [
+      0.02,
+      0.6,
+      10
+     ]
+    ]
+   }
+  },
+  {
+   "name": "end",
+   "take": "cut",
+   "by": "frame",
+   "dur": 2.0,
+   "map": [
+    [
+     0,
+     600
+    ],
+    [
+     2.0,
+     720
+    ]
+   ],
+   "fx": {
+    "dim": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.4,
+      0.35
+     ]
+    ]
+   }
+  }
+ ],
+ "texts": [
+  {
+   "t0": 0.05,
+   "t1": 2.0,
+   "lines": [
+    [
+     "ONE CUT.",
+     "#ffffff",
+     120
+    ],
+    [
+     "14 SHADOWS.",
+     "#c07bff",
+     150
+    ]
+   ],
+   "y": 120
+  },
+  {
+   "t0": 2.3,
+   "t1": 4.3,
+   "lines": [
+    [
+     "WATCH",
+     "#ffffff",
+     100
+    ],
+    [
+     "THE DASH",
+     "#5ff2ff",
+     150
+    ]
+   ],
+   "y": 120
+  },
+  {
+   "t0": 4.35,
+   "t1": 6.4,
+   "lines": [
+    [
+     "VOID CUT",
+     "#ffffff",
+     100
+    ],
+    [
+     "1,020 KM/S",
+     "#5ff2ff",
+     150
+    ]
+   ],
+   "y": 120
+  },
+  {
+   "t0": 6.45,
+   "t1": 8.8,
+   "lines": [
+    [
+     "THEN NOTHING...",
+     "#ffffff",
+     100
+    ],
+    [
+     "WAIT FOR IT",
+     "#ffd23f",
+     150
+    ]
+   ],
+   "y": 120
+  },
+  {
+   "t0": 8.85,
+   "t1": 11.0,
+   "lines": [
+    [
+     "SPACE",
+     "#ffffff",
+     110
+    ],
+    [
+     "TEARS OPEN",
+     "#c07bff",
+     150
+    ]
+   ],
+   "y": 120
+  }
+ ],
+ "stamps": [],
+ "kai": {
+  "voice": "/root/build/r44/voice/voice.json",
+  "lines": [
+   [
+    0.15,
+    "One cut. Fourteen shadows.",
+    4
+   ],
+   [
+    2.4,
+    "Watch him closely.",
+    2
+   ],
+   [
+    4.4,
+    "A thousand kilometers per second.",
+    3
+   ],
+   [
+    6.5,
+    "Then nothing. For a moment.",
+    2
+   ],
+   [
+    8.9,
+    "And space tears open.",
+    4
+   ],
+   [
+    11.2,
+    "Fair or broken?",
+    1
+   ]
+  ]
+ },
+ "pill": "VOID CUT",
+ "endcard": {
+  "t0": 11.0,
+  "a": "FAIR",
+  "b": "BROKEN",
+  "q": "TOO STRONG?"
+ },
+ "grade": {
+  "black": 4,
+  "white": 200,
+  "sat": 1.15
+ }
+}
