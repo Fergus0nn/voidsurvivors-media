@@ -1,0 +1,32 @@
+{
+ "video": "/root/build/r43/reel43_noaudio.mp4",
+ "out": "/root/build/r43/reel43_final.mp4",
+ "work": "/root/build/r43/audio",
+ "sfx_dir": "/home/claude/voidsurvivors-game/assets/audio/sfx",
+ "music": "/home/claude/voidsurvivors-game/assets/audio/music/boss.ogg",
+ "music_start": 8.0,
+ "bed_lufs": -16,
+ "duck_db": 4,
+ "target": -14,
+ "fade_out": 1.0,
+ "music_dips": [[2.2, 2.45, -8, 0.05]],
+ "accents": [
+  [0.0, "boss_vypad", -9, 1.2],
+  [1.22, "meteor_dopad", -3, 1.4],
+  [1.25, "zraneni", -8, 0.6],
+  [2.2, "vakuum", -12, 0.4],
+  [2.5, "leviatan_rev", -6, 1.6],
+  [4.45, "boss_vypad", -6, 1.2],
+  [7.82, "meteor_dopad", -3, 1.4],
+  [7.85, "zraneni", -9, 0.6],
+  [7.95, "leviatan_rev", -7, 1.4],
+  [8.8, "boss_vypad", -7, 1.0],
+  [11.08, "meteor_dopad", -4, 1.4],
+  [11.6, "vypad_1", -10, 0.6]
+ ],
+ "seed": 43,
+ "voice": "/root/build/r43/voice/voice.json",
+ "voice_lufs": -15,
+ "voice_duck_db": 8,
+ "voice_duck_sfx_db": 4
+}

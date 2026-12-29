@@ -213,6 +213,14 @@ class Comp:
         W, H = self.W, self.H
         # ---- footage effects
         arr = np.asarray(img).astype(np.float32)
+        gr = self.sp.get("grade")         # optional footage grade: {"black": 8, "white": 150, "sat": 1.25}
+        if gr:
+            b0, w0 = gr.get("black", 0.0), gr.get("white", 255.0)
+            arr = (arr - b0) * (255.0 / max(w0 - b0, 1.0))
+            if gr.get("sat", 1.0) != 1.0:
+                lum0 = arr.mean(axis=2, keepdims=True)
+                arr = lum0 + (arr - lum0) * gr["sat"]
+            arr = np.clip(arr, 0, 255)
         wipe_y = None
         wp = fx.get("wipe")
         if wp and wp.get("t0", 0.0) <= u < wp["t1"]:
@@ -775,8 +783,9 @@ class Comp:
             pop = 1.0 + 0.35 * max(0.0, 1.0 - (u - rg[0]) / 0.25) + 0.04 * math.sin(u * 14.0)
             dl.ellipse([cx - rx * pop, cy - ry * pop, cx + rx * pop, cy + ry * pop], outline=c, width=9)
             dl.ellipse([cx - 9, cy - 9, cx + 9, cy + 9], fill=c)
-            if am.get("lab_ring"):
-                labels.append((cx, cy - ry * pop - 44, am["lab_ring"], c, a))
+            if am.get("lab_ring") and u <= am.get("lab_ring_t1", 1e9):
+                la = a * max(0.0, min(1.0, (am.get("lab_ring_t1", 1e9) - u) / 0.15))
+                labels.append((cx, cy - ry * pop - 44, am["lab_ring"], hexc(am.get("ring_col", col), int(255 * la)), la))
         ov.alpha_composite(glow(lay, 10, 1.7))
         ov.alpha_composite(lay)
         d = ImageDraw.Draw(ov)

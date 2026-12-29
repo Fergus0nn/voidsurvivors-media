@@ -1,0 +1,447 @@
+{
+ "fps": 60,
+ "takes": {
+  "cobra": {
+   "frames": "/root/build/rec/out_cobra/f%08d.png",
+   "log": "/root/build/rec/out_cobra/cobra_log.jsonl"
+  }
+ },
+ "segments": [
+  {
+   "name": "hook",
+   "take": "cobra",
+   "by": "frame",
+   "dur": 2.2,
+   "map": [
+    [
+     0,
+     470
+    ],
+    [
+     1.25,
+     579
+    ],
+    [
+     2.2,
+     640
+    ]
+   ],
+   "fx": {
+    "aim": {
+     "ring": [
+      0.0,
+      1.3
+     ],
+     "col": "#ff4fd8"
+    },
+    "tags": [
+     [
+      0.1,
+      1.2,
+      "hero",
+      "YOU",
+      "#5ff2ff"
+     ]
+    ],
+    "flash": [
+     [
+      1.25,
+      170
+     ]
+    ],
+    "punch": [
+     [
+      0.0,
+      0.05
+     ],
+     [
+      1.25,
+      0.08
+     ]
+    ],
+    "shake": [
+     [
+      1.25,
+      22
+     ]
+    ],
+    "aberr": [
+     [
+      1.25,
+      1.8,
+      12
+     ]
+    ]
+   }
+  },
+  {
+   "name": "rewind",
+   "take": "cobra",
+   "by": "frame",
+   "dur": 0.25,
+   "map": [
+    [
+     0,
+     640
+    ],
+    [
+     0.25,
+     290
+    ]
+   ],
+   "fx": {
+    "rewind": true
+   }
+  },
+  {
+   "name": "aim",
+   "take": "cobra",
+   "by": "frame",
+   "dur": 3.35,
+   "map": [
+    [
+     0,
+     290
+    ],
+    [
+     2.0,
+     354
+    ],
+    [
+     3.35,
+     420
+    ]
+   ],
+   "fx": {
+    "aim": {
+     "arrow": [
+      0.3,
+      2.1
+     ],
+     "lab_arrow": "IN 0.5 s",
+     "ring": [
+      2.0,
+      3.35
+     ],
+     "lab_ring": "BITES HERE",
+     "col": "#ff4fd8"
+    },
+    "tags": [
+     [
+      0.05,
+      3.35,
+      "hero",
+      "YOU",
+      "#5ff2ff"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "brake",
+   "take": "cobra",
+   "by": "frame",
+   "dur": 2.1,
+   "map": [
+    [
+     0,
+     420
+    ],
+    [
+     1.3,
+     514
+    ],
+    [
+     2.1,
+     579
+    ]
+   ],
+   "fx": {
+    "aim": {
+     "ring": [
+      0.0,
+      2.1
+     ],
+     "col": "#ff4fd8"
+    },
+    "tags": [
+     [
+      0.0,
+      1.9,
+      "hero",
+      "YOU",
+      "#5ff2ff"
+     ]
+    ],
+    "flash": [
+     [
+      2.05,
+      150
+     ]
+    ],
+    "punch": [
+     [
+      2.05,
+      0.06
+     ]
+    ],
+    "shake": [
+     [
+      2.05,
+      16
+     ]
+    ]
+   }
+  },
+  {
+   "name": "bite2",
+   "take": "cobra",
+   "by": "frame",
+   "dur": 3.9,
+   "map": [
+    [
+     0,
+     812
+    ],
+    [
+     0.9,
+     878
+    ],
+    [
+     2.6,
+     1037
+    ],
+    [
+     3.2,
+     1102
+    ],
+    [
+     3.9,
+     1150
+    ]
+   ],
+   "fx": {
+    "aim": {
+     "arrow": [
+      0.05,
+      0.95
+     ],
+     "lab_arrow": "IN 0.5 s",
+     "ring": [
+      0.9,
+      3.3
+     ],
+     "lab_ring": "BITES HERE",
+     "col": "#ff4fd8",
+     "lab_ring_t1": 2.0
+    },
+    "tags": [
+     [
+      0.0,
+      3.9,
+      "hero",
+      "YOU",
+      "#5ff2ff"
+     ]
+    ],
+    "flash": [
+     [
+      3.2,
+      110
+     ]
+    ],
+    "shake": [
+     [
+      3.2,
+      12
+     ]
+    ]
+   }
+  },
+  {
+   "name": "end",
+   "take": "cobra",
+   "by": "frame",
+   "dur": 2.0,
+   "map": [
+    [
+     0,
+     1150
+    ],
+    [
+     2.0,
+     1272
+    ]
+   ],
+   "fx": {
+    "dim": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.4,
+      0.35
+     ]
+    ]
+   }
+  }
+ ],
+ "texts": [
+  {
+   "t0": 0.05,
+   "t1": 2.2,
+   "lines": [
+    [
+     "NEVER STOP",
+     "#ffffff",
+     110
+    ],
+    [
+     "IN THE CIRCLE",
+     "#ff4fd8",
+     140
+    ]
+   ],
+   "y": 120
+  },
+  {
+   "t0": 2.5,
+   "t1": 4.4,
+   "lines": [
+    [
+     "IT DOESN'T AIM",
+     "#ffffff",
+     100
+    ],
+    [
+     "AT YOU",
+     "#ff4fd8",
+     150
+    ]
+   ],
+   "y": 120
+  },
+  {
+   "t0": 4.45,
+   "t1": 5.8,
+   "lines": [
+    [
+     "IT AIMS WHERE",
+     "#ffffff",
+     100
+    ],
+    [
+     "YOU'LL BE",
+     "#ff4fd8",
+     150
+    ]
+   ],
+   "y": 120
+  },
+  {
+   "t0": 5.85,
+   "t1": 7.9,
+   "lines": [
+    [
+     "HALF A SECOND",
+     "#ffffff",
+     100
+    ],
+    [
+     "AHEAD",
+     "#ffd23f",
+     160
+    ]
+   ],
+   "y": 120
+  },
+  {
+   "t0": 7.95,
+   "t1": 10.25,
+   "lines": [
+    [
+     "SO DON'T BRAKE.",
+     "#ffffff",
+     100
+    ],
+    [
+     "FLY THROUGH",
+     "#5ff2ff",
+     150
+    ]
+   ],
+   "y": 120
+  },
+  {
+   "t0": 10.3,
+   "t1": 11.8,
+   "lines": [
+    [
+     "IT BITES",
+     "#ffffff",
+     100
+    ],
+    [
+     "THIN AIR",
+     "#5ff2ff",
+     160
+    ]
+   ],
+   "y": 120
+  }
+ ],
+ "stamps": [],
+ "kai": {
+  "voice": "/root/build/r43/voice/voice.json",
+  "lines": [
+   [
+    0.15,
+    "Never stop inside this circle.",
+    4
+   ],
+   [
+    2.6,
+    "It doesn't bite where you are.",
+    2
+   ],
+   [
+    4.5,
+    "It bites where you'll be.",
+    3
+   ],
+   [
+    5.95,
+    "Half a second ahead.",
+    2
+   ],
+   [
+    8.0,
+    "So don't brake. Keep flying.",
+    4
+   ],
+   [
+    10.3,
+    "And it bites thin air.",
+    3
+   ],
+   [
+    12.0,
+    "Brake or boost?",
+    1
+   ]
+  ]
+ },
+ "pill": "HOW IT WORKS  #8",
+ "endcard": {
+  "t0": 11.8,
+  "a": "BRAKE",
+  "b": "BOOST",
+  "q": "YOUR MOVE?"
+ },
+ "grade": {
+  "black": 8,
+  "white": 140,
+  "sat": 1.3
+ }
+}

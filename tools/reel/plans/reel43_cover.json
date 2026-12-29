@@ -1,0 +1,8 @@
+{
+ "out": "v/2026-12-30_REEL43_it-bites-where-youll-be_cover.jpg",
+ "layout": "single",
+ "frames": [{"src": "/root/build/r43/clean_00.60.jpg", "t": 0.0, "focus": [540, 1000], "zoom": 1.08}],
+ "title": [["NEVER STOP", "#ffffff"], ["IN THE CIRCLE", "#ff4fd8"]],
+ "title_y": 880,
+ "tag": "VOID SURVIVORS"
+}
