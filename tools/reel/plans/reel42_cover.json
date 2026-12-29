@@ -1,0 +1,8 @@
+{
+ "out": "v/2026-12-29_REEL42_samurai-33-bones_cover.jpg",
+ "layout": "single",
+ "frames": [{"src": "/root/build/r42/clean_07.80.jpg", "t": 0.0, "focus": [540, 820], "zoom": 1.12}],
+ "title": [["THIS SAMURAI", "#ffffff"], ["HAS 33 BONES", "#c07bff"]],
+ "title_y": 1300,
+ "tag": "VOID SURVIVORS"
+}

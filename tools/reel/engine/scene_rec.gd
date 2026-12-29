@@ -74,7 +74,7 @@ func _process(dt: float) -> bool:
 				step = 1
 		1:
 			if clock > 0.8:
-				game.skin = int(p1) if mode == "hero" else (int(OS.get_environment("SKIN")) if OS.get_environment("SKIN") != "" else 1)
+				game.skin = int(p1) if (mode == "hero" or mode == "ronin") else (int(OS.get_environment("SKIN")) if OS.get_environment("SKIN") != "" else 1)
 				seed(777)
 				game.rng.seed = 777
 				game.start_game()
@@ -94,6 +94,13 @@ func _process(dt: float) -> bool:
 func setup() -> void:
 	game.gvel = Vector3.ZERO
 	game.sling = 0.0
+	if mode == "ronin":
+		var r0 := Vector3(-60, 0, 60)
+		game.player.position = r0
+		game.velocity = Vector3.ZERO
+		st["c0"] = r0
+		cam_zoom = st["zoom"]
+		cam_focus = r0 + Vector3(0, envf("FOCH", 2.6), 0)
 	if mode == "hero":
 		var c0 := Vector3(-60, 0, 60)
 		if OS.get_environment("C0") != "":
@@ -228,11 +235,16 @@ func drive(t: float) -> void:
 	elif mode == "white":
 		drive_white(t)
 	elif mode == "levi":
-		drive_levi(t)
+		if OS.get_environment("LPLAN") == "cobra":
+			drive_cobra(t)
+		else:
+			drive_levi(t)
 	elif mode == "hole":
 		drive_hole(t)
 	elif mode == "boss":
 		drive_boss(t)
+	elif mode == "ronin":
+		drive_ronin(t)
 	elif mode == "hero":
 		var c0: Vector3 = st["c0"]
 		if game.foes.size() < 10 and t > 0.6:
@@ -247,6 +259,126 @@ func drive(t: float) -> void:
 				(st["dash_done"] as Array).append(d)
 				game.try_dash()
 				st["dash_at"] = t
+
+## Void Ronin (Kage'thal): calm with the katana sheathed (X-ray anatomy), a ring of shadows -> the first quickdraw
+## in deep slow motion, real-speed slashing + one void-cut dash, nobody left -> he sheathes the katana (half speed).
+## env: RWAVE (s, wave), RSTOP (s, no more shadows), RSLOW (time scale of the first draw), RSLOWLEN (game s of it)
+func envf(k: String, d: float) -> float:
+	return float(OS.get_environment(k)) if OS.get_environment(k) != "" else d
+
+## Void Cut ("průsek prázdnotou"): a pack of shadows on a line, the ronin dashes through them in slow motion,
+## nothing happens for 0.35 s, then the rift opens along his path. Events: wave, cut, rift (+ kills per frame).
+func drive_cut(t: float) -> void:
+	game.hitstop_cd = 1.0
+	game.spawn_clock = 1.0e9
+	if game.barrier_node != null:
+		game.barrier_node.layers = 0
+	if game.range_ring != null:
+		game.range_ring.layers = 0
+	game.aim_mode = 0
+	game.mouse_aim = false
+	var p := flat(game.player.position)
+	if not st.has("wave") and game.foes.size() > 0:
+		for e in game.foes:
+			(e["node"] as Node3D).queue_free()
+		game.foes.clear()
+	var dd := OS.get_environment("CDIR").split(",") if OS.get_environment("CDIR") != "" else PackedStringArray(["1", "-0.25"])
+	var cdir := Vector3(float(dd[0]), 0, float(dd[1])).normalized()
+	var lat_v := Vector3(-cdir.z, 0, cdir.x)
+	if t > envf("CW", 2.0) and not st.has("wave"):
+		st["wave"] = t
+		st["cam_fix"] = p + cdir * envf("CFIX", 3.0)       # kamera drží celou dráhu průseku (smečka + hrdina)
+		var n := int(envf("CN", 12))
+		for i in n:
+			var along := envf("CA0", 1.6) + float(i) * envf("CSTEP", 0.42)
+			var lat := sin(float(i) * 2.399) * envf("CLAT", 1.1)
+			game.spawn_enemy("stin", p + cdir * along + lat_v * lat)
+	var tc := float(st["wave"]) + envf("CDELAY", 0.12) if st.has("wave") else 1.0e9
+	# žádné automatické tasení, dokud se trhlina nerozevře – smečku má rozseknout průsek, ne první sek
+	if not (st.has("rift") and t > float(st["rift"]) + 0.3):
+		game.shot_clock = maxf(float(game.shot_clock), 0.5)
+	var dir := Vector3.ZERO
+	if t > tc - 0.1 and t < tc + 0.25:
+		dir = cdir
+	game.test_input = dir
+	if t > tc and not st.has("cut"):
+		st["cut"] = t
+		st["cut_from"] = [p.x, p.z]
+		game.try_dash()
+	if st.has("cut") and not st.has("rift") and game.void_cuts.is_empty() and t > float(st["cut"]) + 0.3:
+		st["rift"] = t
+	var ts := 1.0
+	if st.has("wave") and t > tc - envf("CPRE", 0.06) and not (st.has("rift") and t > float(st["rift"]) + envf("CPOST", 0.5)):
+		ts = envf("CSLOW", 0.15)
+	Engine.time_scale = ts
+
+func drive_ronin(t: float) -> void:
+	if OS.get_environment("RPLAN") == "cut":
+		drive_cut(t)
+		return
+	var iai = game.iaido
+	game.hitstop_cd = 1.0
+	game.spawn_clock = 1.0e9          # jen naše stíny, žádné běžné nepřátele
+	# štít (bariéra z keep_calm) a kruh dosahu by zblízka zakryly postavu – ve vrstvách kamery je schováme
+	if game.barrier_node != null:
+		game.barrier_node.layers = 0
+	if game.range_ring != null:
+		game.range_ring.layers = 0
+	var p := flat(game.player.position)
+	# míření automaticky na nejbližšího (jako v nastavení hry) – jinak by mířil na kurzor myši v xvfb
+	game.aim_mode = 0
+	game.mouse_aim = false
+	# před vlnou žádní nepřátelé: hrdina by se k nim otočil zády ke kameře
+	if not st.has("wave") and game.foes.size() > 0:
+		for e in game.foes:
+			(e["node"] as Node3D).queue_free()
+		game.foes.clear()
+	if t > envf("RWAVE", 3.5) and not st.has("wave"):
+		st["wave"] = t
+		# první stín blíž a šikmo před hrdinou (vlevo dole): tasí k němu, takže je vidět levý bok s pochvou
+		var a0 := envf("RA0", 2.79)
+		game.spawn_enemy("stin", p + Vector3(cos(a0), 0, sin(a0)) * envf("RNEAR", 4.0))
+		for i in 6:
+			var aa := a0 + TAU * float(i + 1) / 7.0
+			game.spawn_enemy("stin", p + Vector3(cos(aa), 0, sin(aa)) * envf("RRING", 6.5))
+	if st.has("wave") and not st.has("stop") and t > float(st["wave"]) + 1.2 and game.foes.size() < 6:
+		var ab := randf() * TAU
+		game.spawn_enemy("stin", p + Vector3(cos(ab), 0, sin(ab)) * 8.5)
+	if t > envf("RSTOP", 8.0) and not st.has("stop"):
+		st["stop"] = t
+	var ts := 1.0
+	if iai != null:
+		if float(iai.draw_t) >= 0.0 and not st.has("draw1"):
+			st["draw1"] = t
+		# zpomalení začne kousek PŘED prvním tasením (stíny jsou hned na dosah, tasí se ~0.2 s po vlně)
+		var s0 := envf("RWAVE", 3.5) + envf("RPRE", -0.05)
+		if t >= s0 and t < s0 + envf("RSLOWLEN", 0.55):
+			ts = envf("RSLOW", 0.1)
+			if not st.has("slow_start"):
+				st["slow_start"] = t
+		elif st.has("slow_start") and not st.has("slow_end"):
+			st["slow_end"] = t
+		if int(iai.sword_state) == 2:
+			if not st.has("sheathe"):
+				st["sheathe"] = t
+			ts = envf("RSHEATHE", 0.5)
+		if st.has("sheathe") and int(iai.sword_state) == 0 and not st.has("sheathed"):
+			st["sheathed"] = t
+	Engine.time_scale = ts
+	var t_dash := (float(st["slow_end"]) + envf("RDASH", 1.4)) if st.has("slow_end") else 1.0e9
+	var dir := Vector3.ZERO
+	if t > t_dash - 0.15 and t < t_dash + 0.3:
+		var dd := OS.get_environment("RDIR").split(",") if OS.get_environment("RDIR") != "" else PackedStringArray(["1", "-0.35"])
+		dir = Vector3(float(dd[0]), 0, float(dd[1])).normalized()
+	# po boji se krátce pohne ke kameře (šikmo vlevo), ať zasouvání katany ukáže zepředu s pochvou na boku
+	if st.has("stop") and game.foes.size() == 0 and t > envf("RFACE", 10.4) and t < envf("RFACE", 10.4) + envf("RFACELEN", 0.25):
+		dir = Vector3(-0.8, 0, 1).normalized()
+		if not st.has("face"):
+			st["face"] = t
+	game.test_input = dir
+	if t > t_dash and not st.has("dash1"):
+		st["dash1"] = t
+		game.try_dash()
 
 ## Great Void: walk in from the edge, the eyes wake up and the light drops, then stand still while the shadows crawl out.
 func drive_void(t: float) -> void:
@@ -459,6 +591,92 @@ func force_levi_special(e, kind: String) -> void:
 		var tang := Vector3(-sin(float(e["orb"])), 0.0, cos(float(e["orb"])))
 		e["coil_s"] = 1.0 if (e["dir"] as Vector3).dot(tang) >= 0.0 else -1.0
 
+## Leviathan COBRA: bite 1 – the hero brakes when the circle appears (it aimed where he would be, so he stops inside it);
+## bite 2 – the hero keeps full speed and the jaws slam down right behind him. Events: bite1/ring1/hit1, bite2/ring2/hit2.
+func drive_cobra(t: float) -> void:
+	var c0: Vector3 = st["c0"]
+	if game.barrier_node != null:
+		game.barrier_node.layers = 0
+	game.aim_mode = 0
+	game.mouse_aim = false
+	if not st.has("spawned") and t > 0.3:
+		st["spawned"] = t
+		game.spawn_titan("levi", 1.0)
+		var e0 = find_levi()
+		if e0 != null:
+			e0["shark_t"] = 1e9
+	var p: Vector3 = flat(game.player.position)
+	var e = find_levi()
+	if e != null:
+		e["hp"] = maxf(float(e["hp"]), float(e["hp_max"]) * 0.8)
+		e["atk"] = maxf(float(e.get("atk", 0.0)), 50.0)      # žádné obyčejné výpady hlavou, jen kobra
+		var sh := String(e.get("shark", ""))
+		if sh == "":
+			e["shark_t"] = maxf(float(e.get("shark_t", 0.0)), 50.0)
+		var hd := flat((e["node"] as Node3D).position).distance_to(p)
+		var plan := [["bite1", envf("C1", 3.0)], ["bite2", -1.0]]
+		for i in 2:
+			var key: String = plan[i][0]
+			var at_t: float = plan[i][1]
+			if i == 1:
+				at_t = float(st["hit1"]) + envf("GAP2", 2.4) if st.has("hit1") else 1.0e9
+			# jen když hlava míří na hrdinu (kousne jen do výseče před sebou) a je na dosah
+			var aim_ok := true
+			if e.has("mhead"):
+				var mh: Vector2 = e["mhead"]
+				var hp0: Vector3 = flat((e["node"] as Node3D).position)
+				var tp := p + Vector3(game.velocity.x, 0, game.velocity.z) * 0.7 - hp0
+				aim_ok = absf(mh.angle_to(Vector2(tp.x, tp.z))) < envf("CAIM", 0.5)
+			if t >= at_t and not st.has(key) and sh == "" and hd < envf("CRANGE", 21.0) and hd > 8.0 and aim_ok:
+				st[key] = t
+				var bk := p - flat((e["node"] as Node3D).position)
+				st["cam_yaw"] = atan2(bk.x, bk.z)
+				force_levi_special(e, "cobra")
+				e["bite_n"] = 0
+				e["bite_set"] = false
+				e["bites"] = 1
+		var n := 2 if st.has("bite2") else 1
+		if st.has("bite%d" % n):
+			if bool(e.get("bite_set", false)) and not st.has("ring%d" % n):
+				st["ring%d" % n] = t
+				var ba: Vector3 = e["bite_at"]
+				st["at%d" % n] = [ba.x, ba.z]
+				st["pv%d" % n] = [p.x, p.z, game.velocity.x, game.velocity.z]
+			if sh == "recover" and String(st.get("prev_sh", "")) == "strike" and not st.has("hit%d" % n):
+				st["hit%d" % n] = t
+				var ba2: Vector3 = e["bite_at"]
+				st["miss%d" % n] = snappedf(flat(ba2).distance_to(p), 0.01)
+		st["prev_sh"] = sh
+	# hero: hovers while the Leviathan comes head-on; when it rears up he darts sideways at full speed.
+	# bite 1: he brakes as soon as the circle appears (it aimed half a second ahead, so he stops inside it);
+	# bite 2: he keeps going and the jaws land behind him. Engine slow-mo around both bites.
+	var d := Vector3.ZERO
+	for n2 in [1, 2]:
+		var kb := "bite%d" % n2
+		if st.has(kb) and not st.has("dir%d" % n2) and e != null:
+			var lv := p - flat((e["node"] as Node3D).position)
+			var sd := Vector3(-lv.z, 0, lv.x).normalized()
+			var cy := float(st.get("cam_yaw", 0.0))
+			if sd.dot(Vector3(cos(cy), 0, -sin(cy))) < 0.0:
+				sd = -sd
+			# šikmo pryč a do strany: hlava ho stihne sledovat (kouše jen do výseče ±0.6 rad před sebou)
+			var sk := envf("SIDEK", 0.6)
+			st["dir%d" % n2] = (sd * sk + lv.normalized() * (1.0 - sk)).normalized()
+	if st.has("dir1") and not st.has("ring1"):
+		d = st["dir1"]
+	if st.has("dir2") and not (st.has("hit2") and t > float(st["hit2"]) + 1.5):
+		d = st["dir2"]
+	var ts := 1.0
+	# waiting for the Leviathan to line up: fast-forward (these frames are never used in the reel)
+	var waiting := (t > 1.0 and not st.has("bite1")) or (st.has("hit1") and t > float(st["hit1"]) + 1.2 and not st.has("bite2"))
+	if waiting:
+		ts = envf("CFF", 3.0)
+	for n3 in [1, 2]:
+		if st.has("bite%d" % n3) and t >= float(st["bite%d" % n3]) + envf("SLOWPRE", 0.45) and not (st.has("hit%d" % n3) and t > float(st["hit%d" % n3]) + envf("SLOWPOST", 0.35)):
+			ts = envf("CSLOW", 0.3)
+	Engine.time_scale = ts
+	game.test_input = d.normalized() if d.length() > 0.01 else Vector3.ZERO
+
 func drive_levi(t: float) -> void:
 	var c0: Vector3 = st["c0"]
 	if not st.has("spawned") and t > 0.3:
@@ -583,9 +801,21 @@ func cam_update(dt: float) -> void:
 	var want_f := p
 	var want_z := 1.0
 	var b := {}
-	if mode == "hero":
+	if mode == "hero" or mode == "ronin":
 		want_f = p
 		want_z = st["zoom"]
+	if mode == "ronin":
+		# blízko při klidu a zpomaleném tasení, zeširoka při boji, zase blízko při zasouvání
+		if st.has("stop") and t >= float(st["stop"]) + envf("RZBACK", 2.0):
+			want_z = envf("ZOOM_S", 0.26)
+		elif st.has("slow_end") and t >= float(st["slow_end"]) + 0.2:
+			want_z = envf("ZOOM_W", 0.8)
+		else:
+			want_z = envf("ZOOM_C", 0.235)
+		# kamera míří na střed těla (ne na podlahu) – hrdina se vznáší, hlava je ~4 m nad zemí
+		want_f = p + Vector3(0, envf("FOCH", 2.6), 0)
+		if st.has("cam_fix") and not (st.has("rift") and t > float(st["rift"]) + envf("CFIXPOST", 0.8)):
+			want_f = (st["cam_fix"] as Vector3) + Vector3(0, envf("FOCH", 2.6), 0)
 	if mode == "nova":
 		want_f = p.lerp(flat(game.Z_NOVA), float(OS.get_environment("NFOC")) if OS.get_environment("NFOC") != "" else 0.55)
 		want_z = cam_zoom
@@ -621,7 +851,8 @@ func cam_update(dt: float) -> void:
 		want_f = p
 		if el != null:
 			var hp_: Vector3 = flat((el["node"] as Node3D).position)
-			want_f = p.lerp(hp_, 0.3 if p.distance_to(hp_) < 60.0 else 0.0)
+			want_f = p.lerp(hp_, envf("LLERP", 0.3) if p.distance_to(hp_) < 60.0 else 0.0)
+		want_f += Vector3(0, envf("LFOCH", 0.0), 0)
 		want_z = st.get("zoom_want", cam_zoom)
 	if mode == "hole":
 		var Hc: Vector3 = flat(game.Z_HOLE)
@@ -642,12 +873,20 @@ func cam_update(dt: float) -> void:
 		else:
 			want_f = p.lerp(H, 0.22 if t < 2.0 else 0.0)
 			want_z = 1.15
-	var s := clampf(dt * (5.0 if mode == "hero" or mode == "hole" else (9.0 if mode == "white" else 2.4)), 0.0, 1.0)
+	var s := clampf(dt * (5.0 if mode == "hero" or mode == "hole" or mode == "ronin" else (9.0 if mode == "white" else 2.4)), 0.0, 1.0)
 	cam_focus = cam_focus.lerp(want_f, s)
 	cam_zoom = lerpf(cam_zoom, want_z, clampf(dt * 1.8, 0.0, 1.0))
 	var cam: Camera3D = game.camera
-	cam.position = cam_focus + game.CAM_OFFSET * cam_zoom
-	cam.look_at(cam.position - game.CAM_OFFSET * cam_zoom, Vector3.UP)
+	var off: Vector3 = game.CAM_OFFSET
+	if mode == "levi" and st.has("cam_yaw"):
+		off = game.CAM_OFFSET.rotated(Vector3.UP, float(st["cam_yaw"]))
+	if mode == "ronin":
+		# portrét hrdiny: nižší úhel a užší objektiv (méně zkreslení zblízka); zoom = vzdálenost / |CAM_OFFSET|
+		var pit := deg_to_rad(envf("CAMP", 38.0))
+		off = Vector3(0, sin(pit), cos(pit)) * game.CAM_OFFSET.length()
+		cam.fov = envf("FOV", 20.0)
+	cam.position = cam_focus + off * cam_zoom
+	cam.look_at(cam.position - off * cam_zoom, Vector3.UP)
 	var pp := cam.unproject_position(p)
 	var rec := {"f": frame, "t": snappedf(t, 0.0001), "px": p.x, "pz": p.z, "hx": snappedf(pp.x, 0.1), "hy": snappedf(pp.y, 0.1),
 		"cfx": cam_focus.x, "cfz": cam_focus.z, "cz": cam_zoom, "gt": snappedf(game.t, 0.01), "warp": snappedf(game.hole_warp, 0.001),
@@ -779,6 +1018,35 @@ func cam_update(dt: float) -> void:
 				rec[k] = st[k]
 	if mode == "levi":
 		var el2 = find_levi()
+		if el2 != null and OS.get_environment("LPLAN") == "cobra":
+			rec["sh"] = String(el2.get("shark", ""))
+			rec["sst"] = snappedf(float(el2.get("st", 0.0)), 0.001)
+			var hn: Vector3 = (el2["node"] as Node3D).position
+			var hs := cam.unproject_position(hn)
+			rec["lhx"] = snappedf(hs.x, 0.1)
+			rec["lhy"] = snappedf(hs.y, 0.1)
+			rec["lhh"] = snappedf(hn.y, 0.01)
+			if el2.has("bite_at") and bool(el2.get("bite_set", false)):
+				var ba: Vector3 = el2["bite_at"]
+				var bs := cam.unproject_position(flat(ba))
+				var be := cam.unproject_position(flat(ba) + Vector3(6.0, 0, 0))
+				var bn := cam.unproject_position(flat(ba) + Vector3(0, 0, 6.0))
+				var bf := cam.unproject_position(flat(ba) + Vector3(0, 0, -6.0))
+				rec["ax"] = snappedf(bs.x, 0.1)
+				rec["ay"] = snappedf(bs.y, 0.1)
+				rec["arx"] = snappedf(be.x - bs.x, 0.1)
+				rec["ary"] = snappedf((bn.y - bf.y) * 0.5, 0.1)
+			var pv: Vector3 = flat(game.player.position)
+			var q := cam.unproject_position(pv + Vector3(game.velocity.x, 0, game.velocity.z) * 0.5)
+			rec["qx"] = snappedf(q.x, 0.1)
+			rec["qy"] = snappedf(q.y, 0.1)
+			var ph := cam.unproject_position(game.player.position + Vector3(0, 2.0, 0))
+			rec["hcx"] = snappedf(ph.x, 0.1)
+			rec["hcy"] = snappedf(ph.y, 0.1)
+			rec["spd"] = snappedf(Vector3(game.velocity.x, 0, game.velocity.z).length(), 0.01)
+			for k in ["spawned", "bite1", "ring1", "hit1", "miss1", "bite2", "ring2", "hit2", "miss2", "at1", "at2", "pv1", "pv2"]:
+				if st.has(k):
+					rec[k] = st[k]
 		if el2 != null:
 			var skel: Skeleton3D = el2["skel"]
 			var bl := []
@@ -843,6 +1111,51 @@ func cam_update(dt: float) -> void:
 		for k in ["leap", "boss_t", "dash1", "ph2", "ph3", "dash2", "kill", "dead"]:
 			if st.has(k):
 				rec[k] = st[k]
+	if mode == "ronin":
+		var iai = game.iaido
+		if iai != null and iai.skel != null:
+			var sk: Skeleton3D = iai.skel
+			var bl := []
+			for i in sk.get_bone_count():
+				var gp: Vector3 = (sk.global_transform * sk.get_bone_global_pose(i)).origin
+				var sp := cam.unproject_position(gp)
+				bl.append([snappedf(sp.x, 0.1), snappedf(sp.y, 0.1)])
+			rec["bones"] = bl
+			if not st.has("bpar_logged"):
+				st["bpar_logged"] = true
+				var par := []
+				var nm := []
+				for i in sk.get_bone_count():
+					par.append(sk.get_bone_parent(i))
+					nm.append(sk.get_bone_name(i))
+				rec["bpar"] = par
+				rec["bnames"] = nm
+			if iai.sword != null:
+				var swn: Node3D = iai.sword
+				var hp := cam.unproject_position(swn.global_transform * Vector3(0, 0.75, 0))
+				var gd := cam.unproject_position(swn.global_transform * Vector3(0, 0.35, 0))
+				var tp := cam.unproject_position(swn.global_transform * Vector3(0, -0.95, 0))
+				rec["sw"] = [snappedf(hp.x, 0.1), snappedf(hp.y, 0.1), snappedf(gd.x, 0.1), snappedf(gd.y, 0.1), snappedf(tp.x, 0.1), snappedf(tp.y, 0.1)]
+			rec["ss"] = int(iai.sword_state)
+			rec["drt"] = snappedf(float(iai.draw_t), 0.001)
+			rec["stk"] = snappedf(float(iai.strike_t), 0.001)
+		rec["kills"] = game.kills
+		rec["dash"] = snappedf(float(game.dash_t), 0.001)
+		for k in ["wave", "slow_start", "draw1", "slow_end", "dash1", "stop", "sheathe", "sheathed", "cut", "rift"]:
+			if st.has(k):
+				rec[k] = st[k]
+		if not game.void_cuts.is_empty():
+			var vc: Dictionary = game.void_cuts[0]
+			var va := cam.unproject_position(flat(vc["a"]) + Vector3(0, 1.0, 0))
+			var vb := cam.unproject_position(flat(vc["b"]) + Vector3(0, 1.0, 0))
+			rec["rax"] = snappedf(va.x, 0.1)
+			rec["ray"] = snappedf(va.y, 0.1)
+			rec["rbx"] = snappedf(vb.x, 0.1)
+			rec["rby"] = snappedf(vb.y, 0.1)
+			rec["rleft"] = snappedf(float(vc["t"]), 0.001)
+		var pc := cam.unproject_position(game.player.position + Vector3(0, 2.4, 0))
+		rec["pcx"] = snappedf(pc.x, 0.1)
+		rec["pcy"] = snappedf(pc.y, 0.1)
 	if mode == "hero":
 		rec["dash"] = snappedf(float(game.dash_t), 0.001)
 		if st.has("dash_at"):
@@ -851,10 +1164,16 @@ func cam_update(dt: float) -> void:
 	var end_t := 30.0
 	if mode == "hero":
 		end_t = p2 if p2 > 0.0 else 6.0
+	if mode == "ronin":
+		end_t = float(st["sheathed"]) + envf("RTAIL", 1.0) if st.has("sheathed") else 40.0
+		if OS.get_environment("RPLAN") == "cut":
+			end_t = float(st["rift"]) + envf("CTAIL", 2.5) if st.has("rift") else 30.0
 	if mode == "hole":
 		end_t = float(st["jump"]) + 3.0 if st.has("jump") else 40.0
 	if mode == "levi":
 		end_t = float(OS.get_environment("DUR")) if OS.get_environment("DUR") != "" else 18.0
+		if OS.get_environment("LPLAN") == "cobra":
+			end_t = float(st["hit2"]) + envf("TAIL2", 2.0) if st.has("hit2") else 40.0
 	if mode == "white":
 		end_t = float(st["launch2"]) + 2.8 if st.has("launch2") else 30.0
 	if mode == "mag":

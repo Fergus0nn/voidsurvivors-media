@@ -1,0 +1,504 @@
+{
+ "fps": 60,
+ "takes": {
+  "ronin": {
+   "frames": "/root/build/rec/out_ronin/f%08d.png",
+   "log": "/root/build/rec/out_ronin/ronin_log.jsonl",
+   "fov": 20.0
+  }
+ },
+ "segments": [
+  {
+   "name": "hook",
+   "take": "ronin",
+   "by": "frame",
+   "dur": 2.3,
+   "map": [
+    [
+     0,
+     318
+    ],
+    [
+     1.0,
+     392
+    ],
+    [
+     2.3,
+     440
+    ]
+   ],
+   "fx": {
+    "xray": {
+     "t0": 0.9,
+     "t1": 2.3,
+     "scan": [
+      0.9,
+      1.4
+     ],
+     "kind": "humanoid",
+     "count": [
+      1.3,
+      2.2
+     ],
+     "badge_xy": [
+      880,
+      640
+     ],
+     "badge_size": 170
+    },
+    "punch": [
+     [
+      0.0,
+      0.05
+     ]
+    ]
+   }
+  },
+  {
+   "name": "count",
+   "take": "ronin",
+   "by": "frame",
+   "dur": 4.0,
+   "map": [
+    [
+     0,
+     60
+    ],
+    [
+     4.0,
+     272
+    ]
+   ],
+   "fx": {
+    "xray": {
+     "t0": 0.0,
+     "t1": 4.0,
+     "kind": "humanoid",
+     "count": [
+      -1.0,
+      -0.99
+     ],
+     "badge_xy": [
+      880,
+      640
+     ],
+     "badge_size": 170,
+     "hl": [
+      [
+       0.45,
+       0.9,
+       "spine"
+      ],
+      [
+       0.9,
+       1.35,
+       "arms"
+      ],
+      [
+       1.35,
+       1.8,
+       "legs"
+      ],
+      [
+       1.8,
+       2.4,
+       "cloak"
+      ],
+      [
+       2.4,
+       4.0,
+       "saya"
+      ]
+     ]
+    },
+    "callouts": [
+     [
+      0.45,
+      0.95,
+      "b17",
+      "SPINE 6",
+      "#8fe9ff",
+      "l",
+      760
+     ],
+     [
+      0.9,
+      1.4,
+      "b30",
+      "ARMS 10",
+      "#8fe9ff",
+      "l",
+      980
+     ],
+     [
+      1.35,
+      1.85,
+      "b13",
+      "LEGS 6",
+      "#8fe9ff",
+      "l",
+      1300
+     ],
+     [
+      1.8,
+      2.45,
+      "b4",
+      "CLOAK 10",
+      "#8fe9ff",
+      "r",
+      1240
+     ],
+     [
+      2.4,
+      4.0,
+      "b15",
+      "SCABBARD 1",
+      "#ffd23f",
+      "r",
+      1000
+     ]
+    ]
+   }
+  },
+  {
+   "name": "draw",
+   "take": "ronin",
+   "by": "frame",
+   "dur": 1.8,
+   "map": [
+    [
+     0,
+     282
+    ],
+    [
+     1.8,
+     392
+    ]
+   ],
+   "fx": {
+    "xray": {
+     "t0": 0.0,
+     "t1": 1.8,
+     "kind": "humanoid",
+     "amt": 0.6,
+     "hl": "arms"
+    },
+    "callouts": [
+     [
+      0.25,
+      1.75,
+      "b32",
+      "RIGHT HAND",
+      "#8fe9ff",
+      "l",
+      1250
+     ]
+    ]
+   }
+  },
+  {
+   "name": "rewind",
+   "take": "ronin",
+   "by": "frame",
+   "dur": 0.25,
+   "map": [
+    [
+     0,
+     392
+    ],
+    [
+     0.25,
+     282
+    ]
+   ],
+   "fx": {
+    "rewind": true
+   }
+  },
+  {
+   "name": "draw2",
+   "take": "ronin",
+   "by": "frame",
+   "dur": 1.95,
+   "map": [
+    [
+     0,
+     282
+    ],
+    [
+     1.95,
+     392
+    ]
+   ],
+   "fx": {
+    "xray": {
+     "t0": 0.0,
+     "t1": 1.95,
+     "kind": "humanoid",
+     "amt": 0.6,
+     "hl": "saya"
+    },
+    "callouts": [
+     [
+      0.2,
+      1.9,
+      "b25",
+      "LEFT HAND",
+      "#ffd23f",
+      "r",
+      1250
+     ]
+    ]
+   }
+  },
+  {
+   "name": "real",
+   "take": "ronin",
+   "by": "frame",
+   "dur": 3.0,
+   "map": [
+    [
+     0,
+     596
+    ],
+    [
+     3.0,
+     776
+    ]
+   ],
+   "fx": {
+    "punch": [
+     [
+      1.08,
+      0.06
+     ]
+    ],
+    "shake": [
+     [
+      1.08,
+      10
+     ]
+    ]
+   }
+  },
+  {
+   "name": "sheathe",
+   "take": "ronin",
+   "by": "frame",
+   "dur": 2.5,
+   "map": [
+    [
+     0,
+     1080
+    ],
+    [
+     2.5,
+     1230
+    ]
+   ],
+   "fx": {}
+  },
+  {
+   "name": "end",
+   "take": "ronin",
+   "by": "frame",
+   "dur": 1.8,
+   "map": [
+    [
+     0,
+     1230
+    ],
+    [
+     1.8,
+     1286
+    ]
+   ],
+   "fx": {
+    "dim": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.4,
+      0.35
+     ]
+    ]
+   }
+  }
+ ],
+ "texts": [
+  {
+   "t0": 0.05,
+   "t1": 2.3,
+   "lines": [
+    [
+     "THIS SAMURAI",
+     "#ffffff",
+     100
+    ],
+    [
+     "HAS 33 BONES",
+     "#c07bff",
+     150
+    ]
+   ],
+   "y": 120
+  },
+  {
+   "t0": 2.35,
+   "t1": 4.6,
+   "lines": [
+    [
+     "SPINE, ARMS,",
+     "#ffffff",
+     100
+    ],
+    [
+     "LEGS, CLOAK",
+     "#8fe9ff",
+     140
+    ]
+   ],
+   "y": 120
+  },
+  {
+   "t0": 4.65,
+   "t1": 6.3,
+   "lines": [
+    [
+     "EVEN THE",
+     "#ffffff",
+     100
+    ],
+    [
+     "SCABBARD",
+     "#ffd23f",
+     150
+    ]
+   ],
+   "y": 120
+  },
+  {
+   "t0": 6.35,
+   "t1": 8.1,
+   "lines": [
+    [
+     "RIGHT HAND",
+     "#ffffff",
+     100
+    ],
+    [
+     "GRABS THE HILT",
+     "#8fe9ff",
+     130
+    ]
+   ],
+   "y": 120
+  },
+  {
+   "t0": 8.4,
+   "t1": 10.3,
+   "lines": [
+    [
+     "LEFT HAND PULLS",
+     "#ffffff",
+     96
+    ],
+    [
+     "THE SCABBARD BACK",
+     "#ffd23f",
+     118
+    ]
+   ],
+   "y": 120
+  },
+  {
+   "t0": 10.35,
+   "t1": 13.3,
+   "lines": [
+    [
+     "AT FULL SPEED",
+     "#ffffff",
+     100
+    ],
+    [
+     "YOU'D MISS IT",
+     "#ff6b6b",
+     140
+    ]
+   ],
+   "y": 120
+  },
+  {
+   "t0": 13.35,
+   "t1": 15.8,
+   "lines": [
+    [
+     "AND BACK IN.",
+     "#ffffff",
+     100
+    ],
+    [
+     "EVERY TIME.",
+     "#c07bff",
+     140
+    ]
+   ],
+   "y": 120
+  }
+ ],
+ "stamps": [],
+ "kai": {
+  "voice": "/root/build/r42/voice/voice.json",
+  "lines": [
+   [
+    0.25,
+    "My new hero has thirty-three bones.",
+    4
+   ],
+   [
+    2.75,
+    "Spine, arms, legs, cloak...",
+    2
+   ],
+   [
+    4.7,
+    "Even his scabbard has one.",
+    3
+   ],
+   [
+    6.6,
+    "Right hand grabs the hilt.",
+    2
+   ],
+   [
+    8.45,
+    "Left hand yanks the scabbard back.",
+    2
+   ],
+   [
+    10.6,
+    "At full speed? You'd miss it.",
+    4
+   ],
+   [
+    13.6,
+    "Then it goes back. Every time.",
+    3
+   ],
+   [
+    15.95,
+    "Katana or scythe?",
+    1
+   ]
+  ]
+ },
+ "pill": "HOW IT'S MADE",
+ "endcard": {
+  "t0": 15.8,
+  "a": "KATANA",
+  "b": "SCYTHE",
+  "q": "BEST BLADE?"
+ }
+}

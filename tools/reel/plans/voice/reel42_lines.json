@@ -1,0 +1,38 @@
+{
+ "voice": "am_michael",
+ "speed": 1.08,
+ "lines": [
+  [
+   0.25,
+   "My new hero has thirty-three bones."
+  ],
+  [
+   2.75,
+   "Spine, arms, legs, cloak..."
+  ],
+  [
+   4.7,
+   "Even his scabbard has one."
+  ],
+  [
+   6.6,
+   "Right hand grabs the hilt."
+  ],
+  [
+   8.45,
+   "Left hand yanks the scabbard back."
+  ],
+  [
+   10.6,
+   "At full speed? You'd miss it."
+  ],
+  [
+   13.6,
+   "Then it goes back. Every time."
+  ],
+  [
+   15.95,
+   "Katana or scythe?"
+  ]
+ ]
+}

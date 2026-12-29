@@ -90,6 +90,14 @@ class Take:
             if "snoutx" in r and "skullx" in r:  # skull centre for callouts
                 r["skcx"] = r["snoutx"] * 0.6 + r["skullx"] * 0.4
                 r["skcy"] = r["snouty"] * 0.6 + r["skully"] * 0.4
+        bp = next((r for r in self.log if "bpar" in r), None)     # humanoid skeleton (ronin mode): parents + names
+        if bp:
+            for r in self.log:
+                r.setdefault("bpar", bp["bpar"])
+                r.setdefault("bnames", bp["bnames"])
+            for r in self.log:                                   # sword: hilt / guard / tip -> swh / swg / swt
+                if "sw" in r:
+                    r["swhx"], r["swhy"], r["swgx"], r["swgy"], r["swtx"], r["swty"] = r["sw"]
         self.ts = [r["t"] for r in self.log]
         self.fs = [r["f"] for r in self.log]
         self.C = C
@@ -285,6 +293,9 @@ class Comp:
         pa = fx.get("path")
         if pa and pa[0] <= u <= pa[1]:
             self.draw_path(ov, take, cam, g, pa, u)
+        am = fx.get("aim")                # boss aim: arrow hero -> predicted point (qx/qy), danger circle (ax/ay/arx/ary)
+        if am:
+            self.draw_aim(ov, r, am, u)
         mk = fx.get("markers")            # [u0, u1, prefix, count, color, label, max_dist]
         if mk and mk[0] <= u <= mk[1]:
             self.draw_markers(ov, r, mk, u)
@@ -372,6 +383,9 @@ class Comp:
         for co in fx.get("callouts", []):
             if co[0] <= u <= co[1]:
                 self.draw_callout(ui, r, co, u - co[0], min(1.0, (co[1] - u) / 0.2))
+        tm = fx.get("timer")              # [u0, u1, key, label, x, y]: live decimal countdown from the log (e.g. rleft)
+        if tm and tm[0] <= u <= tm[1]:
+            self.draw_timer(ui, r, tm, min(1.0, (u - tm[0]) / 0.2, (tm[1] - u) / 0.2))
         for tg in fx.get("tags", []):
             if tg[0] <= u <= tg[1]:
                 self.draw_tag(ui, r, tg[2], tg[3], tg[4] if len(tg) > 4 else "#ffffff", min(1.0, (u - tg[0]) / 0.2, (tg[1] - u) / 0.2))
@@ -430,11 +444,101 @@ class Comp:
             out += st[600 - off:600 - off + self.H] * (0.75 + 0.25 * math.sin(T * (2.1 + i)))
         return out
 
+    BONE_GROUPS = {"spine": ("Hips", "Spine", "Neck", "Head"), "arms": ("Shoulder", "Arm", "Hand"),
+                   "legs": ("UpLeg", "Leg", "Foot"), "cloak": ("Cloak", "Cape"), "saya": ("Saya",)}
+
+    def bone_group(self, name):
+        for g in ("cloak", "saya", "legs", "arms", "spine"):
+            if any(k in name for k in self.BONE_GROUPS[g]):
+                if g == "arms" and "Leg" in name:
+                    continue
+                return g
+        return "spine"
+
+    def draw_humanoid(self, ov, r, xr, u, a, ycut=None):
+        """X-ray of a rigged hero (scene_rec.gd ronin mode): bones as joints + links to their parents, the head,
+        the katana (hilt / guard / tip) and an optional count-up in breadth-first order from the hips.
+        xr: kind "humanoid", count [u0, u1], hl [[u0, u1, group]...] (spine/arms/legs/cloak/saya/sword), sword true/false"""
+        bones, par, names = r["bones"], r["bpar"], r["bnames"]
+        n = len(bones)
+        order, seen = [], set()
+        roots = [i for i in range(n) if par[i] < 0]
+        q = list(roots)
+        while q:
+            i = q.pop(0)
+            if i in seen:
+                continue
+            seen.add(i)
+            order.append(i)
+            q += [j for j in range(n) if par[j] == i]
+        n_show = n
+        if xr.get("count"):
+            c0, c1 = xr["count"]
+            n_show = int(max(0.0, min(1.0, (u - c0) / (c1 - c0))) * n + 0.0001)
+        shown = set(order[:n_show])
+        hl = xr.get("hl", "")
+        if isinstance(hl, list):
+            hl = next((h[2] for h in hl if h[0] <= u <= h[1]), "")
+        lay = Image.new("RGBA", ov.size, (0, 0, 0, 0))
+        d = ImageDraw.Draw(lay)
+        col = (215, 245, 255, int(255 * a))
+        hot = hexc(xr.get("hot", "#ffd23f"), int(255 * a))
+        sc = xr.get("scale", 1.0)
+        ok = lambda b: -400 < b[0] < self.W + 400 and -400 < b[1] < self.H + 400
+        grp = [self.bone_group(nm) for nm in names]
+        for i in range(n):                     # links
+            p = par[i]
+            if p < 0 or i not in shown or p not in shown or not (ok(bones[i]) and ok(bones[p])):
+                continue
+            c = hot if grp[i] == hl else col
+            d.line([tuple(bones[p]), tuple(bones[i])], fill=c, width=int((9 if grp[i] == hl else 6) * sc))
+        if "Head" in names and names.index("Head") in shown:      # skull
+            hi = names.index("Head")
+            ni = names.index("Neck") if "Neck" in names else par[hi]
+            hx, hy = bones[hi]
+            L = math.hypot(hx - bones[ni][0], hy - bones[ni][1])
+            rr = max(14.0 * sc, L * 0.9)
+            c = hot if hl == "spine" else col
+            d.ellipse([hx - rr, hy - rr * 1.15, hx + rr, hy + rr * 0.85], fill=(170, 230, 255, int(40 * a)), outline=c, width=int(6 * sc))
+        if xr.get("sword", True) and "swgx" in r and r.get("ss", 0) != 0 and (not xr.get("count") or n_show >= n):
+            c = hot if hl in ("sword", "") else col
+            d.line([(r["swhx"], r["swhy"]), (r["swgx"], r["swgy"])], fill=c, width=int(9 * sc))
+            d.line([(r["swgx"], r["swgy"]), (r["swtx"], r["swty"])], fill=c, width=int(6 * sc))
+            gx, gy = r["swgx"], r["swgy"]
+            d.ellipse([gx - 9 * sc, gy - 9 * sc, gx + 9 * sc, gy + 9 * sc], outline=c, width=int(4 * sc))
+        newest = order[n_show - 1] if 0 < n_show <= n else -1
+        for i in range(n):                     # joints
+            if i not in shown or not ok(bones[i]):
+                continue
+            x, y = bones[i]
+            rr = (11 if grp[i] in ("spine", "saya") else 8) * sc
+            c = hot if (grp[i] == hl or i == newest and u < (xr.get("count") or [0, -1])[1] + 0.05) else col
+            d.ellipse([x - rr, y - rr, x + rr, y + rr], fill=(8, 18, 30, int(215 * a)), outline=c, width=int(4 * sc))
+        if ycut is not None:
+            cut = Image.new("L", ov.size, 0)
+            ImageDraw.Draw(cut).rectangle([0, 0, self.W, ycut], fill=255)
+            lay.putalpha(ImageChops.multiply(lay.getchannel("A"), cut))
+        ov.alpha_composite(glow(lay, 10, 1.8))
+        ov.alpha_composite(lay)
+        cn = xr.get("count")
+        if cn and cn[0] <= u and n_show > 0:
+            bx = xr.get("badge_xy")
+            dd = ImageDraw.Draw(ov)
+            if bx:
+                dd.text((bx[0], bx[1]), str(n_show), font=font(CHAKRA, xr.get("badge_size", 150)), fill=hot, anchor="mm",
+                        stroke_width=8, stroke_fill=(0, 0, 0, int(255 * a)))
+            elif newest >= 0 and ok(bones[newest]):
+                x, y = bones[newest]
+                dd.text((x + 24, y - 30), str(n_show), font=font(CHAKRA, 54), fill=hot, anchor="lm", stroke_width=5,
+                        stroke_fill=(0, 0, 0, int(255 * a)))
+
     def draw_skeleton(self, ov, r, xr, u, a, ycut=None):
         """X-ray skeleton from logged bone screen positions: skull outline, jaw, spine with vertebrae (+ optional count-up)."""
         bones = r.get("bones")
         if not bones:
             return
+        if xr.get("kind") == "humanoid" and "bpar" in r:
+            return self.draw_humanoid(ov, r, xr, u, a, ycut)
         lay = Image.new("RGBA", ov.size, (0, 0, 0, 0))
         d = ImageDraw.Draw(lay)
         col = (215, 245, 255, int(255 * a))
@@ -633,6 +737,54 @@ class Comp:
                 f = font(MONO, 26)
                 d.text((x, y - sz - 22), lab, font=f, fill=c, anchor="mm", stroke_width=3, stroke_fill=(0, 0, 0, int(255 * a)))
 
+    def draw_aim(self, ov, r, am, u):
+        """Where a boss aims (scene_rec.gd levi mode, LPLAN=cobra): a dashed arrow from the hero's ground point (hx/hy)
+        to the point he will reach in 0.5 s (qx/qy) with a ghost ring + label, and the danger circle (ax/ay, radii arx/ary).
+        am: {"arrow": [u0, u1], "ring": [u0, u1], "lab_arrow": "...", "lab_ring": "...", "col": "#ff4fd8"}"""
+        col = am.get("col", "#ff4fd8")
+        lay = Image.new("RGBA", ov.size, (0, 0, 0, 0))
+        dl = ImageDraw.Draw(lay)
+        labels = []
+        ar = am.get("arrow")
+        if ar and ar[0] <= u <= ar[1] and "qx" in r:
+            a = max(0.0, min(1.0, (u - ar[0]) / 0.2, (ar[1] - u) / 0.2))
+            c = hexc(col, int(255 * a))
+            x0, y0, x1, y1 = r["hx"], r["hy"], r["qx"], r["qy"]
+            L = math.hypot(x1 - x0, y1 - y0)
+            grow = ease_out((u - ar[0]) / 0.35)
+            x1, y1 = x0 + (x1 - x0) * grow, y0 + (y1 - y0) * grow
+            L *= grow
+            if L > 30:
+                ux, uy = (x1 - x0) / L, (y1 - y0) / L
+                px, py = -uy, ux
+                n = int((L - 30) // 28) + 1
+                for i in range(n):
+                    s0, s1 = i * 28.0, min(L - 30, i * 28.0 + 16.0)
+                    if s1 > s0:
+                        dl.line([(x0 + ux * s0, y0 + uy * s0), (x0 + ux * s1, y0 + uy * s1)], fill=c, width=8)
+                dl.polygon([(x1, y1), (x1 - ux * 38 + px * 20, y1 - uy * 38 + py * 20), (x1 - ux * 38 - px * 20, y1 - uy * 38 - py * 20)], fill=c)
+            if grow > 0.95:
+                dl.ellipse([x1 - 30, y1 - 21, x1 + 30, y1 + 21], outline=c, width=6)
+            if am.get("lab_arrow"):
+                labels.append((x1, y1 - 62, am["lab_arrow"], c, a))
+        rg = am.get("ring")
+        if rg and rg[0] <= u <= rg[1] and "ax" in r:
+            a = max(0.0, min(1.0, (u - rg[0]) / 0.15, (rg[1] - u) / 0.2))
+            c = hexc(am.get("ring_col", col), int(255 * a))
+            cx, cy, rx, ry = r["ax"], r["ay"], abs(r.get("arx", 60.0)), abs(r.get("ary", 40.0))
+            pop = 1.0 + 0.35 * max(0.0, 1.0 - (u - rg[0]) / 0.25) + 0.04 * math.sin(u * 14.0)
+            dl.ellipse([cx - rx * pop, cy - ry * pop, cx + rx * pop, cy + ry * pop], outline=c, width=9)
+            dl.ellipse([cx - 9, cy - 9, cx + 9, cy + 9], fill=c)
+            if am.get("lab_ring"):
+                labels.append((cx, cy - ry * pop - 44, am["lab_ring"], c, a))
+        ov.alpha_composite(glow(lay, 10, 1.7))
+        ov.alpha_composite(lay)
+        d = ImageDraw.Draw(ov)
+        f = font(SYNC, 34)
+        for x, y, txt, c, a in labels:
+            x = min(max(x, 40 + d.textlength(txt, font=f) / 2), self.W - 40 - d.textlength(txt, font=f) / 2)
+            d.text((x, y), txt, font=f, fill=c, anchor="mm", stroke_width=6, stroke_fill=(0, 0, 0, int(255 * a)))
+
     def draw_typed(self, ui, tx, el, rem):
         """Typewriter title: characters appear one by one with a blinking block cursor."""
         d = ImageDraw.Draw(ui)
@@ -806,6 +958,21 @@ class Comp:
         col = (255, 90, 110, int(255 * a)) if drop else (255, 255, 255, int(255 * a))
         stroke_text(d, (cx - 70, y), str(v), font(CHAKRA, 130), col, 6)
         d.text((cx + 40, y), label, font=font(SYNC, 30), fill=(220, 210, 255, int(240 * a)), anchor="lm")
+
+    def draw_timer(self, ui, r, tm, a):
+        """Decimal countdown read from the log (seconds left), e.g. the void cut's 0.35 s before the rift opens."""
+        key, label = tm[2], tm[3]
+        x, y = (tm[4], tm[5]) if len(tm) > 5 else (self.W / 2, 640)
+        v = max(0.0, float(r.get(key, 0.0)))
+        d = ImageDraw.Draw(ui)
+        hot = v < 0.08
+        col = (255, 90, 110, int(255 * a)) if hot else (255, 255, 255, int(255 * a))
+        d.rounded_rectangle([x - 230, y - 80, x + 230, y + 80], 30, fill=(10, 6, 24, int(205 * a)),
+                            outline=(255, 90, 110, int(255 * a)) if hot else (190, 170, 255, int(255 * a)), width=4)
+        stroke_text(d, (x - 40, y + 4), f"{v:.2f}", font(CHAKRA, 120), col, 6)
+        d.text((x + 115, y - 22), "s", font=font(CHAKRA, 60), fill=col, anchor="mm")
+        d.text((x, y + 108), label, font=font(SYNC, 28), fill=(220, 210, 255, int(240 * a)), anchor="mm",
+               stroke_width=4, stroke_fill=(0, 0, 0, int(255 * a)))
 
     def draw_speedgauge(self, ui, r, a, T, vmax):
         """Speed dial in km/s (HUD units: 1 game unit/s = 30 km/s), with the multiple of normal flight speed."""
