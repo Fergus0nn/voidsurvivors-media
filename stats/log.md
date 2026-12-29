@@ -1278,3 +1278,27 @@ Followers: TikTok **202** (12-27, −1 vs 12-26, −2 vs 12-25), Instagram 5 (12
 Scheduled ahead: **nothing** (checked 12-27 → 2027-01-12, 0 posts on all networks).
 
 No changes made today (there is no future post to edit). **0 future days, 12 days already missed (12-17 … 12-28) → new reels needed NOW.** TikTok is now losing ~1 follower/day; YouTube fell to 1 view/day (lowest ever).
+
+## 2026-12-29 (run 21:45 CET)
+**Restart after 12 empty days (12-17 … 12-28): REEL 42 "This Samurai Has 33 Bones" (HOW IT'S MADE, Void Ronin) went out today 18:00 on all three networks – all PUBLISHED, no ERROR** (TT 492240535 [link](https://www.tiktok.com/@void.survivors/video/7724773552712322337), IG 492240260 [link](https://www.instagram.com/reel/DhilTgWBFLB/), YT 492240312 [link](https://www.youtube.com/shorts/qfCq6Is7MdQ)). Live ~3.7 h at run time → **not in Metricool analytics yet** (TT/IG/YT per-post lists still end at 12-16).
+
+Per-post numbers of the older posts are final, unchanged vs 12-28 (TT REEL 39 752 · VOID FILES 727 · REEL 36 698 · 35 658; IG best REEL 35 193 reach; YT REEL 27 1,150 · 29 1,031 · 32 995 · 25 952 · 36 950).
+
+| Network | Metric | 12-23 | 12-24 | 12-25 | 12-26 | 12-27 | 12-28 | 12-29 |
+|---|---|---|---|---|---|---|---|---|
+| TikTok | account video views (TKEV12) | 0 | 0 | 0 | **0** | not synced | – | – |
+| YouTube | channel views (YTEV02) | 4 | 3 | 1 | **4** | not synced | – | – |
+| Instagram | reel views (IGEV23) | – | – | – | – | – | – | 0 (partial) |
+| TikTok | followers (TKEV07) | – | 204 | 204 | 203 | 202 | 202 | not synced |
+
+| Post (today) | Network | Status | Views | Likes | Comments | Note |
+|---|---|---|---|---|---|---|
+| REEL 42 Samurai 33 Bones | TikTok | PUBLISHED 18:00 | not synced | – | – | cover 500 ms |
+| REEL 42 Samurai 33 Bones | Instagram | PUBLISHED 18:00 | not synced | – | – | custom cover |
+| REEL 42 Samurai 33 Bones | YouTube | PUBLISHED 18:00 | not synced | – | – | no thumbnail |
+
+Followers: TikTok 202 (12-28), Instagram 5, YouTube 4. **Total follower change since start: +5** (TT −4, IG +5, YT +4; since last log: 0).
+
+Scheduled ahead (checked 12-29 → 2027-01-12): Wed 12-30 10:00 REEL 43 "It Bites Where You'll Be" (TT 492298323 / IG 492298291 / YT 492298338) and REEL 44 "One Cut. 14 Shadows." (YT 492327735 16:00, TT 492327698 + IG 492327668 18:00). All autoPublish = true, covers as set. Nothing from Thu 12-31.
+
+No changes made: hours already match Metricool best-time for Wed 30 (TT 10:00 1,432 / 18:00 1,386; IG 10:00 6,506 / 18:00 4,869; YT 16:00 12,033 peak) and captions/titles follow the rules (A-vs-B endings "Brake or boost?" / "Fair or broken?", keyword YT titles, no banned line, no AI/free/play/Steam claims). **Only 1 future day left (12-30) → new reels needed from Thu 12-31.**

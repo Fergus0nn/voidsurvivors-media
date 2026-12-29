@@ -600,6 +600,12 @@ Video files (v/): only FINAL published versions, named `v/YYYY-MM-DD_TYPE##_slug
 - Best-time (Tue 29 + Wed 30): TikTok 10:00 1,136 / 1,432 and 18:00 1,119 / 1,386 peaks, 12:00 third – unchanged. Keep TT/IG 10:00 + 18:00, YT 10:00 + 16:00. Wed 30 is the strongest weekday of the week ahead → good restart day.
 - Restart plan unchanged (see 12-21).
 
+### 2026-12-29 (daily run)
+- **Posting restarted after 12 empty days:** REEL 42 "This Samurai Has 33 Bones" (engine making-of, Void Ronin) PUBLISHED today 18:00 on TT/IG/YT, no ERROR; REEL 43 + 44 scheduled for Wed 12-30 (10:00 / YT 16:00 + TT/IG 18:00). **Nothing from Thu 12-31 → only 1 future day left, new reels needed.**
+- No new performance data: REEL 42 is ~3.7 h old and not synced on any network; all older posts are final. This is the planned test from 12-17/12-21 (engine making-of first after the gap): judge it at ≥ 48 h on TT/IG and ≥ 4 days on YT, against the engine batch (YT making-ofs 950–1,150; IG ~110–190 reach; TT ~500–700) – with the caveat of a cold account after 12 days at 0 views and the holiday week, so a weaker start would not by itself disprove the format.
+- Followers unchanged since the last log (TT 202, IG 5, YT 4; **+5 since 11-06**); the TikTok decline (−2 during the gap) stopped at 202 on 12-27/28.
+- Best-time (Wed 30): TikTok 10:00 1,432 and 18:00 1,386 = the two peaks (12:00 1,359 third); IG 10:00 6,506 peak, 18:00 4,869 best evening hour; YT 16:00 12,033 peak. The scheduled hours match exactly → **no hour or caption changes.**
+
 ## Discord – týdenní updaty
 - Každý pátek 18:00 (Praha) post do #🚀・updates (oznamovací kanál, publikovat), ping @🔔 Update Ping.
 - Zdroj: stats/changelog.md, sekce Unreleased. Každou změnu ve hře hned zapsat do changelogu.
