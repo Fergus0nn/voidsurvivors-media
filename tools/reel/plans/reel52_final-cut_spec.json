@@ -1,0 +1,377 @@
+{
+ "fps": 60,
+ "takes": {
+  "fin": {
+   "frames": "/root/build/rec/out_final/f%08d.png",
+   "log": "/root/build/rec/out_final/final_log.jsonl"
+  }
+ },
+ "segments": [
+  {
+   "name": "hook",
+   "take": "fin",
+   "by": "frame",
+   "dur": 2.3,
+   "map": [
+    [
+     0,
+     405
+    ],
+    [
+     2.3,
+     500
+    ]
+   ],
+   "fx": {
+    "flash": [
+     [
+      1.52,
+      90
+     ]
+    ],
+    "punch": [
+     [
+      0.0,
+      0.05
+     ],
+     [
+      0.19,
+      0.08
+     ]
+    ],
+    "shake": [
+     [
+      0.2,
+      20
+     ],
+     [
+      1.52,
+      10
+     ]
+    ],
+    "aberr": [
+     [
+      0.19,
+      0.8,
+      12
+     ]
+    ]
+   }
+  },
+  {
+   "name": "rewind",
+   "take": "fin",
+   "by": "frame",
+   "dur": 0.25,
+   "map": [
+    [
+     0,
+     500
+    ],
+    [
+     0.25,
+     140
+    ]
+   ],
+   "fx": {
+    "rewind": true
+   }
+  },
+  {
+   "name": "breath",
+   "take": "fin",
+   "by": "frame",
+   "dur": 1.95,
+   "map": [
+    [
+     0,
+     140
+    ],
+    [
+     1.95,
+     246
+    ]
+   ],
+   "fx": {
+    "tags": [
+     [
+      0.1,
+      1.95,
+      "hero",
+      "KAGE'THAL",
+      "#c07bff"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "cut",
+   "take": "fin",
+   "by": "frame",
+   "dur": 2.1,
+   "map": [
+    [
+     0,
+     246
+    ],
+    [
+     2.1,
+     330
+    ]
+   ],
+   "fx": {
+    "tags": [
+     [
+      0.0,
+      2.1,
+      "hero",
+      "KAGE'THAL",
+      "#c07bff"
+     ]
+    ],
+    "punch": [
+     [
+      0.0,
+      0.05
+     ]
+    ]
+   }
+  },
+  {
+   "name": "wait",
+   "take": "fin",
+   "by": "frame",
+   "dur": 2.2,
+   "map": [
+    [
+     0,
+     330
+    ],
+    [
+     2.2,
+     412
+    ]
+   ],
+   "fx": {
+    "timer": [
+     0.0,
+     2.2,
+     "rleft",
+     "UNTIL THE RIFT OPENS",
+     540,
+     640
+    ]
+   }
+  },
+  {
+   "name": "death",
+   "take": "fin",
+   "by": "frame",
+   "dur": 2.5,
+   "map": [
+    [
+     0,
+     412
+    ],
+    [
+     2.5,
+     560
+    ]
+   ],
+   "fx": {
+    "flash": [
+     [
+      0.93,
+      100
+     ]
+    ],
+    "punch": [
+     [
+      0.03,
+      0.08
+     ]
+    ],
+    "shake": [
+     [
+      0.04,
+      20
+     ],
+     [
+      0.93,
+      12
+     ]
+    ],
+    "aberr": [
+     [
+      0.03,
+      0.7,
+      12
+     ]
+    ]
+   }
+  },
+  {
+   "name": "end",
+   "take": "fin",
+   "by": "frame",
+   "dur": 2.1,
+   "map": [
+    [
+     0,
+     600
+    ],
+    [
+     2.1,
+     744
+    ]
+   ],
+   "fx": {
+    "dim": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.4,
+      0.35
+     ]
+    ]
+   }
+  }
+ ],
+ "texts": [
+  {
+   "t0": 0.05,
+   "t1": 2.3,
+   "lines": [
+    [
+     "ONE CUT",
+     "#ffffff",
+     120
+    ],
+    [
+     "KILLED THE LEVIATHAN",
+     "#c07bff",
+     110
+    ]
+   ],
+   "y": 120
+  },
+  {
+   "t0": 2.55,
+   "t1": 4.45,
+   "lines": [
+    [
+     "IT STOPS",
+     "#ffffff",
+     104
+    ],
+    [
+     "TO BREATHE FIRE",
+     "#ff9a3c",
+     128
+    ]
+   ],
+   "y": 120
+  },
+  {
+   "t0": 4.5,
+   "t1": 6.55,
+   "lines": [
+    [
+     "HE CUTS STRAIGHT",
+     "#ffffff",
+     100
+    ],
+    [
+     "THROUGH ITS NECK",
+     "#c07bff",
+     124
+    ]
+   ],
+   "y": 120
+  },
+  {
+   "t0": 6.6,
+   "t1": 8.75,
+   "lines": [
+    [
+     "NOTHING HAPPENS...",
+     "#ffffff",
+     100
+    ],
+    [
+     "FOR A MOMENT",
+     "#5ff2ff",
+     130
+    ]
+   ],
+   "y": 120
+  },
+  {
+   "t0": 8.8,
+   "t1": 11.25,
+   "lines": [
+    [
+     "THEN THE WHOLE BOSS",
+     "#ffffff",
+     96
+    ],
+    [
+     "FALLS APART",
+     "#ffd23f",
+     150
+    ]
+   ],
+   "y": 120
+  }
+ ],
+ "stamps": [],
+ "kai": {
+  "voice": "/root/build/r52/voice/voice.json",
+  "lines": [
+   [
+    0.15,
+    "One cut killed the Leviathan.",
+    4
+   ],
+   [
+    2.5,
+    "It stops to breathe fire.",
+    2
+   ],
+   [
+    4.5,
+    "He cuts straight through its neck.",
+    3
+   ],
+   [
+    6.6,
+    "Nothing happens... for a moment.",
+    2
+   ],
+   [
+    8.8,
+    "Then the whole boss falls apart.",
+    4
+   ],
+   [
+    11.3,
+    "Who should he cut next?",
+    1
+   ]
+  ]
+ },
+ "pill": "KAGE'THAL",
+ "endcard": {
+  "t0": 11.3,
+  "a": "THE MANTA",
+  "b": "HIMSELF",
+  "q": "WHO'S NEXT?"
+ },
+ "grade": {
+  "black": 8,
+  "white": 140,
+  "sat": 1.3
+ }
+}

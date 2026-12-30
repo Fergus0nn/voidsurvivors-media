@@ -1,0 +1,33 @@
+{
+ "video": "/root/build/r52/reel52_noaudio.mp4",
+ "out": "/root/build/r52/reel52_final.mp4",
+ "work": "/root/build/r52/audio",
+ "sfx_dir": "/home/claude/voidsurvivors-game/assets/audio/sfx",
+ "music": "/home/claude/voidsurvivors-game/assets/audio/music/boss.ogg",
+ "music_start": 36.0,
+ "bed_lufs": -16,
+ "duck_db": 4,
+ "target": -14,
+ "fade_out": 1.0,
+ "music_dips": [[2.3, 2.6, -8, 0.05], [6.6, 8.75, -6, 0.3]],
+ "accents": [
+  [0.17, "boss_smrt", -3, 2.0],
+  [0.2, "zasah_3", -6, 0.5],
+  [1.5, "lod_vybuch", -9, 1.2],
+  [2.3, "vakuum", -12, 0.3],
+  [2.6, "leviatan_rev", -6, 1.8],
+  [4.5, "sek_1", -3, 0.8],
+  [4.55, "mec_2", -8, 0.6],
+  [6.7, "prazdnota_septani", -9, 2.0],
+  [8.82, "boss_smrt", -2, 2.0],
+  [8.84, "zasah_3", -6, 0.5],
+  [9.73, "lod_vybuch", -8, 1.4],
+  [10.2, "loot", -10, 1.2],
+  [11.3, "vypad_1", -11, 0.6]
+ ],
+ "seed": 52,
+ "voice": "/root/build/r52/voice/voice.json",
+ "voice_lufs": -15,
+ "voice_duck_db": 8,
+ "voice_duck_sfx_db": 4
+}
