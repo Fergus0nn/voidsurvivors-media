@@ -1,0 +1,233 @@
+{
+ "fps": 30,
+ "takes": {
+  "bh": {
+   "frames": "/root/build/rec/out_bhq/f%08d.png",
+   "log": "/root/build/rec/out_bhq/bhq_log.jsonl"
+  }
+ },
+ "segments": [
+  {
+   "name": "all",
+   "take": "bh",
+   "by": "frame",
+   "dur": 16.95,
+   "map": [
+    [
+     0,
+     37
+    ],
+    [
+     16.95,
+     546
+    ]
+   ],
+   "fx": {
+    "punch": [
+     [
+      0.5,
+      0.04
+     ],
+     [
+      2.0,
+      0.03
+     ],
+     [
+      4.8,
+      0.03
+     ],
+     [
+      7.199999999999999,
+      0.03
+     ],
+     [
+      9.799999999999999,
+      0.03
+     ],
+     [
+      10.5,
+      0.03
+     ],
+     [
+      11.2,
+      0.03
+     ]
+    ]
+   }
+  }
+ ],
+ "texts": [
+  {
+   "t0": 0.05,
+   "t1": 1.7,
+   "lines": [
+    [
+     "THIS BLACK HOLE",
+     "#ffffff",
+     100
+    ],
+    [
+     "IS A LIE",
+     "#ffd23f",
+     160
+    ]
+   ],
+   "y": 120
+  },
+  {
+   "t0": 1.75,
+   "t1": 3.6,
+   "lines": [
+    [
+     "IT'S JUST",
+     "#ffffff",
+     104
+    ],
+    [
+     "3 FLAT SQUARES",
+     "#5ff2ff",
+     130
+    ]
+   ],
+   "y": 120
+  },
+  {
+   "t0": 3.7,
+   "t1": 5.5,
+   "lines": [
+    [
+     "SQUARE 1",
+     "#5ff2ff",
+     120
+    ],
+    [
+     "BENDS THE STARS",
+     "#ffffff",
+     116
+    ]
+   ],
+   "y": 120
+  },
+  {
+   "t0": 5.6,
+   "t1": 7.9,
+   "lines": [
+    [
+     "SQUARE 2",
+     "#b8b8d0",
+     120
+    ],
+    [
+     "THE SHADOW",
+     "#ffffff",
+     130
+    ]
+   ],
+   "y": 120
+  },
+  {
+   "t0": 8.0,
+   "t1": 10.5,
+   "lines": [
+    [
+     "SQUARE 3",
+     "#ffb347",
+     120
+    ],
+    [
+     "THE GLOWING DISK",
+     "#ffffff",
+     116
+    ]
+   ],
+   "y": 120
+  },
+  {
+   "t0": 10.6,
+   "t1": 12.8,
+   "lines": [
+    [
+     "STACK THEM UP...",
+     "#ffffff",
+     116
+    ]
+   ],
+   "y": 120
+  },
+  {
+   "t0": 12.9,
+   "t1": 15.6,
+   "lines": [
+    [
+     "...AND THEY ALWAYS",
+     "#ffffff",
+     100
+    ],
+    [
+     "FACE YOU",
+     "#5ff2ff",
+     160
+    ]
+   ],
+   "y": 120
+  }
+ ],
+ "stamps": [],
+ "kai": {
+  "voice": "/root/build/r51/voice/voice.json",
+  "lines": [
+   [
+    0.15,
+    "This black hole is a lie.",
+    4
+   ],
+   [
+    1.75,
+    "It's just three flat squares.",
+    2
+   ],
+   [
+    3.7,
+    "Square one bends the stars.",
+    3
+   ],
+   [
+    5.6,
+    "Square two is the shadow.",
+    2
+   ],
+   [
+    8.0,
+    "Square three is the glowing disk.",
+    3
+   ],
+   [
+    10.6,
+    "Stack them up...",
+    2
+   ],
+   [
+    12.9,
+    "...and they always turn to face you.",
+    4
+   ],
+   [
+    15.7,
+    "Did it fool you?",
+    1
+   ]
+  ]
+ },
+ "pill": "HOW IT'S MADE",
+ "endcard": {
+  "t0": 15.7,
+  "a": "FOOLED ME",
+  "b": "NOT ME",
+  "q": "DID IT FOOL YOU?"
+ },
+ "grade": {
+  "black": 14,
+  "white": 150,
+  "sat": 1.25
+ }
+}

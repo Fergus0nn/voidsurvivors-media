@@ -58,7 +58,7 @@ func keep_calm() -> void:
 	game.next_boss_t = 1.0e9
 	game.hp = game.max_hp
 	game.barrier = 1.0e9
-	if game.ev_name != "" and mode != "storm":
+	if game.ev_name != "" and mode != "storm" and OS.get_environment("RPLAN") != "gold":
 		game.end_event(true)
 
 func flat(v: Vector3) -> Vector3:
@@ -440,7 +440,64 @@ func drive_horde(t: float) -> void:
 			ts = envf("HSLOW", 0.25)
 	Engine.time_scale = ts
 
+## GOLD RUSH: the golden horde event (14 golden ghosts that flee) with Kage'thal: he chases the nearest ghost and
+## Void-Cuts toward it when it is within GDASH m (dash ready); the first cuts run in slow motion.
+## Events: gold (event start), cut1..cutN, all (every ghost caught).
+func drive_gold(t: float) -> void:
+	game.hitstop_cd = 1.0
+	game.spawn_clock = 1.0e9
+	if game.barrier_node != null:
+		game.barrier_node.layers = 0
+	if game.range_ring != null:
+		game.range_ring.layers = 0
+	game.aim_mode = 0
+	game.mouse_aim = false
+	var p := flat(game.player.position)
+	if not st.has("gold") and game.foes.size() > 0:
+		for e in game.foes:
+			(e["node"] as Node3D).queue_free()
+		game.foes.clear()
+	if t > envf("GW", 0.8) and not st.has("gold"):
+		st["gold"] = t
+		game.start_event("zlato")
+	var d := Vector3.ZERO
+	var best := 1.0e9
+	var tgt := Vector3.ZERO
+	var tv := Vector3.ZERO
+	for e2 in game.foes:
+		if String(e2.get("kind", "")) != "zlato":
+			continue
+		var q := flat((e2["node"] as Node3D).position)
+		var dd := q.distance_to(p)
+		if dd < best:
+			best = dd
+			tgt = q
+			tv = e2.get("vel", Vector3.ZERO)
+	st["gnear"] = best
+	if best < 1.0e8 and t > envf("GGO", 1.2):
+		var lead := tgt + Vector3(tv.x, 0, tv.z) * clampf(best / 30.0, 0.0, 0.6)
+		d = (lead - p).normalized()
+		var nc := int(st.get("ncut", 0))
+		if best < envf("GDASH", 9.0) and float(game.dash_cd) <= 0.0 and float(game.dash_t) < 0.0 and t > float(st.get("lastcut", -9.0)) + 0.6:
+			nc += 1
+			st["ncut"] = nc
+			st["cut%d" % nc] = t
+			st["lastcut"] = t
+			game.test_input = d
+			game.try_dash()
+	if st.has("gold") and not st.has("all") and game.ev_name == "" and t > float(st["gold"]) + 2.0:
+		st["all"] = t
+	game.test_input = d
+	var ts := 1.0
+	for k in [1, 2]:
+		if st.has("cut%d" % k) and t < float(st["cut%d" % k]) + envf("GSLOWLEN", 0.75):
+			ts = envf("GSLOW", 0.25)
+	Engine.time_scale = ts
+
 func drive_ronin(t: float) -> void:
+	if OS.get_environment("RPLAN") == "gold":
+		drive_gold(t)
+		return
 	if OS.get_environment("RPLAN") == "horde":
 		drive_horde(t)
 		return
@@ -845,7 +902,8 @@ func drive_four(t: float) -> void:
 	var e = find_levi()
 	var d := Vector3.ZERO
 	var ts := 1.0
-	var cur := int(st.get("cur", 0))      # how many attacks have started
+	var first := int(envf("FOURSTART", 0))   # FOURSTART=3: only the cobra (short separate render)
+	var cur := int(st.get("cur", first))      # how many attacks have started
 	if e != null:
 		e["hp"] = maxf(float(e["hp"]), float(e["hp_max"]) * 0.8)
 		e["atk"] = maxf(float(e.get("atk", 0.0)), 50.0)
@@ -863,7 +921,7 @@ func drive_four(t: float) -> void:
 			if cur == 3 and t > float(st.get("end3", 1.0e9)) + 6.0:
 				lim = envf("CAIM2", 0.95)
 			aim_ok = absf(mh.angle_to(Vector2(tp.x, tp.z))) < lim
-		var ready_t := 1.0 if cur == 0 else float(st.get("end%d" % cur, 1.0e9)) + envf("GAP", 1.2)
+		var ready_t := 1.0 if cur == first else float(st.get("end%d" % cur, 1.0e9)) + envf("GAP", 1.2)
 		if cur < 4 and sh == "" and t >= ready_t and hd < envf("CRANGE", 22.0) and hd > 10.0 and aim_ok:
 			var kind: String = FOUR[cur]
 			cur += 1
@@ -874,10 +932,10 @@ func drive_four(t: float) -> void:
 			var away := (p - hp0).normalized()
 			st["away"] = away
 		# end of the running attack
-		if cur > 0 and not st.has("end%d" % cur) and sh == "" and t > float(st["a%d" % cur]) + 0.3:
+		if cur > first and not st.has("end%d" % cur) and sh == "" and t > float(st["a%d" % cur]) + 0.3:
 			st["end%d" % cur] = t
 		var kind2: String = FOUR[cur - 1] if cur > 0 else ""
-		var running := cur > 0 and not st.has("end%d" % cur)
+		var running := cur > first and not st.has("end%d" % cur)
 		var away2: Vector3 = st.get("away", Vector3(0, 0, 1))
 		if running:
 			if kind2 == "coil":
@@ -1212,6 +1270,7 @@ func ny_points(c0: Vector3) -> Array:
 func drive_ny(t: float) -> void:
 	game.hitstop_cd = 1.0
 	game.spawn_clock = 1.0e9
+	game.nova_clock = 99.0   # no hero nova: it would knock dots out of the formation
 	game.aim_mode = 0
 	game.mouse_aim = false
 	game.test_input = Vector3.ZERO
@@ -1229,7 +1288,7 @@ func drive_ny(t: float) -> void:
 		st["spawned"] = t
 		var lst := []
 		for q in ny_points(c0):
-			var e = game.spawn_enemy("stin", q)
+			var e = game.spawn_enemy(OS.get_environment("NKIND") if OS.get_environment("NKIND") != "" else "stin", q)
 			lst.append([e["node"], q])
 		st["ny"] = lst
 		print("NY dots: ", lst.size())
@@ -1520,6 +1579,9 @@ func cam_update(dt: float) -> void:
 	var off: Vector3 = game.CAM_OFFSET
 	if mode == "levi" and st.has("cam_yaw"):
 		off = game.CAM_OFFSET.rotated(Vector3.UP, float(st["cam_yaw"]))
+	if mode == "ny":
+		var pn := deg_to_rad(envf("NPITCH", 68.0))
+		off = Vector3(0, sin(pn), cos(pn)) * game.CAM_OFFSET.length()
 	if mode == "bhq":
 		var pq := deg_to_rad(envf("QPITCH", 30.0))
 		var yw := 0.0
@@ -1866,9 +1928,32 @@ func cam_update(dt: float) -> void:
 			rec["stk"] = snappedf(float(iai.strike_t), 0.001)
 		rec["kills"] = game.kills
 		rec["dash"] = snappedf(float(game.dash_t), 0.001)
-		for k in ["wave", "slow_start", "draw1", "slow_end", "dash1", "stop", "sheathe", "sheathed", "cut", "rift", "wave1", "wave2", "nova1", "nova2"]:
+		for k in ["wave", "slow_start", "draw1", "slow_end", "dash1", "stop", "sheathe", "sheathed", "cut", "rift", "wave1", "wave2", "nova1", "nova2", "gold", "all", "cut1", "cut2", "cut3", "cut4", "cut5", "cut6", "cut7", "cut8"]:
 			if st.has(k):
 				rec[k] = st[k]
+		if OS.get_environment("RPLAN") == "gold":
+			rec["caught"] = int(game.ev_data.get("caught", 0)) if game.ev_name == "zlato" else int(st.get("caught_last", 0))
+			if game.ev_name == "zlato":
+				st["caught_last"] = rec["caught"]
+				rec["gleft"] = snappedf(game.ev_t, 0.01)
+				# golden ghosts on screen (nearest first): z{i}x / z{i}y / z{i}d for the composer's target brackets
+				var zl := []
+				for ze in game.ev_data.get("list", []):
+					if bool(ze.get("dead", false)) or bool(ze.get("gone", false)):
+						continue
+					var zn = ze.get("node", null)
+					if zn == null or not is_instance_valid(zn):
+						continue
+					var zp: Vector3 = (zn as Node3D).position + Vector3(0, 1.4, 0)
+					if cam.is_position_behind(zp):
+						continue
+					zl.append([flat(zp).distance_to(p), cam.unproject_position(zp)])
+				zl.sort_custom(func(a, b): return float(a[0]) < float(b[0]))
+				for zi in zl.size():
+					var zs: Vector2 = zl[zi][1]
+					rec["z%dx" % (zi + 1)] = snappedf(zs.x, 0.1)
+					rec["z%dy" % (zi + 1)] = snappedf(zs.y, 0.1)
+					rec["z%dd" % (zi + 1)] = snappedf(float(zl[zi][0]), 0.1)
 		if not game.void_cuts.is_empty():
 			var vc: Dictionary = game.void_cuts[0]
 			var va := cam.unproject_position(flat(vc["a"]) + Vector3(0, 1.0, 0))
@@ -1906,6 +1991,8 @@ func cam_update(dt: float) -> void:
 			end_t = float(st["regrown"]) + envf("XTAIL", 4.0) if st.has("regrown") else 30.0
 		if OS.get_environment("RPLAN") == "horde":
 			end_t = envf("HDUR", 11.5)
+		if OS.get_environment("RPLAN") == "gold":
+			end_t = float(st["all"]) + envf("GTAIL", 2.0) if st.has("all") else envf("GDUR", 26.0)
 	if mode == "hole":
 		end_t = float(st["jump"]) + 3.0 if st.has("jump") else 40.0
 	if mode == "bhq":
