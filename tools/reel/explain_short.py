@@ -391,6 +391,9 @@ class Comp:
         for co in fx.get("callouts", []):
             if co[0] <= u <= co[1]:
                 self.draw_callout(ui, r, co, u - co[0], min(1.0, (co[1] - u) / 0.2))
+        cf = fx.get("cryst")              # Lone Wanderer's crystal ring (log "cr" = [[x, y, form] x5]): numbers + regrow progress
+        if cf and "cr" in r:
+            self.draw_cryst(ui, r, cf, u)
         tm = fx.get("timer")              # [u0, u1, key, label, x, y]: live decimal countdown from the log (e.g. rleft)
         if tm and tm[0] <= u <= tm[1]:
             self.draw_timer(ui, r, tm, min(1.0, (u - tm[0]) / 0.2, (tm[1] - u) / 0.2))
@@ -967,6 +970,46 @@ class Comp:
         col = (255, 90, 110, int(255 * a)) if drop else (255, 255, 255, int(255 * a))
         stroke_text(d, (cx - 70, y), str(v), font(CHAKRA, 130), col, 6)
         d.text((cx + 40, y), label, font=font(SYNC, 30), fill=(220, 210, 255, int(240 * a)), anchor="lm")
+
+    def draw_cryst(self, ui, r, cf, u):
+        """cf: {"num": [u0, u1], "grow": [u0, u1], "lab": "DARK MATTER"} – numbered rings on the 5 crystals, and a progress
+        arc + percentage on every crystal that is still growing back (form < 1)."""
+        lay = Image.new("RGBA", ui.size, (0, 0, 0, 0))
+        dl = ImageDraw.Draw(lay)
+        d = ImageDraw.Draw(ui)
+        crs = r["cr"]
+        nm = cf.get("num")
+        if nm and nm[0] <= u <= nm[1]:
+            a = max(0.0, min(1.0, (u - nm[0]) / 0.25, (nm[1] - u) / 0.2))
+            for i, (x, y, fm) in enumerate(crs):
+                if fm < 0.95:
+                    continue
+                pop = ease_out(min(1.0, max(0.0, (u - nm[0] - i * 0.12) / 0.22)))
+                if pop <= 0.0:
+                    continue
+                rr = 38 * (0.6 + 0.4 * pop)
+                c = (95, 242, 255, int(255 * a * pop))
+                dl.ellipse([x - rr, y - rr, x + rr, y + rr], outline=c, width=6)
+                stroke_text(d, (x, y - rr - 30), str(i + 1), font(CHAKRA, 44), c, 6)
+        gr = cf.get("grow")
+        if gr and gr[0] <= u <= gr[1]:
+            a = max(0.0, min(1.0, (u - gr[0]) / 0.2, (gr[1] - u) / 0.2))
+            for (x, y, fm) in crs:
+                if fm >= 0.995 and not cf.get("keep_full"):
+                    continue
+                fm = min(1.0, max(0.0, fm))
+                rr = 64
+                col = tuple(int(c0 + (c1 - c0) * fm) for c0, c1 in zip((176, 90, 255), (95, 242, 255)))
+                c = col + (int(255 * a),)
+                dl.ellipse([x - rr, y - rr, x + rr, y + rr], outline=(255, 255, 255, int(60 * a)), width=4)
+                if fm > 0.01:
+                    dl.arc([x - rr, y - rr, x + rr, y + rr], -90, -90 + 360 * fm, fill=c, width=10)
+                lab = cf.get("lab", "DARK MATTER")
+                tx = min(max(x, 190), self.W - 190)
+                stroke_text(d, (tx, y + rr + 44), f"{int(round(fm * 100))}%", font(CHAKRA, 64), c, 7)
+                d.text((tx, y + rr + 98), lab, font=font(SYNC, 26), fill=c, anchor="mm", stroke_width=4, stroke_fill=(0, 0, 0, int(255 * a)))
+        ui.alpha_composite(glow(lay, 8, 1.5))
+        ui.alpha_composite(lay)
 
     def draw_timer(self, ui, r, tm, a):
         """Decimal countdown read from the log (seconds left), e.g. the void cut's 0.35 s before the rift opens."""

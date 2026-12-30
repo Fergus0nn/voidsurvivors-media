@@ -58,7 +58,7 @@ func keep_calm() -> void:
 	game.next_boss_t = 1.0e9
 	game.hp = game.max_hp
 	game.barrier = 1.0e9
-	if game.ev_name != "":
+	if game.ev_name != "" and mode != "storm":
 		game.end_event(true)
 
 func flat(v: Vector3) -> Vector3:
@@ -92,6 +92,7 @@ func _process(dt: float) -> bool:
 
 # ------------------------------------------------------------------ setup / drive per mode
 func setup() -> void:
+	seed(int(envf("SEED", 777.0)))       # deterministic randf() in the drivers (same run every time)
 	game.gvel = Vector3.ZERO
 	game.sling = 0.0
 	if mode == "ronin":
@@ -181,6 +182,33 @@ func setup() -> void:
 		for i in 14:
 			var a3 := TAU * float(i) / 14.0
 			game.spawn_enemy("stin", Wc + Vector3(cos(a3), 0, sin(a3)) * randf_range(14.0, 24.0))
+	if mode == "storm":
+		var cs0 := Vector3(envf("SX", -60.0), 0, envf("SZ", 60.0))
+		game.player.position = cs0
+		game.velocity = Vector3.ZERO
+		st["c0"] = cs0
+		cam_focus = cs0
+		cam_zoom = envf("ZOOM", 1.7)
+		for n in game.get_tree().get_nodes_in_group("zone_label"):
+			(n as Node3D).visible = false
+	if mode == "ny":
+		var cn := Vector3(envf("NX", -60.0), 0, envf("NZ", 60.0))
+		game.player.position = cn + Vector3(envf("NHX", 0.0), 0, envf("NHZ", 14.0))
+		game.velocity = Vector3.ZERO
+		st["c0"] = cn
+		cam_focus = cn + Vector3(0, 0, envf("NFZ", 3.0))
+		cam_zoom = envf("ZOOM", 1.15)
+		for n in game.get_tree().get_nodes_in_group("zone_label"):
+			(n as Node3D).visible = false
+	if mode == "bhq":
+		var Hq: Vector3 = game.Z_HOLE
+		# hrdina daleko stranou (mimo dosah zpomalení času < 30 m a mimo záběr)
+		game.player.position = flat(Hq) + Vector3(envf("QPX", 95.0), 0, envf("QPZ", 0.0))
+		game.velocity = Vector3.ZERO
+		cam_focus = Hq + Vector3(0, 1.5, 0)
+		cam_zoom = envf("ZOOM", 2.0)
+		for n in game.get_tree().get_nodes_in_group("zone_label"):
+			(n as Node3D).visible = false
 	if mode == "levi":
 		var c0 := Vector3.ZERO
 		if OS.get_environment("C0") != "":
@@ -237,10 +265,20 @@ func drive(t: float) -> void:
 	elif mode == "levi":
 		if OS.get_environment("LPLAN") == "cobra":
 			drive_cobra(t)
+		elif OS.get_environment("LPLAN") == "four":
+			drive_four(t)
+		elif OS.get_environment("LPLAN") == "final":
+			drive_final(t)
 		else:
 			drive_levi(t)
 	elif mode == "hole":
 		drive_hole(t)
+	elif mode == "bhq":
+		drive_bhq(t)
+	elif mode == "ny":
+		drive_ny(t)
+	elif mode == "storm":
+		drive_storm(t)
 	elif mode == "boss":
 		drive_boss(t)
 	elif mode == "ronin":
@@ -312,9 +350,105 @@ func drive_cut(t: float) -> void:
 		ts = envf("CSLOW", 0.15)
 	Engine.time_scale = ts
 
+## Lone Wanderer (skin 2): five crystals = his ammo. One shadow -> one scripted throw in deep slow motion, the empty
+## slot regrows from dark matter (lattice.gd _update_ring), then a ring of shadows for real-speed rapid fire.
+## Events: wave, fired, throw1, regrown, wave2.
+func drive_crystal(t: float) -> void:
+	game.hitstop_cd = 1.0
+	game.spawn_clock = 1.0e9
+	if game.barrier_node != null:
+		game.barrier_node.layers = 0
+	if game.range_ring != null:
+		game.range_ring.layers = 0
+	game.aim_mode = 0
+	game.mouse_aim = false
+	game.test_input = Vector3.ZERO
+	var p := flat(game.player.position)
+	if not st.has("wave") and game.foes.size() > 0:
+		for e in game.foes:
+			(e["node"] as Node3D).queue_free()
+		game.foes.clear()
+	var w1 := envf("XW1", 3.0)
+	if t > w1 and not st.has("wave"):
+		st["wave"] = t
+		var a0 := envf("XA0", 2.6)
+		game.spawn_enemy("stin", p + Vector3(cos(a0), 0, sin(a0)) * envf("XR0", 7.0))
+	var tf := w1 + envf("XFIRE", 0.5)
+	if t < tf:
+		game.shot_clock = maxf(float(game.shot_clock), 0.3)
+	elif not st.has("fired"):
+		st["fired"] = t
+		game.shot_clock = 0.0
+	if game.lattice != null:
+		var lt = game.lattice
+		var mn := 1.0
+		for c in lt.crystals:
+			mn = minf(mn, float(c["form"]))
+		if st.has("fired") and not st.has("throw1") and mn < 0.05:
+			st["throw1"] = t
+		if st.has("throw1") and not st.has("regrown") and mn > 0.99:
+			st["regrown"] = t
+	if st.has("regrown") and not st.has("wave2") and t > float(st["regrown"]) + envf("XW2", 0.5):
+		st["wave2"] = t
+		var n2 := int(envf("XN2", 9))
+		for i in n2:
+			var aa := TAU * float(i) / float(n2) + 0.3
+			game.spawn_enemy("stin", p + Vector3(cos(aa), 0, sin(aa)) * envf("XR2", 9.0))
+	var ts := 1.0
+	if t > tf - envf("XPRE", 0.1) and not (st.has("regrown") and t > float(st["regrown"]) + envf("XPOST", 0.25)):
+		ts = envf("XSLOW", 0.12)
+	Engine.time_scale = ts
+
+## Seraphiel (skin 1) holds her ground: a ring of shadows closes in, the scythe (360°) mows the front row and her
+## nova (game timer, every 5 s, 8 m) wipes the ring; two waves, engine slow motion around both novas.
+## Events: wave1, wave2, nova1, nova2 (frames where the kill count jumps).
+func drive_horde(t: float) -> void:
+	game.hitstop_cd = 1.0
+	game.spawn_clock = 1.0e9
+	if game.barrier_node != null:
+		game.barrier_node.layers = 0
+	if game.range_ring != null:
+		game.range_ring.layers = 0
+	game.aim_mode = 0
+	game.mouse_aim = false
+	game.test_input = Vector3.ZERO
+	var p := flat(game.player.position)
+	if not st.has("wave1") and game.foes.size() > 0:
+		for e in game.foes:
+			(e["node"] as Node3D).queue_free()
+		game.foes.clear()
+	for w in [[1, envf("HW1", 1.0), int(envf("HN1", 60))], [2, envf("HW2", 6.0), int(envf("HN2", 48))]]:
+		var key := "wave%d" % int(w[0])
+		if t > float(w[1]) and not st.has(key):
+			st[key] = t
+			var n: int = w[2]
+			for i in n:
+				var aa := TAU * float(i) / float(n) + randf() * 0.15
+				var rr := randf_range(envf("HR0", 9.0), envf("HR1", 17.0))
+				game.spawn_enemy("stin", p + Vector3(cos(aa), 0, sin(aa)) * rr)
+	# kill jumps of 8+ in one frame = nova
+	var kills := int(game.kills)
+	var pk := int(st.get("pk", 0))
+	if kills - pk >= 8:
+		var nn := 1 if not st.has("nova1") else 2
+		if not st.has("nova%d" % nn):
+			st["nova%d" % nn] = t
+	st["pk"] = kills
+	var ts := 1.0
+	for w2 in [[envf("HS1", 4.85), envf("HS1E", 5.45)], [envf("HS2", 9.85), envf("HS2E", 10.45)]]:
+		if t > float(w2[0]) and t < float(w2[1]):
+			ts = envf("HSLOW", 0.25)
+	Engine.time_scale = ts
+
 func drive_ronin(t: float) -> void:
+	if OS.get_environment("RPLAN") == "horde":
+		drive_horde(t)
+		return
 	if OS.get_environment("RPLAN") == "cut":
 		drive_cut(t)
+		return
+	if OS.get_environment("RPLAN") == "crystal":
+		drive_crystal(t)
 		return
 	var iai = game.iaido
 	game.hitstop_cd = 1.0
@@ -583,8 +717,20 @@ func force_levi_special(e, kind: String) -> void:
 	e["coil_warn"] = false
 	e["br_set"] = false
 	e["lunge"] = 0.0
+	e["bite_n"] = 0
+	e["bite_set"] = false
+	e["bites"] = 1
+	e["sc_i"] = 6
+	e["sc_side"] = 1.0 if randf() < 0.5 else -1.0
 	if kind == "coil":
 		var c: Vector3 = game.player.position
+		if e.has("mhead") and OS.get_environment("LPLAN") == "four":
+			# jako hra: smyčka začne kolem bodu vedle hlavy (na straně hráče), had je hned na kruhu
+			var hd: Vector2 = e["mhead"]
+			var lf := Vector3.UP.cross(Vector3(hd.x, 0.0, hd.y))
+			if lf.dot(to_p) < 0.0:
+				lf = -lf
+			c = Vector3(node.position.x, game.player.position.y, node.position.z) + lf * float(game.LEVI_COIL_R0)
 		e["coil_c"] = c
 		var rel := node.position - c
 		e["orb"] = atan2(rel.z, rel.x)
@@ -677,6 +823,215 @@ func drive_cobra(t: float) -> void:
 	Engine.time_scale = ts
 	game.test_input = d.normalized() if d.length() > 0.01 else Vector3.ZERO
 
+## Leviathan – all four specials in a row (COIL, BREATH, SCALES, COBRA), each forced when the head points at the hero
+## from 10–22 m; waiting is fast-forwarded 3x, every attack's key window runs at 0.5x. The hero reacts:
+## coil – dashes out of the closing loop after the warning circle; breath – dashes sideways out of the sweep;
+## scales – flies away from the body; cobra – keeps flying (the jaws land behind him).
+## Events: a1..a4 (start), and the game state per frame (sh, sst).
+const FOUR := ["coil", "breath", "scales", "cobra"]
+
+func drive_four(t: float) -> void:
+	if game.barrier_node != null:
+		game.barrier_node.layers = 0
+	game.aim_mode = 0
+	game.mouse_aim = false
+	if not st.has("spawned") and t > 0.3:
+		st["spawned"] = t
+		game.spawn_titan("levi", 1.0)
+		var e0 = find_levi()
+		if e0 != null:
+			e0["shark_t"] = 1e9
+	var p: Vector3 = flat(game.player.position)
+	var e = find_levi()
+	var d := Vector3.ZERO
+	var ts := 1.0
+	var cur := int(st.get("cur", 0))      # how many attacks have started
+	if e != null:
+		e["hp"] = maxf(float(e["hp"]), float(e["hp_max"]) * 0.8)
+		e["atk"] = maxf(float(e.get("atk", 0.0)), 50.0)
+		var sh := String(e.get("shark", ""))
+		var sst := float(e.get("st", 0.0))
+		if sh == "":
+			e["shark_t"] = maxf(float(e.get("shark_t", 0.0)), 50.0)
+		var hp0: Vector3 = flat((e["node"] as Node3D).position)
+		var hd := hp0.distance_to(p)
+		var aim_ok := true
+		if e.has("mhead"):
+			var mh: Vector2 = e["mhead"]
+			var tp := p - hp0
+			var lim := envf("CAIM", 0.5) if (cur < 4 and FOUR[mini(cur, 3)] == "cobra") else envf("CAIM2", 0.95)
+			if cur == 3 and t > float(st.get("end3", 1.0e9)) + 6.0:
+				lim = envf("CAIM2", 0.95)
+			aim_ok = absf(mh.angle_to(Vector2(tp.x, tp.z))) < lim
+		var ready_t := 1.0 if cur == 0 else float(st.get("end%d" % cur, 1.0e9)) + envf("GAP", 1.2)
+		if cur < 4 and sh == "" and t >= ready_t and hd < envf("CRANGE", 22.0) and hd > 10.0 and aim_ok:
+			var kind: String = FOUR[cur]
+			cur += 1
+			st["cur"] = cur
+			st["a%d" % cur] = t
+			st["k%d" % cur] = kind
+			force_levi_special(e, kind)
+			var away := (p - hp0).normalized()
+			st["away"] = away
+		# end of the running attack
+		if cur > 0 and not st.has("end%d" % cur) and sh == "" and t > float(st["a%d" % cur]) + 0.3:
+			st["end%d" % cur] = t
+		var kind2: String = FOUR[cur - 1] if cur > 0 else ""
+		var running := cur > 0 and not st.has("end%d" % cur)
+		var away2: Vector3 = st.get("away", Vector3(0, 0, 1))
+		if running:
+			if kind2 == "coil":
+				if sst > 2.9 and sst < 4.6:
+					ts = envf("FSLOW", 0.5)
+				if sst > envf("COILOUT", 3.15) and not st.has("cdash%d" % cur):
+					st["cdash%d" % cur] = t
+					var cc: Vector3 = e.get("coil_c", p)
+					var outd := (p - flat(cc))
+					outd = outd.normalized() if outd.length() > 0.5 else away2
+					st["cout"] = outd
+					game.test_input = outd
+					game.try_dash()
+				if st.has("cdash%d" % cur):
+					d = st["cout"]
+			elif kind2 == "breath":
+				if sst > 0.7 and sst < 2.3:
+					ts = envf("FSLOW", 0.5)
+				if sst > envf("BROUT", 0.85) and not st.has("bdash%d" % cur):
+					st["bdash%d" % cur] = t
+					var side := Vector3(-away2.z, 0, away2.x)
+					if e.has("br_side") and float(e["br_side"]) > 0.0:
+						side = -side
+					st["bout"] = side
+					game.test_input = side
+					game.try_dash()
+				if st.has("bdash%d" % cur):
+					d = st["bout"]
+			elif kind2 == "scales":
+				if sst > 0.8 and sst < 2.5:
+					ts = envf("FSLOW", 0.5)
+				d = (p - hp0).normalized()
+			elif kind2 == "cobra":
+				if sst > 0.6 and sst < 1.95:
+					ts = envf("FSLOW", 0.5)
+				var sdc := Vector3(-away2.z, 0, away2.x)
+				d = (sdc * 0.6 + away2 * 0.4).normalized()
+		elif t > 1.0 and cur < 4:
+			ts = envf("CFF4", 5.0)
+	if cur >= 4 and st.has("end4") and not st.has("done4"):
+		st["done4"] = t
+	game.test_input = d
+	Engine.time_scale = ts
+
+## THE FINAL CUT: Kage'thal (SKIN=4) vs the Leviathan. When a body segment passes within FDIST of him he Void-Cuts
+## across it; just before the rift opens the titan's shared HP is set to 1, so the rift is the killing blow and
+## the game's own titan_death runs (dissolve + bursts head -> tail, gems). Waiting is fast-forwarded, the cut,
+## the 0.35 s wait and the death chain run in slow motion. Events: cut, rift, dead.
+func drive_final(t: float) -> void:
+	if game.barrier_node != null:
+		game.barrier_node.layers = 0
+	if game.range_ring != null:
+		game.range_ring.layers = 0
+	game.aim_mode = 0
+	game.mouse_aim = false
+	game.hitstop_cd = 1.0
+	if not st.has("spawned") and t > 0.3:
+		st["spawned"] = t
+		game.spawn_titan("levi", 1.0)
+		var e0 = find_levi()
+		if e0 != null:
+			e0["shark_t"] = 1e9
+	var p := flat(game.player.position)
+	var e = find_levi()
+	var d := Vector3.ZERO
+	if e != null:
+		e["atk"] = maxf(float(e.get("atk", 0.0)), 50.0)
+		var sh := String(e.get("shark", ""))
+		if sh == "":
+			e["shark_t"] = maxf(float(e.get("shark_t", 0.0)), 50.0)
+		var hp0: Vector3 = flat((e["node"] as Node3D).position)
+		var hd := hp0.distance_to(p)
+		if not st.has("cut"):
+			e["hp"] = maxf(float(e["hp"]), float(e["hp_max"]) * 0.5)
+		# 1) the leviathan comes head-on -> force the magma breath: it stops and rears up
+		if not st.has("breath") and t > envf("FMIN", 1.5) and sh == "" and hd < envf("FR1", 20.0) and hd > envf("FR0", 11.0):
+			var ok := true
+			if e.has("mhead"):
+				var mh: Vector2 = e["mhead"]
+				var tp := p - hp0
+				ok = absf(mh.angle_to(Vector2(tp.x, tp.z))) < envf("FAIM", 0.6)
+			if ok:
+				st["breath"] = t
+				force_levi_special(e, "breath")
+		# 2) while it charges, the ronin flies at its neck and Void-Cuts across it
+		if st.has("breath") and not st.has("cut"):
+			var segs: Array = e.get("segs", [])
+			var si := mini(int(envf("FSEG", 4)), segs.size() - 1)
+			var target: Vector3 = flat((segs[si]["node"] as Node3D).position) if si >= 0 else hp0
+			var to_t := target - p
+			st["near"] = to_t.length()
+			d = to_t.normalized()
+			if to_t.length() < envf("FDIST", 4.5) and t > float(st["breath"]) + envf("FWAIT", 0.25):
+				st["cut"] = t
+				st["cdir"] = to_t.normalized()
+				game.test_input = st["cdir"]
+				game.try_dash()
+		elif st.has("cut") and not st.has("rift"):
+			d = st["cdir"] if t < float(st["cut"]) + 0.3 else Vector3.ZERO
+			game.shot_clock = maxf(float(game.shot_clock), 0.3)   # no quickdraw in between: the rift is the killing blow
+			if not game.void_cuts.is_empty():
+				if float(game.void_cuts[0]["t"]) < envf("FKILL", 0.004):
+					e["phase"] = 3          # no phase change (it would make the titan immune for 1.6 s)
+					e["immune"] = 0.0
+					e["hp"] = 1.0
+					if e.has("shield"):
+						if not st.has("dbg_sh"):
+							st["dbg_sh"] = true
+							print("FINAL shield before: ", e["shield"])
+						e["shield"] = 0.0
+					if not st.has("dbg_k"):
+						st["dbg_k"] = true
+						var vc0: Dictionary = game.void_cuts[0]
+						var nseg := 0
+						var a0: Vector3 = flat(vc0["a"])
+						var b0: Vector3 = flat(vc0["b"])
+						for sg in e.get("segs", []):
+							var sp0: Vector3 = flat((sg["node"] as Node3D).position)
+							var ab0 := b0 - a0
+							var k0 := clampf((sp0 - a0).dot(ab0) / maxf(ab0.length_squared(), 0.01), 0.0, 1.0)
+							if sp0.distance_to(a0 + ab0 * k0) < 1.7 + float(sg.get("radius", 1.0)) * 0.6:
+								nseg += 1
+						print("FINAL dbg: foes0 master=", is_same(game.foes[0], e), " kind0=", game.foes[0]["kind"], " immune=", e.get("immune", 0.0), " segs_on_line=", nseg, " line=", a0, b0, " seg_in_foes=", game.foes.size())
+			elif t > float(st["cut"]) + 0.3:
+				st["rift"] = t
+				print("FINAL rift: hp=", e["hp"], " kills=", game.kills, " foes=", game.foes.size())
+				var nseg2 := 0
+				for fo in game.foes:
+					if fo.has("master") and is_same(fo["master"], e):
+						var fp: Vector3 = flat((fo["node"] as Node3D).position)
+						if fp.distance_to(p) < 8.0:
+							nseg2 += 1
+				print("FINAL segs(foes) within 8 m of hero: ", nseg2, " seg kind sample: ", game.foes[1]["kind"] if game.foes.size() > 1 else "-", " r=", game.foes[1].get("radius", -1) if game.foes.size() > 1 else -1)
+		if st.has("cut") and not st.has("dead") and float(e["hp"]) <= 0.0:
+			st["dead"] = t
+			if not st.has("rift"):
+				st["rift"] = t
+	elif st.has("cut") and not st.has("dead"):
+		st["dead"] = t
+		if not st.has("rift"):
+			st["rift"] = t
+	game.test_input = d
+	var ts := 1.0
+	if not st.has("breath"):
+		if t > 1.0:
+			ts = envf("FFF", 3.0)
+	elif not st.has("cut"):
+		ts = envf("FPRE", 0.5)
+	elif not st.has("dead"):
+		ts = envf("FSLOW", 0.2)
+	elif t < float(st["dead"]) + envf("FDEATH", 1.6):
+		ts = envf("FSLOW2", 0.35)
+	Engine.time_scale = ts
+
 func drive_levi(t: float) -> void:
 	var c0: Vector3 = st["c0"]
 	if not st.has("spawned") and t > 0.3:
@@ -706,6 +1061,266 @@ func drive_levi(t: float) -> void:
 
 ## Black hole time: approach from far away, orbit at radius p1 (default 12) for p2 seconds (default 6), escape;
 ## the clock jump (time debt paid after leaving the slow zone) is logged as "jump" / "jump_s".
+## HOW IT'S MADE – the black hole = 3 camera-facing squares (game_3d.gd build_black_hole: lens, shadow, disk billboards,
+## 120 m each). Phases (env, game seconds): Q1 lens only, Q2 shadow only, Q3 disk only, Q4 stack back, Q5 orbit start.
+## Debug squares (grid + border, one tint each) are extra billboards drawn on top; in the reveal they spread along the
+## view axis (nested squares), in the orbit they show that the squares keep facing the camera.
+const QGRID := """
+shader_type spatial;
+render_mode unshaded, blend_mix, cull_disabled, depth_draw_never, depth_test_disabled, shadows_disabled, fog_disabled;
+uniform vec4 tint : source_color = vec4(0.4, 0.9, 1.0, 1.0);
+uniform float a = 0.0;
+uniform float fill = 0.05;
+void vertex(){
+	MODELVIEW_MATRIX = VIEW_MATRIX * mat4(INV_VIEW_MATRIX[0], INV_VIEW_MATRIX[1], INV_VIEW_MATRIX[2], MODEL_MATRIX[3]);
+}
+void fragment(){
+	vec2 uv = UV;
+	vec2 gg = uv * 12.0;
+	vec2 g = abs(fract(gg - 0.5) - 0.5) / max(fwidth(gg), vec2(1e-4));
+	float grid = 1.0 - clamp(min(g.x, g.y) / 1.5, 0.0, 1.0);
+	vec2 e = min(uv, 1.0 - uv) / max(fwidth(uv), vec2(1e-5));
+	float border = 1.0 - clamp(min(e.x, e.y) / 5.0, 0.0, 1.0);
+	ALBEDO = tint.rgb;
+	ALPHA = clamp(grid * 0.42 + border + fill, 0.0, 1.0) * a;
+}
+"""
+
+func qphase(t: float) -> String:
+	if t < envf("Q1", 2.4):
+		return "hook"
+	if t < envf("Q2", 5.2):
+		return "lens"
+	if t < envf("Q3", 7.6):
+		return "shadow"
+	if t < envf("Q4", 10.2):
+		return "disk"
+	if t < envf("Q5", 12.8):
+		return "stack"
+	if t < envf("Q6", 15.4):
+		return "orbit"
+	return "end"
+
+func drive_bhq(t: float) -> void:
+	game.spawn_clock = 1.0e9
+	game.test_input = Vector3.ZERO
+	if game.foes.size() > 0:
+		for e in game.foes:
+			(e["node"] as Node3D).queue_free()
+		game.foes.clear()
+	var c: Vector3 = game.Z_HOLE + Vector3(0, 1.5, 0)
+	if not st.has("bhn"):
+		var arr := []
+		for ch in game.celestial.get_children():
+			if ch is MeshInstance3D and (ch as MeshInstance3D).mesh is QuadMesh and (ch as Node3D).position.distance_to(c) < 0.05:
+				arr.append(ch)
+		st["bhn"] = arr
+		print("BHQ billboards: ", arr.size())
+		var sh := Shader.new()
+		sh.code = QGRID
+		var dbg := []
+		var tints := [Color("#5ff2ff"), Color("#b8b8d0"), Color("#ffb347")]
+		for i in 3:
+			var mi := MeshInstance3D.new()
+			var qm := QuadMesh.new()
+			qm.size = Vector2(120, 120)
+			mi.mesh = qm
+			var m := ShaderMaterial.new()
+			m.shader = sh
+			m.set_shader_parameter("tint", tints[i])
+			m.render_priority = 30 + i
+			mi.material_override = m
+			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			mi.extra_cull_margin = 400.0
+			mi.position = c
+			game.celestial.add_child(mi)
+			dbg.append(mi)
+		st["dbg"] = dbg
+	var bh: Array = st["bhn"]
+	var dbg2: Array = st["dbg"]
+	var ph := qphase(t)
+	st["ph"] = ph
+	# which real squares are on
+	var on := [true, true, true]
+	if ph == "lens":
+		on = [true, false, false]
+	elif ph == "shadow":
+		on = [false, true, false]
+	elif ph == "disk":
+		on = [false, false, true]
+	elif ph == "stack":
+		var ts := t - envf("Q4", 10.2)
+		on = [true, ts > 0.7, ts > 1.4]
+	if bh.size() == 3:
+		for i in 3:
+			(bh[i] as Node3D).visible = on[i]
+	# debug grid alpha per square + spread along the view axis
+	var a := [0.0, 0.0, 0.0]
+	var spread := 0.0
+	if ph == "hook":
+		var k := clampf((t - envf("QREV", 0.9)) / 0.35, 0.0, 1.0)
+		a = [k, k, k]
+		spread = k
+	elif ph == "lens" or ph == "shadow" or ph == "disk":
+		var idx := ["lens", "shadow", "disk"].find(ph)
+		var starts: Array = [envf("Q1", 2.4), envf("Q2", 5.2), envf("Q3", 7.6)]
+		var t_in: float = t - float(starts[idx])
+		var blink: float = 0.75 if t_in < 1.6 else maxf(0.0, 0.75 - (t_in - 1.6) * 1.5)
+		a[idx] = blink
+	elif ph == "stack":
+		var ts2 := t - envf("Q4", 10.2)
+		a = [0.8, 0.8 if ts2 > 0.7 else 0.0, 0.8 if ts2 > 1.4 else 0.0]
+		spread = clampf(1.0 - (ts2 - 1.6) / 0.6, 0.0, 1.0)
+		if ts2 > 2.2:
+			var f := clampf(1.0 - (ts2 - 2.2) / 0.4, 0.0, 1.0)
+			a = [0.8 * f, 0.8 * f, 0.8 * f]
+	elif ph == "orbit":
+		var to := t - envf("Q5", 12.8)
+		var f2 := clampf(to / 0.3, 0.0, 1.0) * clampf((envf("Q6", 15.4) - t) / 0.4, 0.0, 1.0)
+		a = [0.7 * f2, 0.0, 0.0]
+	st["qa"] = a
+	st["spread"] = spread
+	var cam: Camera3D = game.camera
+	var to_cam := (cam.global_position - c).normalized()
+	for i in 3:
+		var m2: ShaderMaterial = (dbg2[i] as MeshInstance3D).material_override
+		m2.set_shader_parameter("a", float(a[i]))
+		(dbg2[i] as Node3D).position = c + to_cam * envf("QSPREAD", 30.0) * float(i) * spread
+
+## New Year: 55 shadows held in the shape of "20 / 27" (5x7 dot font), countdown, then they all die in a 0.45 s chain
+## (game's own death bursts + fx_burst / flash_ring sparks) = fireworks. Events: spawned, boom, boom_end.
+const NY_FONT := {
+	"2": [".###.", "#...#", "....#", "...#.", "..#..", ".#...", "#####"],
+	"0": [".###.", "#...#", "#...#", "#...#", "#...#", "#...#", ".###."],
+	"7": ["#####", "....#", "...#.", "..#..", ".#...", ".#...", ".#..."]}
+
+func ny_points(c0: Vector3) -> Array:
+	var pts := []
+	var ds := envf("NDS", 2.0)
+	var rows := [["2", "0"], ["2", "7"]]
+	for ri in 2:
+		for di in 2:
+			var g: Array = NY_FONT[rows[ri][di]]
+			var cx0 := -5.0 if di == 0 else 1.0
+			var rz0 := -8.0 if ri == 0 else 1.0
+			for r in 7:
+				for c in 5:
+					if String(g[r])[c] == "#":
+						pts.append(c0 + Vector3((cx0 + float(c)) * ds, 0, (rz0 + float(r)) * ds))
+	return pts
+
+func drive_ny(t: float) -> void:
+	game.hitstop_cd = 1.0
+	game.spawn_clock = 1.0e9
+	game.aim_mode = 0
+	game.mouse_aim = false
+	game.test_input = Vector3.ZERO
+	game.shot_clock = maxf(float(game.shot_clock), 0.5)
+	if game.barrier_node != null:
+		game.barrier_node.layers = 0
+	if game.range_ring != null:
+		game.range_ring.layers = 0
+	var c0: Vector3 = st["c0"]
+	if not st.has("spawned") and game.foes.size() > 0:
+		for e in game.foes:
+			(e["node"] as Node3D).queue_free()
+		game.foes.clear()
+	if t > envf("NW", 0.8) and not st.has("spawned"):
+		st["spawned"] = t
+		var lst := []
+		for q in ny_points(c0):
+			var e = game.spawn_enemy("stin", q)
+			lst.append([e["node"], q])
+		st["ny"] = lst
+		print("NY dots: ", lst.size())
+	if not st.has("ny"):
+		return
+	var tb := envf("NB", 6.0)
+	var lst2: Array = st["ny"]
+	var n := lst2.size()
+	var cols := [Color(1.0, 0.82, 0.3), Color(0.37, 0.95, 1.0), Color(1.0, 0.35, 0.85), Color(0.75, 0.45, 1.0)]
+	for k in n:
+		var ndv = lst2[k][0]
+		if not is_instance_valid(ndv):
+			continue
+		var nd: Node3D = ndv
+		var q: Vector3 = lst2[k][1]
+		var idx := -1
+		for i in game.foes.size():
+			if game.foes[i]["node"] == nd:
+				idx = i
+				break
+		if idx < 0:
+			continue
+		var e2: Dictionary = game.foes[idx]
+		nd.position = Vector3(q.x, nd.position.y, q.z)
+		e2["vel"] = Vector3.ZERO
+		e2["gv"] = Vector3.ZERO
+		# radial chain from the centre outwards
+		var due := tb + envf("NBD", 0.45) * clampf((q - c0).length() / 19.0, 0.0, 1.0)
+		if t >= due:
+			if not st.has("boom"):
+				st["boom"] = t
+			e2["hp"] = 1.0
+			game.damage_enemy(idx, 2.0, false, false)
+			var col: Color = cols[k % cols.size()]
+			game.fx_burst(Vector3(q.x, 1.2, q.z), col)
+			if k % 6 == 0:
+				game.flash_ring(Vector3(q.x, 0.3, q.z), 4.0, col)
+	if st.has("boom") and not st.has("boom_end") and game.foes.is_empty():
+		st["boom_end"] = t
+
+## Gravity storm (game event "gravitace"): a wandering black hole follows the hero, pulls every enemy within 26 m into
+## a spiral and crushes it at < 2.6 m (the hero is pulled within 18 m). A ring of shadows chases the hero, who circles
+## the hole just outside 18 m, so the horde gets dragged in. Events: storm, horde, (crushed count per frame).
+func drive_storm(t: float) -> void:
+	game.hitstop_cd = 1.0
+	game.spawn_clock = 1.0e9
+	game.aim_mode = 0
+	game.mouse_aim = false
+	game.shot_clock = maxf(float(game.shot_clock), 0.5)   # the hero doesn't kill them – the storm does
+	game.nova_clock = 99.0                                 # ... and no hero nova either
+	if game.barrier_node != null:
+		game.barrier_node.layers = 0
+	if game.range_ring != null:
+		game.range_ring.layers = 0
+	var p := flat(game.player.position)
+	if not st.has("horde") and game.foes.size() > 0:
+		for e in game.foes:
+			(e["node"] as Node3D).queue_free()
+		game.foes.clear()
+	if t > envf("SW", 0.5) and not st.has("storm"):
+		st["storm"] = t
+		game.start_event("gravitace")
+	var hole = game.ev_data.get("hole", null) if st.has("storm") else null
+	if t > envf("SH", 1.0) and not st.has("horde"):
+		st["horde"] = t
+		var n := int(envf("SN", 46))
+		for i in n:
+			var aa := TAU * float(i) / float(n) + randf() * 0.2
+			var rr := randf_range(envf("SR0", 7.0), envf("SR1", 15.0))
+			game.spawn_enemy("stin", p + Vector3(cos(aa), 0, sin(aa)) * rr)
+	if t > envf("SH2", 1.0e9) and not st.has("horde2"):
+		st["horde2"] = t
+		var n2 := int(envf("SN2", 32))
+		for i in n2:
+			var a2 := TAU * float(i) / float(n2) + randf() * 0.2
+			var r2 := randf_range(envf("SR2", 16.0), envf("SR3", 24.0))
+			game.spawn_enemy("stin", p + Vector3(cos(a2), 0, sin(a2)) * r2)
+	var d := Vector3.ZERO
+	if hole != null and is_instance_valid(hole) and t > envf("SGO", 1.4):
+		var hc := flat((hole as Node3D).position)
+		var rel := p - hc
+		var r := rel.length()
+		var radial := rel / maxf(r, 0.001)
+		var tang := Vector3(-radial.z, 0, radial.x)
+		d = tang + radial * clampf((envf("SORB", 19.5) - r) / 5.0, -0.9, 0.9)
+	game.test_input = d.normalized() if d.length() > 0.01 else Vector3.ZERO
+	var ts := 1.0
+	if t > envf("SSL0", 1.0e9) and t < envf("SSL1", 1.0e9):
+		ts = envf("SSLOW", 0.4)
+	Engine.time_scale = ts
+
 func drive_hole(t: float) -> void:
 	var p: Vector3 = flat(game.player.position)
 	var H: Vector3 = flat(game.Z_HOLE)
@@ -814,8 +1429,33 @@ func cam_update(dt: float) -> void:
 			want_z = envf("ZOOM_C", 0.235)
 		# kamera míří na střed těla (ne na podlahu) – hrdina se vznáší, hlava je ~4 m nad zemí
 		want_f = p + Vector3(0, envf("FOCH", 2.6), 0)
+		if st.has("wave2") and OS.get_environment("RPLAN") == "crystal":
+			want_z = envf("ZOOM_W", 0.5)
 		if st.has("cam_fix") and not (st.has("rift") and t > float(st["rift"]) + envf("CFIXPOST", 0.8)):
 			want_f = (st["cam_fix"] as Vector3) + Vector3(0, envf("FOCH", 2.6), 0)
+	if mode == "storm":
+		var hole2 = game.ev_data.get("hole", null) if st.has("storm") else null
+		want_f = p
+		if hole2 != null and is_instance_valid(hole2):
+			want_f = p.lerp(flat((hole2 as Node3D).position), envf("SFOC", 0.45))
+		want_z = envf("ZOOM", 1.7)
+	if mode == "ny":
+		want_f = (st["c0"] as Vector3) + Vector3(0, 0, envf("NFZ", 3.0))
+		want_z = envf("ZOOM", 1.15)
+		if st.has("boom"):
+			want_z = envf("ZOOM_B", 1.25)
+	if mode == "bhq":
+		want_f = game.Z_HOLE + Vector3(0, 1.5, 0)
+		var phc := String(st.get("ph", "hook"))
+		want_z = envf("ZOOM", 2.0)
+		if phc == "hook" and t > envf("QREV", 0.9) - 0.15:
+			want_z = envf("ZOOM_OUT", 6.0)
+		elif phc == "stack":
+			want_z = envf("ZOOM_OUT", 6.0)
+		elif phc == "orbit":
+			want_z = envf("ZOOM_ORB", 3.2)
+		elif phc == "end":
+			want_z = envf("ZOOM", 2.0)
 	if mode == "nova":
 		want_f = p.lerp(flat(game.Z_NOVA), float(OS.get_environment("NFOC")) if OS.get_environment("NFOC") != "" else 0.55)
 		want_z = cam_zoom
@@ -875,11 +1515,24 @@ func cam_update(dt: float) -> void:
 			want_z = 1.15
 	var s := clampf(dt * (5.0 if mode == "hero" or mode == "hole" or mode == "ronin" else (9.0 if mode == "white" else 2.4)), 0.0, 1.0)
 	cam_focus = cam_focus.lerp(want_f, s)
-	cam_zoom = lerpf(cam_zoom, want_z, clampf(dt * 1.8, 0.0, 1.0))
+	cam_zoom = lerpf(cam_zoom, want_z, clampf(dt * (envf("QZRATE", 3.2) if mode == "bhq" else 1.8), 0.0, 1.0))
 	var cam: Camera3D = game.camera
 	var off: Vector3 = game.CAM_OFFSET
 	if mode == "levi" and st.has("cam_yaw"):
 		off = game.CAM_OFFSET.rotated(Vector3.UP, float(st["cam_yaw"]))
+	if mode == "bhq":
+		var pq := deg_to_rad(envf("QPITCH", 30.0))
+		var yw := 0.0
+		var o0 := envf("Q5", 12.8)
+		var o1 := envf("Q6", 15.4)
+		if t > o0:
+			var u := clampf((t - o0) / (o1 - o0), 0.0, 1.0)
+			yw = deg_to_rad(envf("QYAW", 80.0)) * (u * u * (3.0 - 2.0 * u))
+		if t > o1:
+			yw = deg_to_rad(envf("QYAW", 80.0))
+		off = Vector3(sin(yw) * cos(pq), sin(pq), cos(yw) * cos(pq)) * game.CAM_OFFSET.length()
+		cam.fov = 34.0
+		st["yaw"] = rad_to_deg(yw)
 	if mode == "ronin":
 		# portrét hrdiny: nižší úhel a užší objektiv (méně zkreslení zblízka); zoom = vzdálenost / |CAM_OFFSET|
 		var pit := deg_to_rad(envf("CAMP", 38.0))
@@ -891,6 +1544,55 @@ func cam_update(dt: float) -> void:
 	var rec := {"f": frame, "t": snappedf(t, 0.0001), "px": p.x, "pz": p.z, "hx": snappedf(pp.x, 0.1), "hy": snappedf(pp.y, 0.1),
 		"cfx": cam_focus.x, "cfz": cam_focus.z, "cz": cam_zoom, "gt": snappedf(game.t, 0.01), "warp": snappedf(game.hole_warp, 0.001),
 		"future": game.future_on, "foes": game.foes.size(), "ts": Engine.time_scale}
+	if mode == "storm":
+		rec["kills"] = game.kills
+		rec["crushed"] = int(game.ev_data.get("crushed", 0)) if st.has("storm") else 0
+		for k in ["storm", "horde", "horde2"]:
+			if st.has(k):
+				rec[k] = st[k]
+		var hole3 = game.ev_data.get("hole", null) if st.has("storm") else null
+		if hole3 != null and is_instance_valid(hole3):
+			var hw := flat((hole3 as Node3D).position)
+			var hs3 := cam.unproject_position(hw)
+			rec["gx"] = snappedf(hs3.x, 0.1)
+			rec["gy"] = snappedf(hs3.y, 0.1)
+			for pr in [["p", 26.0], ["d", 18.0]]:
+				var rad: float = pr[1]
+				var ex := cam.unproject_position(hw + Vector3(rad, 0, 0))
+				var en := cam.unproject_position(hw + Vector3(0, 0, rad))
+				var ef := cam.unproject_position(hw + Vector3(0, 0, -rad))
+				rec["g%srx" % pr[0]] = snappedf(ex.x - hs3.x, 0.1)
+				rec["g%sry" % pr[0]] = snappedf((en.y - ef.y) * 0.5, 0.1)
+				rec["g%scy" % pr[0]] = snappedf((en.y + ef.y) * 0.5, 0.1)
+	if mode == "ny":
+		var c0n: Vector3 = st["c0"]
+		var cs2 := cam.unproject_position(c0n)
+		rec["nx0"] = snappedf(cs2.x, 0.1)
+		rec["ny0"] = snappedf(cs2.y, 0.1)
+		rec["kills"] = game.kills
+		for k in ["spawned", "boom", "boom_end"]:
+			if st.has(k):
+				rec[k] = st[k]
+	if mode == "bhq":
+		var cq: Vector3 = game.Z_HOLE + Vector3(0, 1.5, 0)
+		var rgt := cam.global_transform.basis.x
+		var cs := cam.unproject_position(cq)
+		rec["qx"] = snappedf(cs.x, 0.1)
+		rec["qy"] = snappedf(cs.y, 0.1)
+		rec["qrs"] = snappedf(cam.unproject_position(cq + rgt * 7.5).x - cs.x, 0.1)
+		rec["qring"] = snappedf(cam.unproject_position(cq + rgt * 14.25).x - cs.x, 0.1)
+		rec["qdisk"] = snappedf(cam.unproject_position(cq + rgt * 37.2).x - cs.x, 0.1)
+		rec["ph"] = String(st.get("ph", ""))
+		rec["yaw"] = snappedf(float(st.get("yaw", 0.0)), 0.01)
+		rec["qa"] = st.get("qa", [0, 0, 0])
+		if st.has("dbg"):
+			var sq := []
+			for d in st["dbg"]:
+				var dp: Vector3 = (d as Node3D).global_position
+				var ds := cam.unproject_position(dp)
+				var de := cam.unproject_position(dp + rgt * 60.0)
+				sq.append([snappedf(ds.x, 0.1), snappedf(ds.y, 0.1), snappedf(de.x - ds.x, 0.1)])
+			rec["sq"] = sq
 	if mode == "nova":
 		var ns := cam.unproject_position(flat(game.Z_NOVA))
 		rec["nx"] = snappedf(ns.x, 0.1)
@@ -1018,7 +1720,30 @@ func cam_update(dt: float) -> void:
 				rec[k] = st[k]
 	if mode == "levi":
 		var el2 = find_levi()
-		if el2 != null and OS.get_environment("LPLAN") == "cobra":
+		if OS.get_environment("LPLAN") == "final":
+			rec["kills"] = game.kills
+			for k in ["breath", "cut", "rift", "dead", "near"]:
+				if st.has(k):
+					rec[k] = st[k]
+			if not game.void_cuts.is_empty():
+				var vcf: Dictionary = game.void_cuts[0]
+				var vaf := cam.unproject_position(flat(vcf["a"]) + Vector3(0, 1.0, 0))
+				var vbf := cam.unproject_position(flat(vcf["b"]) + Vector3(0, 1.0, 0))
+				rec["rax"] = snappedf(vaf.x, 0.1)
+				rec["ray"] = snappedf(vaf.y, 0.1)
+				rec["rbx"] = snappedf(vbf.x, 0.1)
+				rec["rby"] = snappedf(vbf.y, 0.1)
+				rec["rleft"] = snappedf(float(vcf["t"]), 0.001)
+			if el2 != null:
+				rec["lhp"] = snappedf(float(el2["hp"]) / maxf(float(el2["hp_max"]), 1.0), 0.001)
+		if el2 != null and (OS.get_environment("LPLAN") == "cobra" or OS.get_environment("LPLAN") == "four"):
+			for k in ["a1", "a2", "a3", "a4", "k1", "k2", "k3", "k4", "end1", "end2", "end3", "end4"]:
+				if st.has(k):
+					rec[k] = st[k]
+			if el2.has("coil_c"):
+				var ccs := cam.unproject_position(flat(el2["coil_c"]))
+				rec["ccx"] = snappedf(ccs.x, 0.1)
+				rec["ccy"] = snappedf(ccs.y, 0.1)
 			rec["sh"] = String(el2.get("shark", ""))
 			rec["sst"] = snappedf(float(el2.get("st", 0.0)), 0.001)
 			var hn: Vector3 = (el2["node"] as Node3D).position
@@ -1141,7 +1866,7 @@ func cam_update(dt: float) -> void:
 			rec["stk"] = snappedf(float(iai.strike_t), 0.001)
 		rec["kills"] = game.kills
 		rec["dash"] = snappedf(float(game.dash_t), 0.001)
-		for k in ["wave", "slow_start", "draw1", "slow_end", "dash1", "stop", "sheathe", "sheathed", "cut", "rift"]:
+		for k in ["wave", "slow_start", "draw1", "slow_end", "dash1", "stop", "sheathe", "sheathed", "cut", "rift", "wave1", "wave2", "nova1", "nova2"]:
 			if st.has(k):
 				rec[k] = st[k]
 		if not game.void_cuts.is_empty():
@@ -1156,6 +1881,15 @@ func cam_update(dt: float) -> void:
 		var pc := cam.unproject_position(game.player.position + Vector3(0, 2.4, 0))
 		rec["pcx"] = snappedf(pc.x, 0.1)
 		rec["pcy"] = snappedf(pc.y, 0.1)
+		if game.lattice != null:
+			var crl := []
+			for c in game.lattice.crystals:
+				var cp := cam.unproject_position(c["p"])
+				crl.append([snappedf(cp.x, 0.1), snappedf(cp.y, 0.1), snappedf(float(c["form"]), 0.01)])
+			rec["cr"] = crl
+			for k in ["fired", "throw1", "regrown", "wave2"]:
+				if st.has(k):
+					rec[k] = st[k]
 	if mode == "hero":
 		rec["dash"] = snappedf(float(game.dash_t), 0.001)
 		if st.has("dash_at"):
@@ -1168,12 +1902,26 @@ func cam_update(dt: float) -> void:
 		end_t = float(st["sheathed"]) + envf("RTAIL", 1.0) if st.has("sheathed") else 40.0
 		if OS.get_environment("RPLAN") == "cut":
 			end_t = float(st["rift"]) + envf("CTAIL", 2.5) if st.has("rift") else 30.0
+		if OS.get_environment("RPLAN") == "crystal":
+			end_t = float(st["regrown"]) + envf("XTAIL", 4.0) if st.has("regrown") else 30.0
+		if OS.get_environment("RPLAN") == "horde":
+			end_t = envf("HDUR", 11.5)
 	if mode == "hole":
 		end_t = float(st["jump"]) + 3.0 if st.has("jump") else 40.0
+	if mode == "bhq":
+		end_t = envf("DUR", 17.4)
+	if mode == "ny":
+		end_t = float(st["boom"]) + envf("NTAIL", 3.6) if st.has("boom") else 20.0
+	if mode == "storm":
+		end_t = envf("SDUR", 15.0)
 	if mode == "levi":
 		end_t = float(OS.get_environment("DUR")) if OS.get_environment("DUR") != "" else 18.0
 		if OS.get_environment("LPLAN") == "cobra":
 			end_t = float(st["hit2"]) + envf("TAIL2", 2.0) if st.has("hit2") else 40.0
+		if OS.get_environment("LPLAN") == "four":
+			end_t = float(st["end4"]) + envf("TAIL4", 1.5) if st.has("end4") else 90.0
+		if OS.get_environment("LPLAN") == "final":
+			end_t = float(st["dead"]) + envf("FTAIL", 2.6) if st.has("dead") else 90.0
 	if mode == "white":
 		end_t = float(st["launch2"]) + 2.8 if st.has("launch2") else 30.0
 	if mode == "mag":
