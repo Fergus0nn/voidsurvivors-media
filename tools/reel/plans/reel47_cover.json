@@ -1,0 +1,8 @@
+{
+ "out": "v/2027-01-01_REEL47_four-attacks_cover.jpg",
+ "layout": "single",
+ "frames": [{"src": "/root/build/r47/clean_07.40.jpg", "t": 0.0, "focus": [540, 1000], "zoom": 1.06}],
+ "title": [["4 DEADLY", "#ffffff"], ["ATTACKS", "#ff4fd8"]],
+ "title_y": 860,
+ "tag": "VOID SURVIVORS"
+}

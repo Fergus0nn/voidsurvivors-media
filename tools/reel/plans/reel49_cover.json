@@ -1,0 +1,8 @@
+{
+ "out": "v/2027-01-02_REEL49_gravity-storm_cover.jpg",
+ "layout": "single",
+ "frames": [{"src": "/root/build/r49/clean_01.00.jpg", "t": 0.0, "focus": [540, 900], "zoom": 1.06}],
+ "title": [["IT EATS", "#ffffff"], ["THE HORDE", "#c07bff"]],
+ "title_y": 1060,
+ "tag": "VOID SURVIVORS"
+}

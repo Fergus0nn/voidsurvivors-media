@@ -1,0 +1,500 @@
+{
+ "fps": 60,
+ "takes": {
+  "four": {
+   "frames": "/root/build/rec/out_four/f%08d.png",
+   "log": "/root/build/rec/out_four/four_log.jsonl"
+  },
+  "cb": {
+   "frames": "/root/build/rec/out_cb/f%08d.png",
+   "log": "/root/build/rec/out_cb/cb_log.jsonl"
+  }
+ },
+ "segments": [
+  {
+   "name": "h1",
+   "take": "four",
+   "by": "frame",
+   "dur": 0.55,
+   "map": [
+    [
+     0,
+     400
+    ],
+    [
+     0.55,
+     440
+    ]
+   ],
+   "fx": {
+    "flash": [
+     [
+      0.02,
+      140
+     ]
+    ],
+    "punch": [
+     [
+      0.0,
+      0.06
+     ]
+    ],
+    "shake": [
+     [
+      0.05,
+      14
+     ]
+    ]
+   }
+  },
+  {
+   "name": "h2",
+   "take": "four",
+   "by": "frame",
+   "dur": 0.6,
+   "map": [
+    [
+     0,
+     752
+    ],
+    [
+     0.6,
+     792
+    ]
+   ],
+   "fx": {
+    "flash": [
+     [
+      0.02,
+      140
+     ]
+    ],
+    "punch": [
+     [
+      0.0,
+      0.06
+     ]
+    ],
+    "aberr": [
+     [
+      0.0,
+      0.4,
+      10
+     ]
+    ]
+   }
+  },
+  {
+   "name": "h3",
+   "take": "four",
+   "by": "frame",
+   "dur": 0.55,
+   "map": [
+    [
+     0,
+     1028
+    ],
+    [
+     0.55,
+     1061
+    ]
+   ],
+   "fx": {
+    "flash": [
+     [
+      0.02,
+      120
+     ]
+    ],
+    "punch": [
+     [
+      0.0,
+      0.05
+     ]
+    ],
+    "zoom": [
+     [
+      0,
+      1.12
+     ],
+     [
+      0.55,
+      1.16
+     ]
+    ],
+    "zoomc": [
+     420,
+     760
+    ]
+   }
+  },
+  {
+   "name": "h4",
+   "take": "cb",
+   "by": "frame",
+   "dur": 0.6,
+   "map": [
+    [
+     0,
+     270
+    ],
+    [
+     0.6,
+     306
+    ]
+   ],
+   "fx": {
+    "flash": [
+     [
+      0.02,
+      140
+     ]
+    ],
+    "punch": [
+     [
+      0.0,
+      0.06
+     ]
+    ],
+    "shake": [
+     [
+      0.1,
+      16
+     ]
+    ]
+   }
+  },
+  {
+   "name": "coil",
+   "take": "four",
+   "by": "frame",
+   "dur": 3.0,
+   "map": [
+    [
+     0,
+     282
+    ],
+    [
+     3.0,
+     450
+    ]
+   ],
+   "fx": {
+    "tags": [
+     [
+      0.05,
+      1.3,
+      "hero",
+      "YOU",
+      "#5ff2ff"
+     ]
+    ],
+    "flash": [
+     [
+      2.29,
+      120
+     ]
+    ],
+    "shake": [
+     [
+      2.29,
+      14
+     ]
+    ],
+    "punch": [
+     [
+      2.29,
+      0.05
+     ]
+    ]
+   }
+  },
+  {
+   "name": "breath",
+   "take": "four",
+   "by": "frame",
+   "dur": 3.0,
+   "map": [
+    [
+     0,
+     600
+    ],
+    [
+     3.0,
+     820
+    ]
+   ],
+   "fx": {
+    "tags": [
+     [
+      0.05,
+      1.4,
+      "hero",
+      "YOU",
+      "#5ff2ff"
+     ]
+    ],
+    "flash": [
+     [
+      2.18,
+      150
+     ]
+    ],
+    "shake": [
+     [
+      2.2,
+      16
+     ]
+    ],
+    "aberr": [
+     [
+      2.18,
+      2.7,
+      10
+     ]
+    ]
+   }
+  },
+  {
+   "name": "scales",
+   "take": "four",
+   "by": "frame",
+   "dur": 3.0,
+   "map": [
+    [
+     0,
+     960
+    ],
+    [
+     3.0,
+     1140
+    ]
+   ],
+   "fx": {
+    "tags": [
+     [
+      0.05,
+      1.4,
+      "hero",
+      "YOU",
+      "#5ff2ff"
+     ]
+    ],
+    "zoom": [
+     [
+      0,
+      1.0
+     ],
+     [
+      1.0,
+      1.12
+     ],
+     [
+      3.0,
+      1.14
+     ]
+    ],
+    "zoomc": [
+     420,
+     760
+    ]
+   }
+  },
+  {
+   "name": "cobra",
+   "take": "cb",
+   "by": "frame",
+   "dur": 3.0,
+   "map": [
+    [
+     0,
+     130
+    ],
+    [
+     3.0,
+     333
+    ]
+   ],
+   "fx": {
+    "tags": [
+     [
+      0.05,
+      1.4,
+      "hero",
+      "YOU",
+      "#5ff2ff"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "end",
+   "take": "cb",
+   "by": "frame",
+   "dur": 2.1,
+   "map": [
+    [
+     0,
+     333
+    ],
+    [
+     2.1,
+     420
+    ]
+   ],
+   "fx": {
+    "dim": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.4,
+      0.35
+     ]
+    ]
+   }
+  }
+ ],
+ "texts": [
+  {
+   "t0": 0.05,
+   "t1": 2.3,
+   "lines": [
+    [
+     "THIS BOSS HAS",
+     "#ffffff",
+     100
+    ],
+    [
+     "4 DEADLY ATTACKS",
+     "#ff4fd8",
+     128
+    ]
+   ],
+   "y": 120
+  },
+  {
+   "t0": 2.35,
+   "t1": 5.25,
+   "lines": [
+    [
+     "ATTACK 1: THE COIL",
+     "#ffffff",
+     92
+    ],
+    [
+     "GET OUT FAST",
+     "#ff4fd8",
+     132
+    ]
+   ],
+   "y": 120
+  },
+  {
+   "t0": 5.35,
+   "t1": 8.25,
+   "lines": [
+    [
+     "ATTACK 2: FIRE BREATH",
+     "#ffffff",
+     92
+    ],
+    [
+     "DODGE SIDEWAYS",
+     "#ffd23f",
+     132
+    ]
+   ],
+   "y": 120
+  },
+  {
+   "t0": 8.35,
+   "t1": 11.25,
+   "lines": [
+    [
+     "ATTACK 3: SCALE VOLLEY",
+     "#ffffff",
+     92
+    ],
+    [
+     "AVOID ITS SIDES",
+     "#ff6b6b",
+     132
+    ]
+   ],
+   "y": 120
+  },
+  {
+   "t0": 11.35,
+   "t1": 14.25,
+   "lines": [
+    [
+     "ATTACK 4: THE COBRA",
+     "#ffffff",
+     92
+    ],
+    [
+     "NEVER STOP MOVING",
+     "#5ff2ff",
+     124
+    ]
+   ],
+   "y": 120
+  }
+ ],
+ "stamps": [],
+ "kai": {
+  "voice": "/root/build/r47/voice/voice.json",
+  "lines": [
+   [
+    0.15,
+    "This boss has four deadly attacks.",
+    4
+   ],
+   [
+    2.35,
+    "One: the coil. Get out fast.",
+    2
+   ],
+   [
+    5.35,
+    "Two: fire breath. Dodge sideways.",
+    3
+   ],
+   [
+    8.35,
+    "Three: scale volley. Avoid its sides.",
+    2
+   ],
+   [
+    11.35,
+    "Four: the cobra. Never stop moving.",
+    4
+   ],
+   [
+    14.3,
+    "Which one gets you?",
+    1
+   ]
+  ]
+ },
+ "pill": "HOW IT WORKS  #9",
+ "endcard": {
+  "t0": 14.3,
+  "opts": [
+   "COIL",
+   "BREATH",
+   "SCALES",
+   "COBRA"
+  ],
+  "q": "WHICH ONE GETS YOU?",
+  "a": "",
+  "b": ""
+ },
+ "grade": {
+  "black": 8,
+  "white": 140,
+  "sat": 1.3
+ }
+}

@@ -1,34 +1,344 @@
 {
  "fps": 60,
- "takes": {"h": {"frames": "/root/build/rec/out_horde/f%08d.png", "log": "/root/build/rec/out_horde/horde_log.jsonl", "fov": 24.0}},
+ "takes": {
+  "h": {
+   "frames": "/root/build/rec/out_horde/f%08d.png",
+   "log": "/root/build/rec/out_horde/horde_log.jsonl",
+   "fov": 24.0
+  }
+ },
  "segments": [
-  {"name": "hook", "take": "h", "by": "frame", "dur": 2.3, "map": [[0, 212], [0.5, 236], [2.3, 330]],
-   "fx": {"counter": [0.0, 2.3, "kills", "KILLS", 1440], "flash": [[0.5, 120]], "punch": [[0.0, 0.05], [0.5, 0.07]], "shake": [[0.52, 12]]}},
-  {"name": "rewind", "take": "h", "by": "frame", "dur": 0.25, "map": [[0, 330], [0.25, 100]], "fx": {"rewind": true}},
-  {"name": "setup", "take": "h", "by": "frame", "dur": 2.2, "map": [[0, 100], [2.2, 210]], "fx": {}},
-  {"name": "swing", "take": "h", "by": "frame", "dur": 2.25, "map": [[0, 210], [2.25, 350]],
-   "fx": {"counter": [0.0, 2.25, "kills", "KILLS", 1440], "flash": [[0.43, 100]], "shake": [[0.45, 10]]}},
-  {"name": "wave2", "take": "h", "by": "frame", "dur": 3.4, "map": [[0, 500], [3.4, 712]],
-   "fx": {"counter": [0.0, 3.4, "kills", "KILLS", 1440]}},
-  {"name": "after", "take": "h", "by": "frame", "dur": 2.0, "map": [[0, 712], [2.0, 832]],
-   "fx": {"counter": [0.0, 2.0, "kills", "KILLS", 1440]}},
-  {"name": "end", "take": "h", "by": "frame", "dur": 1.8, "map": [[0, 832], [1.8, 886]], "fx": {"dim": [[0.0, 0.0], [0.4, 0.35]]}}
+  {
+   "name": "hook",
+   "take": "h",
+   "by": "frame",
+   "dur": 2.3,
+   "map": [
+    [
+     0,
+     212
+    ],
+    [
+     0.5,
+     236
+    ],
+    [
+     2.3,
+     330
+    ]
+   ],
+   "fx": {
+    "counter": [
+     0.0,
+     2.3,
+     "kills",
+     "KILLS",
+     1440
+    ],
+    "flash": [
+     [
+      0.5,
+      120
+     ]
+    ],
+    "punch": [
+     [
+      0.0,
+      0.05
+     ],
+     [
+      0.5,
+      0.07
+     ]
+    ],
+    "shake": [
+     [
+      0.52,
+      12
+     ]
+    ]
+   }
+  },
+  {
+   "name": "rewind",
+   "take": "h",
+   "by": "frame",
+   "dur": 0.25,
+   "map": [
+    [
+     0,
+     330
+    ],
+    [
+     0.25,
+     100
+    ]
+   ],
+   "fx": {
+    "rewind": true
+   }
+  },
+  {
+   "name": "setup",
+   "take": "h",
+   "by": "frame",
+   "dur": 2.2,
+   "map": [
+    [
+     0,
+     100
+    ],
+    [
+     2.2,
+     210
+    ]
+   ],
+   "fx": {}
+  },
+  {
+   "name": "swing",
+   "take": "h",
+   "by": "frame",
+   "dur": 2.25,
+   "map": [
+    [
+     0,
+     210
+    ],
+    [
+     2.25,
+     350
+    ]
+   ],
+   "fx": {
+    "counter": [
+     0.0,
+     2.25,
+     "kills",
+     "KILLS",
+     1440
+    ],
+    "flash": [
+     [
+      0.43,
+      100
+     ]
+    ],
+    "shake": [
+     [
+      0.45,
+      10
+     ]
+    ]
+   }
+  },
+  {
+   "name": "wave2",
+   "take": "h",
+   "by": "frame",
+   "dur": 3.4,
+   "map": [
+    [
+     0,
+     500
+    ],
+    [
+     3.4,
+     712
+    ]
+   ],
+   "fx": {
+    "counter": [
+     0.0,
+     3.4,
+     "kills",
+     "KILLS",
+     1440
+    ]
+   }
+  },
+  {
+   "name": "after",
+   "take": "h",
+   "by": "frame",
+   "dur": 2.0,
+   "map": [
+    [
+     0,
+     712
+    ],
+    [
+     2.0,
+     832
+    ]
+   ],
+   "fx": {
+    "counter": [
+     0.0,
+     2.0,
+     "kills",
+     "KILLS",
+     1440
+    ]
+   }
+  },
+  {
+   "name": "end",
+   "take": "h",
+   "by": "frame",
+   "dur": 1.8,
+   "map": [
+    [
+     0,
+     832
+    ],
+    [
+     1.8,
+     886
+    ]
+   ],
+   "fx": {
+    "dim": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.4,
+      0.35
+     ]
+    ]
+   }
+  }
  ],
  "texts": [
-  {"t0": 0.05, "t1": 2.3, "lines": [["ONE SWING.", "#ffffff", 120], ["41 SHADOWS.", "#ffd23f", 150]], "y": 120},
-  {"t0": 2.6, "t1": 4.75, "lines": [["80 SHADOWS", "#c07bff", 140], ["CLOSING IN", "#ffffff", 110]], "y": 120},
-  {"t0": 4.8, "t1": 7.0, "lines": [["SHE DOESN'T RUN.", "#ffffff", 96], ["SHE SPINS.", "#ffd23f", 150]], "y": 120},
-  {"t0": 7.05, "t1": 10.4, "lines": [["360° SCYTHE", "#ffd23f", 140], ["NOTHING ESCAPES", "#ffffff", 100]], "y": 120},
-  {"t0": 10.45, "t1": 12.4, "lines": [["140 DOWN", "#ffd23f", 150], ["ZERO LEFT", "#ffffff", 110]], "y": 120}
+  {
+   "t0": 0.05,
+   "t1": 2.3,
+   "lines": [
+    [
+     "ONE SWING.",
+     "#ffffff",
+     120
+    ],
+    [
+     "41 SHADOWS.",
+     "#ffd23f",
+     150
+    ]
+   ],
+   "y": 120
+  },
+  {
+   "t0": 2.6,
+   "t1": 4.75,
+   "lines": [
+    [
+     "80 SHADOWS",
+     "#c07bff",
+     140
+    ],
+    [
+     "CLOSING IN",
+     "#ffffff",
+     110
+    ]
+   ],
+   "y": 120
+  },
+  {
+   "t0": 4.8,
+   "t1": 7.0,
+   "lines": [
+    [
+     "NO RUNNING.",
+     "#ffffff",
+     96
+    ],
+    [
+     "JUST SPINNING.",
+     "#ffd23f",
+     150
+    ]
+   ],
+   "y": 120
+  },
+  {
+   "t0": 7.05,
+   "t1": 10.4,
+   "lines": [
+    [
+     "360\u00b0 SCYTHE",
+     "#ffd23f",
+     140
+    ],
+    [
+     "NOTHING ESCAPES",
+     "#ffffff",
+     100
+    ]
+   ],
+   "y": 120
+  },
+  {
+   "t0": 10.45,
+   "t1": 12.4,
+   "lines": [
+    [
+     "140 DOWN",
+     "#ffd23f",
+     150
+    ],
+    [
+     "ZERO LEFT",
+     "#ffffff",
+     110
+    ]
+   ],
+   "y": 120
+  }
  ],
  "stamps": [],
- "kai": {"voice": "/root/build/r48/voice/voice.json", "lines": [
-   [0.15, "One swing. Forty-one shadows.", 4],
-   [2.7, "Eighty shadows close in.", 2],
-   [4.9, "She doesn't run. She spins.", 3],
-   [7.1, "Her scythe hits all around her.", 4],
-   [10.5, "A hundred forty down. Zero left.", 3],
-   [12.6, "Angel or ronin?", 1]]},
+ "kai": {
+  "voice": "/root/build/r48/voice/voice.json",
+  "lines": [
+   [
+    0.15,
+    "One swing. Forty-one shadows.",
+    4
+   ],
+   [
+    2.7,
+    "Eighty shadows close in.",
+    2
+   ],
+   [
+    4.9,
+    "No running. Just spinning.",
+    3
+   ],
+   [
+    7.1,
+    "The scythe hits all around.",
+    4
+   ],
+   [
+    10.5,
+    "A hundred forty down. Zero left.",
+    3
+   ],
+   [
+    12.6,
+    "Angel or ronin?",
+    1
+   ]
+  ]
+ },
  "pill": "SERAPHIEL",
- "endcard": {"t0": 12.4, "a": "ANGEL", "b": "RONIN", "q": "WHO WINS?"}
+ "endcard": {
+  "t0": 12.4,
+  "a": "ANGEL",
+  "b": "RONIN",
+  "q": "WHO WINS?"
+ }
 }

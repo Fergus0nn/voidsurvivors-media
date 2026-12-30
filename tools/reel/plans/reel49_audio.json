@@ -1,0 +1,31 @@
+{
+ "video": "/root/build/r49/reel49_noaudio.mp4",
+ "out": "/root/build/r49/reel49_final.mp4",
+ "work": "/root/build/r49/audio",
+ "sfx_dir": "/home/claude/voidsurvivors-game/assets/audio/sfx",
+ "music": "/home/claude/voidsurvivors-game/assets/audio/music/hra_boj.ogg",
+ "music_start": 48.0,
+ "bed_lufs": -16,
+ "duck_db": 4,
+ "target": -14,
+ "fade_out": 1.0,
+ "music_dips": [[2.3, 2.6, -8, 0.05]],
+ "accents": [
+  [0.0, "cerna_dira", -8, 2.2],
+  [0.05, "vakuum", -10, 0.6],
+  [2.3, "vakuum", -12, 0.3],
+  [2.68, "gravitacni_boure", -4, 3.4],
+  [3.4, "portal", -13, 0.8],
+  [4.7, "cerna_dira", -11, 3.2],
+  [8.7, "slunce_vystraha", -10, 1.3],
+  [10.9, "cerna_dira", -11, 2.0],
+  [13.1, "udalost_konec", -10, 1.6]
+ ],
+ "action": [[0.0, 2.3], [4.6, 8.6], [10.8, 13.1]],
+ "action_db": -14,
+ "seed": 49,
+ "voice": "/root/build/r49/voice/voice.json",
+ "voice_lufs": -15,
+ "voice_duck_db": 8,
+ "voice_duck_sfx_db": 4
+}

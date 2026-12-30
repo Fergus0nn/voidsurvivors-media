@@ -1,0 +1,393 @@
+{
+ "fps": 60,
+ "takes": {
+  "storm": {
+   "frames": "/root/build/rec/out_storm/f%08d.png",
+   "log": "/root/build/rec/out_storm/storm_log.jsonl"
+  }
+ },
+ "segments": [
+  {
+   "name": "hook",
+   "take": "storm",
+   "by": "frame",
+   "dur": 2.3,
+   "map": [
+    [
+     0,
+     560
+    ],
+    [
+     2.3,
+     700
+    ]
+   ],
+   "fx": {
+    "flash": [
+     [
+      0.02,
+      140
+     ]
+    ],
+    "punch": [
+     [
+      0.0,
+      0.06
+     ]
+    ],
+    "aberr": [
+     [
+      0.0,
+      0.45,
+      10
+     ]
+    ]
+   }
+  },
+  {
+   "name": "rewind",
+   "take": "storm",
+   "by": "frame",
+   "dur": 0.25,
+   "map": [
+    [
+     0,
+     700
+    ],
+    [
+     0.25,
+     72
+    ]
+   ],
+   "fx": {
+    "rewind": true
+   }
+  },
+  {
+   "name": "storm",
+   "take": "storm",
+   "by": "frame",
+   "dur": 2.05,
+   "map": [
+    [
+     0,
+     72
+    ],
+    [
+     2.05,
+     160
+    ]
+   ],
+   "fx": {
+    "flash": [
+     [
+      0.16,
+      150
+     ]
+    ],
+    "shake": [
+     [
+      0.18,
+      14
+     ]
+    ],
+    "tags": [
+     [
+      0.35,
+      2.05,
+      "hero",
+      "YOU",
+      "#5ff2ff"
+     ],
+     [
+      0.3,
+      2.05,
+      "hole",
+      "THE STORM",
+      "#c07bff"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "pull",
+   "take": "storm",
+   "by": "frame",
+   "dur": 4.0,
+   "map": [
+    [
+     0,
+     160
+    ],
+    [
+     4.0,
+     404
+    ]
+   ],
+   "fx": {
+    "ellipses": [
+     [
+      0.0,
+      4.0,
+      "p",
+      "#c07bff",
+      "26 m"
+     ]
+    ],
+    "counter": [
+     0.15,
+     4.0,
+     "crushed",
+     "CRUSHED",
+     1470
+    ]
+   }
+  },
+  {
+   "name": "danger",
+   "take": "storm",
+   "by": "frame",
+   "dur": 2.2,
+   "map": [
+    [
+     0,
+     420
+    ],
+    [
+     2.2,
+     560
+    ]
+   ],
+   "fx": {
+    "ellipses": [
+     [
+      0.0,
+      2.2,
+      "d",
+      "#ff6b6b",
+      "18 m"
+     ]
+    ],
+    "tags": [
+     [
+      0.1,
+      2.2,
+      "hero",
+      "YOU",
+      "#5ff2ff"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "lead",
+   "take": "storm",
+   "by": "frame",
+   "dur": 2.3,
+   "map": [
+    [
+     0,
+     700
+    ],
+    [
+     2.3,
+     880
+    ]
+   ],
+   "fx": {
+    "counter": [
+     0.0,
+     2.3,
+     "crushed",
+     "CRUSHED",
+     1470
+    ]
+   }
+  },
+  {
+   "name": "end",
+   "take": "storm",
+   "by": "frame",
+   "dur": 2.1,
+   "map": [
+    [
+     0,
+     880
+    ],
+    [
+     2.1,
+     890
+    ]
+   ],
+   "fx": {
+    "dim": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.4,
+      0.35
+     ]
+    ]
+   }
+  }
+ ],
+ "texts": [
+  {
+   "t0": 0.05,
+   "t1": 2.3,
+   "lines": [
+    [
+     "THIS BLACK HOLE",
+     "#ffffff",
+     100
+    ],
+    [
+     "EATS THE HORDE",
+     "#c07bff",
+     128
+    ]
+   ],
+   "y": 120
+  },
+  {
+   "t0": 2.6,
+   "t1": 4.55,
+   "lines": [
+    [
+     "A GRAVITY STORM",
+     "#ffffff",
+     100
+    ],
+    [
+     "THAT FOLLOWS YOU",
+     "#5ff2ff",
+     116
+    ]
+   ],
+   "y": 120
+  },
+  {
+   "t0": 4.65,
+   "t1": 6.7,
+   "lines": [
+    [
+     "WITHIN 26 METERS",
+     "#ffffff",
+     100
+    ],
+    [
+     "IT PULLS THEM IN",
+     "#c07bff",
+     120
+    ]
+   ],
+   "y": 120
+  },
+  {
+   "t0": 6.75,
+   "t1": 8.55,
+   "lines": [
+    [
+     "...AND CRUSHES",
+     "#ffffff",
+     100
+    ],
+    [
+     "EVERY ONE",
+     "#ff4fd8",
+     140
+    ]
+   ],
+   "y": 120
+  },
+  {
+   "t0": 8.65,
+   "t1": 10.75,
+   "lines": [
+    [
+     "CLOSER THAN 18 m?",
+     "#ffffff",
+     100
+    ],
+    [
+     "IT PULLS YOU TOO",
+     "#ff6b6b",
+     120
+    ]
+   ],
+   "y": 120
+  },
+  {
+   "t0": 10.85,
+   "t1": 13.05,
+   "lines": [
+    [
+     "LEAD THEM IN.",
+     "#ffffff",
+     104
+    ],
+    [
+     "LET IT EAT.",
+     "#ffd23f",
+     140
+    ]
+   ],
+   "y": 120
+  }
+ ],
+ "stamps": [],
+ "kai": {
+  "voice": "/root/build/r49/voice/voice.json",
+  "lines": [
+   [
+    0.15,
+    "This black hole eats the horde.",
+    4
+   ],
+   [
+    2.6,
+    "It's a storm, and it follows you.",
+    2
+   ],
+   [
+    4.7,
+    "Anything within twenty-six meters...",
+    3
+   ],
+   [
+    6.75,
+    "...spirals in and gets crushed.",
+    2
+   ],
+   [
+    8.7,
+    "Get closer than eighteen? You too.",
+    3
+   ],
+   [
+    10.9,
+    "So lead them in. Let it eat.",
+    4
+   ],
+   [
+    13.1,
+    "Use it or run?",
+    1
+   ]
+  ]
+ },
+ "pill": "HOW IT WORKS  #10",
+ "endcard": {
+  "t0": 13.1,
+  "a": "USE IT",
+  "b": "RUN",
+  "q": "YOUR MOVE?"
+ },
+ "grade": {
+  "black": 8,
+  "white": 140,
+  "sat": 1.25
+ }
+}

@@ -310,6 +310,9 @@ class Comp:
         for rg in fx.get("rings", []):
             if rg[0] <= u <= rg[1]:
                 self.draw_ring(ov, take, cam, rg, u - rg[0], min(1.0, (u - rg[0]) / 0.35, (rg[1] - u) / 0.3), r)
+        for el_ in fx.get("ellipses", []):   # [u0, u1, prefix, color, label]: logged screen ellipse g{p}rx/g{p}ry/g{p}cy around gx
+            if el_[0] <= u <= el_[1]:
+                self.draw_ellipse(ov, r, el_, u - el_[0], min(1.0, (u - el_[0]) / 0.35, (el_[1] - u) / 0.3))
         fi = fx.get("field")
         if fi and fi[0] <= u <= fi[1]:
             self.draw_field(ov, r, u - fi[0], min(1.0, (u - fi[0]) / 0.35, (fi[1] - u) / 0.3))
@@ -930,6 +933,34 @@ class Comp:
             dl.rounded_rectangle([x - tw / 2 - 22, y - 30, x + tw / 2 + 22, y + 30], 28, fill=(10, 4, 24, int(215 * a)), outline=c, width=3)
             dl.text((x, y), label, font=f, fill=c, anchor="mm")
 
+    def draw_ellipse(self, ov, r, el_, el, a):
+        """Dashed ellipse logged per frame in screen space (centre gx / g{p}cy, radii g{p}rx / g{p}ry), label pill on top."""
+        pfx, colr = el_[2], el_[3]
+        label = el_[4] if len(el_) > 4 else ""
+        if "gx" not in r or ("g%srx" % pfx) not in r:
+            return
+        cx, cy = float(r["gx"]), float(r["g%scy" % pfx])
+        grow = 0.6 + 0.4 * ease_out(el / 0.5)
+        rx, ry = abs(float(r["g%srx" % pfx])) * grow, abs(float(r["g%sry" % pfx])) * grow
+        pts = [(cx + math.cos(i / 120 * math.tau) * rx, cy + math.sin(i / 120 * math.tau) * ry) for i in range(121)]
+        lay = Image.new("RGBA", ov.size, (0, 0, 0, 0))
+        d = ImageDraw.Draw(lay)
+        c = hexc(colr, int(235 * a))
+        off = int(el * 8) % 4
+        for i in range(1, len(pts)):
+            if (i + off) % 5 != 0:
+                d.line([pts[i - 1], pts[i]], fill=c, width=8)
+        ov.alpha_composite(glow(lay, 9, 1.5))
+        ov.alpha_composite(lay)
+        if label:
+            dl = ImageDraw.Draw(ov)
+            f = font(SYNC, 32)
+            tw = dl.textlength(label, font=f)
+            x = min(max(cx, tw / 2 + 50), self.W - tw / 2 - 50)
+            y = min(max(cy - ry, 520), self.H - 420)
+            dl.rounded_rectangle([x - tw / 2 - 24, y - 32, x + tw / 2 + 24, y + 32], 30, fill=(10, 4, 24, int(220 * a)), outline=c, width=3)
+            dl.text((x, y), label, font=f, fill=c, anchor="mm")
+
     def draw_pulsetimer(self, ui, r, a, T, period):
         """Countdown ring to the next magnetar pulse (r["mt"] seconds left); flashes PULSE! while the wave runs."""
         cx, cy, R = self.W / 2, 1470, 150
@@ -1114,7 +1145,9 @@ class Comp:
     def draw_tag(self, ui, r, who, text, colr, a):
         if who == "boss" and "bx" not in r:
             return
-        x, y = (r["bx"], r["by"]) if who == "boss" else (r["hx"], r["hy"])
+        if who == "hole" and "gx" not in r:
+            return
+        x, y = (r["bx"], r["by"]) if who == "boss" else ((r["gx"], r["gy"]) if who == "hole" else (r["hx"], r["hy"]))
         y -= 230
         d = ImageDraw.Draw(ui)
         f = font(SYNC, 30)
@@ -1373,6 +1406,21 @@ class Comp:
         ui.alpha_composite(Image.fromarray(al.astype(np.uint8), "RGBA"), (int(self.W / 2 - lg2.width / 2), 70))
         q = ec.get("q", "WHICH ONE NEXT?")
         stroke_text(d, (self.W / 2, 400), q, font(ANTON, 92), (255, 255, 255, int(255 * a)), 8)
+        if ec.get("opts"):                # 2x2 grid of choices (e.g. four attacks), no "OR"
+            for i, lab in enumerate(ec["opts"][:4]):
+                kk = ease_out((el - 0.15 - 0.1 * i) / 0.3)
+                if kk <= 0:
+                    continue
+                fill, tc = ((40, 16, 70), (230, 200, 255)) if i in (0, 3) else ((245, 245, 255), (20, 20, 40))
+                cx = self.W / 2 + (-235 if i % 2 == 0 else 235)
+                cy = 545 + (i // 2) * 150
+                w, h = 420 * (0.8 + 0.2 * kk), 118 * (0.8 + 0.2 * kk)
+                pul = 1 + 0.04 * math.sin(el * 7 + i * 2)
+                w, h = w * pul, h * pul
+                d.rounded_rectangle([cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2], 30, fill=fill + (int(240 * kk),),
+                                    outline=(170, 110, 255, int(255 * kk)), width=5)
+                d.text((cx, cy + 2), lab, font=font(ANTON, 60), fill=tc + (int(255 * kk),), anchor="mm")
+            return
         for i, (lab, fill, tc) in enumerate([(ec["a"], (40, 16, 70), (230, 200, 255)), (ec["b"], (245, 245, 255), (20, 20, 40))]):
             kk = ease_out((el - 0.15 - 0.12 * i) / 0.3)
             if kk <= 0:

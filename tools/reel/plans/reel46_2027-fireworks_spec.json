@@ -1,0 +1,33 @@
+{
+ "fps": 60,
+ "takes": {"ny": {"frames": "/root/build/rec/out_ny/f%08d.png", "log": "/root/build/rec/out_ny/ny_log.jsonl"}},
+ "segments": [
+  {"name": "hook", "take": "ny", "by": "frame", "dur": 2.2, "map": [[0, 100], [2.2, 232]], "fx": {"punch": [[0.0, 0.05]]}},
+  {"name": "countdown", "take": "ny", "by": "frame", "dur": 3.0, "map": [[0, 232], [3.0, 412]],
+   "fx": {"punch": [[0.0, 0.04], [1.0, 0.04], [2.0, 0.05]]}},
+  {"name": "boom", "take": "ny", "by": "frame", "dur": 3.2, "map": [[0, 412], [3.2, 604]],
+   "fx": {"flash": [[0.05, 160]], "punch": [[0.05, 0.08]], "shake": [[0.08, 18]], "aberr": [[0.05, 0.7, 10]]}},
+  {"name": "after", "take": "ny", "by": "frame", "dur": 2.0, "map": [[0, 560], [2.0, 616]], "fx": {}},
+  {"name": "end", "take": "ny", "by": "frame", "dur": 2.0, "map": [[0, 616], [2.0, 629]], "fx": {"dim": [[0.0, 0.0], [0.4, 0.35]]}}
+ ],
+ "texts": [
+  {"t0": 0.05, "t1": 2.2, "lines": [["I SPELLED 2027", "#ffffff", 104], ["WITH 55 ENEMIES", "#c07bff", 120]], "y": 120},
+  {"t0": 8.45, "t1": 10.4, "lines": [["SEE YOU", "#ffffff", 110], ["NEXT YEAR", "#ffd23f", 150]], "y": 120}
+ ],
+ "stamps": [
+  {"t0": 2.2, "t1": 3.12, "kind": "text", "text": "3", "color": "#ffffff", "size": 360, "x": 540, "y": 330},
+  {"t0": 3.2, "t1": 4.12, "kind": "text", "text": "2", "color": "#ffffff", "size": 360, "x": 540, "y": 330},
+  {"t0": 4.2, "t1": 5.15, "kind": "text", "text": "1", "color": "#ffd23f", "size": 380, "x": 540, "y": 330},
+  {"t0": 5.3, "t1": 8.35, "kind": "text", "text": "HAPPY 2027!", "color": "#ffd23f", "size": 150, "sub": "FROM THE VOID", "x": 540, "y": 300}
+ ],
+ "kai": {"voice": "/root/build/r46/voice/voice.json", "lines": [
+   [0.15, "I spelled twenty twenty-seven with enemies.", 4],
+   [2.3, "Three.", 2],
+   [3.3, "Two.", 2],
+   [4.3, "One.", 3],
+   [5.4, "Happy new year, survivors!", 4],
+   [8.5, "See you next year.", 3],
+   [10.5, "Heroes or bosses next?", 1]]},
+ "pill": "HAPPY NEW YEAR",
+ "endcard": {"t0": 10.4, "a": "HEROES", "b": "BOSSES", "q": "MORE IN 2027?"}
+}

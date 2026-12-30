@@ -1,8 +1,30 @@
-{"voice": "am_michael", "speed": 1.08, "lines": [
- [0.15, "One swing. Forty-one shadows."],
- [2.7, "Eighty shadows close in."],
- [4.9, "She doesn't run. She spins."],
- [7.1, "Her scythe hits all around her."],
- [10.5, "A hundred forty down. Zero left."],
- [12.6, "Angel or ronin?"]
-]}
+{
+ "voice": "am_michael",
+ "speed": 1.08,
+ "lines": [
+  [
+   0.15,
+   "One swing. Forty-one shadows."
+  ],
+  [
+   2.7,
+   "Eighty shadows close in."
+  ],
+  [
+   4.9,
+   "No running. Just spinning."
+  ],
+  [
+   7.1,
+   "The scythe hits all around."
+  ],
+  [
+   10.5,
+   "A hundred forty down. Zero left."
+  ],
+  [
+   12.6,
+   "Angel or ronin?"
+  ]
+ ]
+}
