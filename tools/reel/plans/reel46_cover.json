@@ -1,8 +1,8 @@
 {
  "out": "v/2026-12-31_REEL46_2027-fireworks_cover.jpg",
  "layout": "single",
- "frames": [{"src": "/root/build/r46/clean_05.40.jpg", "t": 0.0, "focus": [540, 860], "zoom": 1.04}],
- "title": [["HAPPY", "#ffffff"], ["2027", "#ffd23f"]],
- "title_y": 1080,
+ "frames": [{"src": "/root/build/r46/clean_02.00.jpg", "t": 0.0, "focus": [540, 960], "zoom": 1.0}],
+ "title": [["HAPPY NEW YEAR", "#ffd23f"]],
+ "title_y": 790,
  "tag": "VOID SURVIVORS"
 }
