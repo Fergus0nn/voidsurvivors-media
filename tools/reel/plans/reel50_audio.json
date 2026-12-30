@@ -1,0 +1,130 @@
+{
+ "video": "/root/build/r50/reel50_noaudio.mp4",
+ "out": "/root/build/r50/reel50_final.mp4",
+ "work": "/root/build/r50/audio",
+ "sfx_dir": "/home/claude/voidsurvivors-game/assets/audio/sfx",
+ "music": "/home/claude/voidsurvivors-game/assets/audio/music/hra_boj.ogg",
+ "music_start": 0.0,
+ "bed_lufs": -16,
+ "duck_db": 4,
+ "target": -14,
+ "fade_out": 1.0,
+ "music_dips": [
+  [
+   12.55,
+   14.3,
+   -6,
+   0.2
+  ]
+ ],
+ "accents": [
+  [
+   0.0,
+   "zlata_horda",
+   -6,
+   2.4
+  ],
+  [
+   0.5,
+   "sek_0",
+   -4,
+   0.6
+  ],
+  [
+   0.97,
+   "loot",
+   -5,
+   1.2
+  ],
+  [
+   5.37,
+   "sek_1",
+   -4,
+   0.6
+  ],
+  [
+   6.0,
+   "loot",
+   -5,
+   1.2
+  ],
+  [
+   9.41,
+   "sek_2",
+   -4,
+   0.6
+  ],
+  [
+   9.47,
+   "loot",
+   -5,
+   1.2
+  ],
+  [
+   9.8,
+   "loot",
+   -5,
+   1.2
+  ],
+  [
+   10.25,
+   "loot",
+   -5,
+   1.2
+  ],
+  [
+   11.28,
+   "sek_0",
+   -4,
+   0.6
+  ],
+  [
+   11.3,
+   "loot",
+   -5,
+   1.2
+  ],
+  [
+   12.11,
+   "sek_1",
+   -4,
+   0.6
+  ],
+  [
+   12.13,
+   "loot",
+   -5,
+   1.2
+  ],
+  [
+   12.53,
+   "loot",
+   -5,
+   1.2
+  ],
+  [
+   12.6,
+   "udalost_konec",
+   -6,
+   1.6
+  ],
+  [
+   14.3,
+   "vypad_1",
+   -11,
+   0.6
+  ]
+ ],
+ "action": [
+  [
+   2.5,
+   12.5
+  ]
+ ],
+ "action_db": -15,
+ "seed": 50,
+ "voice": "/root/build/r50/voice/voice.json",
+ "voice_lufs": -15,
+ "voice_duck_db": 8,
+ "voice_duck_sfx_db": 4
+}

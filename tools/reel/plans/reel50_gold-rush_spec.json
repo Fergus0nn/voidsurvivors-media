@@ -1,0 +1,399 @@
+{
+ "fps": 30,
+ "takes": {
+  "g": {
+   "frames": "/root/build/rec/out_gold/f%08d.png",
+   "log": "/root/build/rec/out_gold/gold_log.jsonl"
+  }
+ },
+ "segments": [
+  {
+   "name": "hook",
+   "take": "g",
+   "by": "frame",
+   "dur": 2.5,
+   "map": [
+    [
+     0,
+     140
+    ],
+    [
+     2.5,
+     230
+    ]
+   ],
+   "fx": {
+    "counter": [
+     0.0,
+     2.5,
+     "caught",
+     "/ 14 CAUGHT",
+     1470
+    ],
+    "timer": [
+     0.0,
+     2.5,
+     "gleft",
+     "SECONDS LEFT",
+     540,
+     600
+    ],
+    "punch": [
+     [
+      0.0,
+      0.05
+     ]
+    ],
+    "flash": [
+     [
+      0.55,
+      90
+     ]
+    ]
+   }
+  },
+  {
+   "name": "chase1",
+   "take": "g",
+   "by": "frame",
+   "dur": 2.5,
+   "map": [
+    [
+     0,
+     230
+    ],
+    [
+     2.5,
+     305
+    ]
+   ],
+   "fx": {
+    "counter": [
+     0.0,
+     2.5,
+     "caught",
+     "/ 14 CAUGHT",
+     1470
+    ],
+    "timer": [
+     0.0,
+     2.5,
+     "gleft",
+     "SECONDS LEFT",
+     540,
+     600
+    ]
+   }
+  },
+  {
+   "name": "catch2",
+   "take": "g",
+   "by": "frame",
+   "dur": 2.8,
+   "map": [
+    [
+     0,
+     305
+    ],
+    [
+     2.8,
+     397
+    ]
+   ],
+   "fx": {
+    "counter": [
+     0.0,
+     2.8,
+     "caught",
+     "/ 14 CAUGHT",
+     1470
+    ],
+    "timer": [
+     0.0,
+     2.8,
+     "gleft",
+     "SECONDS LEFT",
+     540,
+     600
+    ],
+    "punch": [
+     [
+      0.3,
+      0.05
+     ]
+    ]
+   }
+  },
+  {
+   "name": "chase2",
+   "take": "g",
+   "by": "frame",
+   "dur": 2.6,
+   "map": [
+    [
+     0,
+     397
+    ],
+    [
+     2.6,
+     599
+    ]
+   ],
+   "fx": {
+    "counter": [
+     0.0,
+     2.6,
+     "caught",
+     "/ 14 CAUGHT",
+     1470
+    ],
+    "timer": [
+     0.0,
+     2.6,
+     "gleft",
+     "SECONDS LEFT",
+     540,
+     600
+    ]
+   }
+  },
+  {
+   "name": "chase3",
+   "take": "g",
+   "by": "frame",
+   "dur": 2.2,
+   "map": [
+    [
+     0,
+     599
+    ],
+    [
+     2.2,
+     986
+    ]
+   ],
+   "fx": {
+    "counter": [
+     0.0,
+     2.2,
+     "caught",
+     "/ 14 CAUGHT",
+     1470
+    ],
+    "timer": [
+     0.0,
+     2.2,
+     "gleft",
+     "SECONDS LEFT",
+     540,
+     600
+    ]
+   }
+  },
+  {
+   "name": "timeup",
+   "take": "g",
+   "by": "frame",
+   "dur": 1.7,
+   "map": [
+    [
+     0,
+     986
+    ],
+    [
+     1.7,
+     1040
+    ]
+   ],
+   "fx": {
+    "counter": [
+     0.0,
+     1.7,
+     "caught",
+     "/ 14 CAUGHT",
+     1470
+    ]
+   }
+  },
+  {
+   "name": "end",
+   "take": "g",
+   "by": "frame",
+   "dur": 1.7,
+   "map": [
+    [
+     0,
+     1040
+    ],
+    [
+     1.7,
+     1085
+    ]
+   ],
+   "fx": {
+    "dim": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.4,
+      0.4
+     ]
+    ]
+   }
+  }
+ ],
+ "texts": [
+  {
+   "t0": 0.05,
+   "t1": 2.5,
+   "lines": [
+    [
+     "14 GOLDEN GHOSTS",
+     "#ffd23f",
+     118
+    ],
+    [
+     "28 SECONDS",
+     "#ffffff",
+     120
+    ]
+   ],
+   "y": 120
+  },
+  {
+   "t0": 2.6,
+   "t1": 4.95,
+   "lines": [
+    [
+     "THEY RUN",
+     "#ffffff",
+     120
+    ],
+    [
+     "WHEN YOU GET CLOSE",
+     "#ffd23f",
+     104
+    ]
+   ],
+   "y": 120
+  },
+  {
+   "t0": 5.05,
+   "t1": 7.75,
+   "lines": [
+    [
+     "ONE VOID CUT",
+     "#c07bff",
+     120
+    ],
+    [
+     "ONE GHOST",
+     "#ffd23f",
+     140
+    ]
+   ],
+   "y": 120
+  },
+  {
+   "t0": 7.85,
+   "t1": 10.35,
+   "lines": [
+    [
+     "EVERY CATCH",
+     "#ffffff",
+     110
+    ],
+    [
+     "DROPS GEMS",
+     "#5ff2ff",
+     140
+    ]
+   ],
+   "y": 120
+  },
+  {
+   "t0": 10.45,
+   "t1": 12.55,
+   "lines": [
+    [
+     "THE CLOCK",
+     "#ffffff",
+     110
+    ],
+    [
+     "IS RUNNING OUT",
+     "#ff6b6b",
+     124
+    ]
+   ],
+   "y": 120
+  }
+ ],
+ "stamps": [
+  {
+   "t0": 12.65,
+   "t1": 14.3,
+   "kind": "text",
+   "text": "TIME'S UP",
+   "color": "#ff6b6b",
+   "size": 150,
+   "sub": "8 / 14 CAUGHT",
+   "x": 540,
+   "y": 330
+  }
+ ],
+ "kai": {
+  "voice": "/root/build/r50/voice/voice.json",
+  "lines": [
+   [
+    0.15,
+    "Fourteen golden ghosts. Catch them all.",
+    4
+   ],
+   [
+    2.6,
+    "They flee the moment you get close.",
+    2
+   ],
+   [
+    5.2,
+    "One void cut, one ghost.",
+    3
+   ],
+   [
+    8.0,
+    "Every catch drops gems.",
+    2
+   ],
+   [
+    10.6,
+    "The clock is running out...",
+    3
+   ],
+   [
+    12.8,
+    "Eight out of fourteen.",
+    2
+   ],
+   [
+    14.4,
+    "Can you beat eight?",
+    1
+   ]
+  ]
+ },
+ "pill": "GOLD RUSH",
+ "endcard": {
+  "t0": 14.3,
+  "a": "EASY",
+  "b": "NO WAY",
+  "q": "CAN YOU BEAT 8?"
+ },
+ "grade": {
+  "black": 8,
+  "white": 140,
+  "sat": 1.25
+ }
+}
