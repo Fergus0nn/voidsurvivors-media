@@ -1,0 +1,31 @@
+{
+ "video": "/root/build/r48/reel48_noaudio.mp4",
+ "out": "/root/build/r48/reel48_final.mp4",
+ "work": "/root/build/r48/audio",
+ "sfx_dir": "/home/claude/voidsurvivors-game/assets/audio/sfx",
+ "music": "/home/claude/voidsurvivors-game/assets/audio/music/hra_boj.ogg",
+ "music_start": 30.0,
+ "bed_lufs": -16,
+ "duck_db": 4,
+ "target": -14,
+ "fade_out": 1.0,
+ "music_dips": [[2.3, 2.55, -8, 0.05]],
+ "accents": [
+  [0.47, "kosa_1", -4, 0.8], [0.52, "smrt_0", -8, 0.5], [0.58, "smrt_2", -9, 0.5], [0.66, "smrt_1", -10, 0.5],
+  [2.3, "vakuum", -12, 0.4],
+  [2.6, "prazdnota_septani", -12, 1.6],
+  [5.14, "kosa_2", -4, 0.8], [5.2, "smrt_1", -8, 0.5], [5.3, "smrt_0", -9, 0.5],
+  [6.84, "kosa_0", -5, 0.7], [6.9, "smrt_2", -9, 0.5],
+  [7.42, "kosa_1", -7, 0.6],
+  [8.62, "kosa_2", -4, 0.8], [8.68, "smrt_0", -8, 0.5], [8.78, "smrt_1", -9, 0.5],
+  [10.37, "kosa_0", -5, 0.7], [10.45, "smrt_2", -9, 0.5],
+  [10.8, "loot", -13, 0.8]
+ ],
+ "action": [[0.5, 1.6], [5.17, 5.9], [6.84, 7.3], [8.64, 9.3], [10.37, 10.9]],
+ "action_db": -14,
+ "seed": 48,
+ "voice": "/root/build/r48/voice/voice.json",
+ "voice_lufs": -15,
+ "voice_duck_db": 8,
+ "voice_duck_sfx_db": 4
+}
