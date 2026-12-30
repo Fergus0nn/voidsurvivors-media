@@ -1,0 +1,8 @@
+{
+ "out": "v/2027-01-02_REEL50_gold-rush_cover.jpg",
+ "layout": "single",
+ "frames": [{"src": "/root/build/r50/clean_01.20.jpg", "t": 0.0, "focus": [540, 960], "zoom": 1.06}],
+ "title": [["GOLD", "#ffd23f"], ["RUSH", "#ffffff"]],
+ "title_y": 1150,
+ "tag": "VOID SURVIVORS"
+}
