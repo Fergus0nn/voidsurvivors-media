@@ -618,6 +618,14 @@ Video files (v/): only FINAL published versions, named `v/YYYY-MM-DD_TYPE##_slug
 - Followers unchanged since the last log (TT 202, IG 5, YT 4; **+5 since 11-06**); the TikTok decline (−2 during the gap) stopped at 202 on 12-27/28.
 - Best-time (Wed 30): TikTok 10:00 1,432 and 18:00 1,386 = the two peaks (12:00 1,359 third); IG 10:00 6,506 peak, 18:00 4,869 best evening hour; YT 16:00 12,033 peak. The scheduled hours match exactly → **no hour or caption changes.**
 
+### 2026-12-30 (daily run)
+- All posts PUBLISHED, no ERROR (REEL 43 10:00 and REEL 44 18:00 / YT 16:00 today on TT/IG/YT). Scheduled through Sun 01-03 (REEL 45–52, 2 per day) → 4 future days, **new reels needed from Mon 01-04.**
+- **The restart test passed on TikTok and Instagram (n = 1, so a strong signal, not proof).** REEL 42 "This Samurai Has 33 Bones" (engine making-of, first post after 12 days at 0 views, holiday week): **TikTok 899 views @ ~28.6 h = the best TikTok day 1 in the log** (previous best REEL 36 694; engine band 451–694; gameplay batch REEL 37–41 227–752) with **5.0 s avg watch of 17 s** (engine range 3.4–5.8 s), 100 % For You. **Instagram 103 reach on day 1, skip 44.0 %** (best ever 43.6 %, REEL 29), avg watch 5.1 s (≈ best ever). The 12-17/12-21 question "engine making-of vs account dip": a cold account after a 12-day gap did NOT start low with an engine making-of → points to format, not a general account decline. Still confounded by topic (new hero) and by being the first post after a gap (possible "fresh post" push) – REEL 43–52 will tell whether it holds.
+- Engagement is still the weak spot: 3 likes, 0 comments, 0 shares on 899 TikTok views; 1 like on IG. The A-vs-B question "Katana or scythe?" got no answers yet.
+- YouTube: per-video data still ends at 12-16 (REEL 42 not synced); judge it at ≥ 4 days against the making-of band 943–1,150.
+- Followers unchanged (TT 202, IG 5, YT 4; **+5 since 11-06**); the TikTok decline stopped at 202.
+- Best-time (Thu 31 + Fri 1): TikTok 10:00 1,471 / 1,379 peak, 12:00 1,299 / 1,251, 18:00 1,378 / 1,222; IG 10:00 6,275 / 6,734 peak, 18:00 5,078 / 4,418; YT 16:00 11,979 / 10,698 peak. Scheduled hours match → **no hour or caption changes.** Note: these curves don't model New Year's Eve / New Year's Day (evenings out, late mornings); no data from this account to justify moving REEL 46/47, so left as planned – compare those two days separately.
+
 ## Discord – týdenní updaty
 - Každý pátek 18:00 (Praha) post do #🚀・updates (oznamovací kanál, publikovat), ping @🔔 Update Ping.
 - Zdroj: stats/changelog.md, sekce Unreleased. Každou změnu ve hře hned zapsat do changelogu.

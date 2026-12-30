@@ -1302,3 +1302,27 @@ Followers: TikTok 202 (12-28), Instagram 5, YouTube 4. **Total follower change s
 Scheduled ahead (checked 12-29 → 2027-01-12): Wed 12-30 10:00 REEL 43 "It Bites Where You'll Be" (TT 492298323 / IG 492298291 / YT 492298338) and REEL 44 "One Cut. 14 Shadows." (YT 492327735 16:00, TT 492327698 + IG 492327668 18:00). All autoPublish = true, covers as set. Nothing from Thu 12-31.
 
 No changes made: hours already match Metricool best-time for Wed 30 (TT 10:00 1,432 / 18:00 1,386; IG 10:00 6,506 / 18:00 4,869; YT 16:00 12,033 peak) and captions/titles follow the rules (A-vs-B endings "Brake or boost?" / "Fair or broken?", keyword YT titles, no banned line, no AI/free/play/Steam claims). **Only 1 future day left (12-30) → new reels needed from Thu 12-31.**
+
+## 2026-12-30 (run 21:45 CET)
+**Both of today's reels went out on time on all three networks – all PUBLISHED, no ERROR:** REEL 43 "It Bites Where You'll Be" 10:00 (TT 492298323 [link](https://www.tiktok.com/@void.survivors/video/7725020919147613479), IG 492298291 [link](https://www.instagram.com/reel/DhkS3lDAKCP/), YT 492298338 [link](https://www.youtube.com/shorts/uxh4Lu1pdXY)) and REEL 44 "One Cut. 14 Shadows." (YT 492327735 16:00 [link](https://www.youtube.com/shorts/SuKFKRy8rAM), TT 492327698 18:00 [link](https://www.tiktok.com/@void.survivors/video/7725145942071987489), IG 492327668 18:00 [link](https://www.instagram.com/reel/DhlJjT4KTlm/)). Neither is in Metricool analytics yet (TT/IG per-post lists end at REEL 42).
+
+| Post | Network | Age | Views | Reach | Likes | Com. | Shares | Saves | Avg watch | Other |
+|---|---|---|---|---|---|---|---|---|---|---|
+| REEL 42 Samurai 33 Bones (17 s) | TikTok | ~28.6 h | **899** | 0 (not synced) | 3 | 0 | 0 | 0 | **5.0 s** | 100 % For You |
+| REEL 42 Samurai 33 Bones | Instagram | ~28.5 h | 108 | 103 | 1 | 0 | 0 | 0 | 5.1 s | skip **44.0 %**, view rate 56 % |
+| REEL 42 Samurai 33 Bones | YouTube | ~28 h | not synced | – | – | – | – | – | – | per-video list ends at 12-16 |
+| REEL 43 It Bites Where You'll Be | TT / IG / YT | ~11.7 h | not synced | – | – | – | – | – | – | PUBLISHED 10:00 |
+| REEL 44 One Cut. 14 Shadows. | TT / IG / YT | ~3.7–5.7 h | not synced | – | – | – | – | – | – | PUBLISHED 18:00 (YT 16:00) |
+
+| Network | Metric | 12-24 | 12-25 | 12-26 | 12-27 | 12-28 | 12-29 |
+|---|---|---|---|---|---|---|---|
+| TikTok | account video views (TKEV12) | 0 | 0 | 0 | 0 | **0** | not synced |
+| YouTube | channel views (YTEV02) | 3 | 1 | 4 | **1** | not synced | – |
+| Instagram | reel views (IGEV23) | – | – | – | – | – | **108** |
+| TikTok | followers (TKEV07) | 204 | 204 | 203 | 202 | 202 | 202 |
+
+Followers: TikTok 202 (12-29), Instagram 5 (12-29), YouTube 4 (12-30). **Total follower change since start: +5** (TT −4, IG +5, YT +4; since last log: 0).
+
+Scheduled ahead (checked 12-29 → 2027-01-13): 8 reels × 3 posts, all PENDING, autoPublish = true, IG videoThumbnailUrl / TT videoCoverMilliseconds / YT no thumbnail as set – Thu 12-31 REEL 45 10:00 + REEL 46 (YT 16:00, TT/IG 18:00), Fri 01-01 REEL 47 10:00 + REEL 48, Sat 01-02 REEL 49 10:00 + REEL 50, Sun 01-03 REEL 51 10:00 + REEL 52. Nothing from Mon 01-04.
+
+No changes made: hours match Metricool best-time for Thu 31 / Fri 1 (TT 10:00 1,471 / 1,379 peak, 18:00 1,378 / 1,222; IG 10:00 6,275 / 6,734 peak; YT 16:00 11,979 / 10,698 peak) and captions/titles follow the rules (A-vs-B endings, keyword YT titles, no banned line, no AI/free/play/Steam claims). **4 future days left (12-31 … 01-03) → new reels needed from Mon 01-04.**
