@@ -626,6 +626,16 @@ Video files (v/): only FINAL published versions, named `v/YYYY-MM-DD_TYPE##_slug
 - Followers unchanged (TT 202, IG 5, YT 4; **+5 since 11-06**); the TikTok decline stopped at 202.
 - Best-time (Thu 31 + Fri 1): TikTok 10:00 1,471 / 1,379 peak, 12:00 1,299 / 1,251, 18:00 1,378 / 1,222; IG 10:00 6,275 / 6,734 peak, 18:00 5,078 / 4,418; YT 16:00 11,979 / 10,698 peak. Scheduled hours match → **no hour or caption changes.** Note: these curves don't model New Year's Eve / New Year's Day (evenings out, late mornings); no data from this account to justify moving REEL 46/47, so left as planned – compare those two days separately.
 
+### 2026-12-31 (daily run)
+- All posts PUBLISHED, no ERROR (REEL 45 10:00 and REEL 46 "Happy 2027" 18:00 / YT 16:00 today on TT/IG/YT). Scheduled through Sun 01-03 (REEL 47–52) → 3 future days, **new reels needed from Mon 01-04.**
+- **REEL 42 "This Samurai Has 33 Bones" got a TikTok 2nd wave: 899 → 1,750 views on day 2 (+851) = the best TikTok post in the log** (prev. REEL 6 1,620 on 11-20/21). Only the 2nd TikTok post ever to break out after day 1. Unlike REEL 6 (15 likes) it did it with only 5 likes but a high hold (5 s avg of 17 s ≈ 29 %, engine range 3.4–5.8 s) → on TikTok, watch time seems to matter more than likes for the 2nd wave (n = 2 breakouts, so a hypothesis). YouTube also starts strong: 619 views at ~2 days (making-of band 943–1,150 final after 2+ weeks).
+- **The higher TikTok day-1 level holds for the restart batch (n = 3):** REEL 42 899, REEL 43 752 (@ ~35 h), REEL 44 755 (@ ~27.5 h) – all above every day-1 of the 12-08…12-16 batch except REEL 39. Format is not what separates them on day 1: REEL 43 (HOW IT WORKS explainer, 4 s hold, 7 likes = best like count since REEL 6) and REEL 44 (gameplay, 2 s hold) start equal; hold shows up in day 2 (check REEL 43 vs 44 on 01-01).
+- **Instagram record: REEL 43 "It Bites Where You'll Be" = 268 reach / 351 views at ~35 h, skip 34.9 % (best ever, prev. 43.6 %), avg watch 8.1 s of 13.8 s (best ever).** Previous IG reach record REEL 35 193. The cold-open "never stop in the circle" → rewind → explainer structure (a rule the viewer learns) holds best on IG (n = 1). The gameplay reel REEL 44 started at 34 reach (normal weak IG day 1; judge after 48 h).
+- Common thread of the 3 strongest restart numbers (REEL 42 TT+YT, REEL 43 IG): an engine making-of / mechanic explainer with one surprising concrete fact in the hook ("33 bones", "bites where you'll be"). Pure gameplay (REEL 44) is fine on TikTok day 1 but weaker on hold and IG. n = 3 → keep the explainer/making-of share high in the next batch.
+- Engagement still low: 0 comments on all 3 A-vs-B questions across TT/IG/YT. Likes 1–7.
+- Followers: YouTube 4 → 5 (+1, first since 12-14); TT 202, IG 5 → **+6 since 11-06**. ~3,250 TikTok views in 2 days → 0 TikTok follows again.
+- Best-time (Fri 1 – Sun 3): TikTok 10:00 1,379 / 852 / 816 peak, 18:00 1,222 / 709 / 677 best evening hour; IG 10:00 peak every day; YT 16:00 peak every day. Scheduled hours match → **no hour or caption changes.** New Year's Day curves are not modelled (as noted 12-30) – compare REEL 46–48 separately.
+
 ## Discord – týdenní updaty
 - Každý pátek 18:00 (Praha) post do #🚀・updates (oznamovací kanál, publikovat), ping @🔔 Update Ping.
 - Zdroj: stats/changelog.md, sekce Unreleased. Každou změnu ve hře hned zapsat do changelogu.

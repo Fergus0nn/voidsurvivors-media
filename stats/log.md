@@ -1326,3 +1326,34 @@ Followers: TikTok 202 (12-29), Instagram 5 (12-29), YouTube 4 (12-30). **Total f
 Scheduled ahead (checked 12-29 → 2027-01-13): 8 reels × 3 posts, all PENDING, autoPublish = true, IG videoThumbnailUrl / TT videoCoverMilliseconds / YT no thumbnail as set – Thu 12-31 REEL 45 10:00 + REEL 46 (YT 16:00, TT/IG 18:00), Fri 01-01 REEL 47 10:00 + REEL 48, Sat 01-02 REEL 49 10:00 + REEL 50, Sun 01-03 REEL 51 10:00 + REEL 52. Nothing from Mon 01-04.
 
 No changes made: hours match Metricool best-time for Thu 31 / Fri 1 (TT 10:00 1,471 / 1,379 peak, 18:00 1,378 / 1,222; IG 10:00 6,275 / 6,734 peak; YT 16:00 11,979 / 10,698 peak) and captions/titles follow the rules (A-vs-B endings, keyword YT titles, no banned line, no AI/free/play/Steam claims). **4 future days left (12-31 … 01-03) → new reels needed from Mon 01-04.**
+
+## 2026-12-31 (run 21:41 CET)
+**All of today's posts went out on time on all three networks – all PUBLISHED, no ERROR:** REEL 45 "His Ammo Grows Back" 10:00 (TT 493223091 [link](https://www.tiktok.com/@void.survivors/video/7725392360481246497), IG 493223068 [link](https://www.instagram.com/reel/Dhm3h22N3Qm/), YT 493223115 [link](https://www.youtube.com/shorts/-fHJIzLeuOo)) and REEL 46 "Happy 2027" (YT 493364566 16:00 [link](https://www.youtube.com/shorts/zU8XU0heN0g), TT 493364546 18:00 [link](https://www.tiktok.com/@void.survivors/video/7725516418845773089), IG 493364530 18:00 [link](https://www.instagram.com/reel/DhnvIi3htZy/)). Neither is in Metricool analytics yet.
+
+| Post | Network | Age | Views | Reach | Likes | Com. | Shares | Saves | Avg watch | Other |
+|---|---|---|---|---|---|---|---|---|---|---|
+| REEL 42 Samurai 33 Bones (17 s) | TikTok | ~52.6 h | **1,750** (+851) | 691 | 5 | 0 | 0 | 0 | 5 s | 99.9 % For You – **best TikTok post ever** (prev. REEL 6 1,620) |
+| REEL 42 Samurai 33 Bones | Instagram | ~52.5 h | 111 | 108 | 2 | 0 | 0 | 0 | 5.0 s | skip 43.7 %, view rate 56 % |
+| REEL 42 Samurai 33 Bones | YouTube | ~52.5 h | **619** | – | 2 | 0 | 0 | – | 5 s | first sync |
+| REEL 43 It Bites Where You'll Be (13.8 s) | TikTok | ~35.6 h | 752 | 0 (not synced) | **7** | 0 | 0 | 0 | 4 s | 99.9 % For You |
+| REEL 43 It Bites Where You'll Be | Instagram | ~35.5 h | **351** | **268** | 1 | 0 | 0 | 0 | **8.1 s** | skip **34.9 %** (best ever), view rate 65 % |
+| REEL 43 It Bites Where You'll Be | YouTube | ~35.5 h | not synced | – | – | – | – | – | – | |
+| REEL 44 One Cut. 14 Shadows. (13 s) | TikTok | ~27.5 h | 755 | 0 (not synced) | 3 | 0 | 0 | 0 | 2 s | 99.8 % For You |
+| REEL 44 One Cut. 14 Shadows. | Instagram | ~27.5 h | 40 | 34 | 2 | 0 | 0 | 0 | 3.8 s | skip 54.3 % |
+| REEL 44 One Cut. 14 Shadows. | YouTube | ~29.5 h | not synced | – | – | – | – | – | – | |
+| REEL 45 Ammo Grows Back | TT / IG / YT | ~11.7 h | not synced | – | – | – | – | – | – | PUBLISHED 10:00 |
+| REEL 46 Happy 2027 | TT / IG / YT | ~3.7–5.7 h | not synced | – | – | – | – | – | – | PUBLISHED 18:00 (YT 16:00) |
+
+| Network | Metric | 12-25 | 12-26 | 12-27 | 12-28 | 12-29 | 12-30 |
+|---|---|---|---|---|---|---|---|
+| TikTok | account video views (TKEV12) | 0 | 0 | 0 | 0 | **752** | not synced |
+| YouTube | channel views (YTEV02) | 1 | 4 | 1 | 4 | not synced | – |
+| Instagram | reel views (IGEV23) | – | – | – | – | 111 | **391** |
+| TikTok | followers (TKEV07) | 204 | 203 | 202 | 202 | 202 | 202 |
+| YouTube | subscribers (YTEV01) | – | – | 4 | 4 | 4 | 4 (5 on 12-31) |
+
+Followers: TikTok 202 (12-30), Instagram 5 (12-30), YouTube **5** (12-31, +1). **Total follower change since start: +6** (TT −4, IG +5, YT +5; since last log: +1).
+
+Scheduled ahead (checked 12-31 → 2027-01-14): 6 reels × 3 posts, all PENDING, autoPublish = true, IG videoThumbnailUrl / TT videoCoverMilliseconds / YT no thumbnail as set – Fri 01-01 REEL 47 10:00 + REEL 48 (YT 16:00, TT/IG 18:00), Sat 01-02 REEL 49 10:00 + REEL 50, Sun 01-03 REEL 51 10:00 + REEL 52. Nothing from Mon 01-04.
+
+No changes made: hours match Metricool best-time for Fri 1 – Sun 3 (TT 10:00 1,379 / 852 / 816 peak, 18:00 second-best evening; IG 10:00 6,734 / 3,409 / 2,582 peak; YT 16:00 10,698 / 5,880 / 5,648 peak) and captions/titles follow the rules (A-vs-B endings, keyword YT titles, no banned line, no AI/free/play/Steam claims). **3 future days left (01-01 … 01-03) → new reels needed from Mon 01-04.**
