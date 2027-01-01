@@ -636,6 +636,15 @@ Video files (v/): only FINAL published versions, named `v/YYYY-MM-DD_TYPE##_slug
 - Followers: YouTube 4 → 5 (+1, first since 12-14); TT 202, IG 5 → **+6 since 11-06**. ~3,250 TikTok views in 2 days → 0 TikTok follows again.
 - Best-time (Fri 1 – Sun 3): TikTok 10:00 1,379 / 852 / 816 peak, 18:00 1,222 / 709 / 677 best evening hour; IG 10:00 peak every day; YT 16:00 peak every day. Scheduled hours match → **no hour or caption changes.** New Year's Day curves are not modelled (as noted 12-30) – compare REEL 46–48 separately.
 
+### 2027-01-01 (daily run)
+- All posts PUBLISHED, no ERROR (REEL 47 10:00 and REEL 48 18:00 / YT 16:00 today on TT/IG/YT). Scheduled through Sun 01-03 (REEL 49–52) → **only 2 future days, new reels needed from Mon 01-04.**
+- TikTok sync lags: REEL 42–44 unchanged since yesterday, TKEV12 empty for 12-31 – so no new 2nd-wave data; REEL 42 stays the best TikTok post (1,750).
+- **Restart batch TikTok day-1/2 level (n = 5): 899 / 754 / 756 / 727 / 583.** Making-of/explainers (REEL 42, 43, 45) hold 3–5 s avg; gameplay/special (REEL 44, 46) 2–3 s. The New Year special (REEL 46, pure spectacle, no fact in the hook) is the weakest of the batch on TT (583) and IG (skip 55.6 %, early) – holiday evening confounds it, n = 1.
+- **Instagram: skip rate separates the formats more cleanly than reach (n = 5).** Skip: explainers/making-ofs 34.9 % (REEL 43), 40.4 % (REEL 45), 43.7 % (REEL 42) vs gameplay 49.0 % (REEL 44), 55.6 % (REEL 46). Reach: REEL 44 gameplay caught up on day 2 (34 → 102) to the making-of level (108 / 112), so the 12-31 note "gameplay weaker on IG" holds for hold/skip, not for final reach. Only REEL 43 (cold-open rule → explainer) is clearly ahead (279 reach).
+- Engagement: still 0 comments on all 5 A-vs-B questions across TT/IG; likes 1–7. The A-vs-B ending is not producing comments at this account size – worth trying another ending type (cliffhanger / "part 2?" / pinned-comment question) in the next batch, not as a rule yet.
+- Followers unchanged (TT 202, IG 5, YT 5; **+6 since 11-06**). ~3,600 TikTok views in the batch → 0 follows: the reels entertain but don't convert; the profile/series hook is the open issue.
+- Best-time (Sat 2 + Sun 3): TT 10:00 peak, 18:00 best evening; IG 10:00 peak; YT 16:00 peak → scheduled hours match, **no hour or caption changes.**
+
 ## Discord – týdenní updaty
 - Každý pátek 18:00 (Praha) post do #🚀・updates (oznamovací kanál, publikovat), ping @🔔 Update Ping.
 - Zdroj: stats/changelog.md, sekce Unreleased. Každou změnu ve hře hned zapsat do changelogu.

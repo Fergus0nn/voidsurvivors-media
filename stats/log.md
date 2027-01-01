@@ -1357,3 +1357,40 @@ Followers: TikTok 202 (12-30), Instagram 5 (12-30), YouTube **5** (12-31, +1). *
 Scheduled ahead (checked 12-31 → 2027-01-14): 6 reels × 3 posts, all PENDING, autoPublish = true, IG videoThumbnailUrl / TT videoCoverMilliseconds / YT no thumbnail as set – Fri 01-01 REEL 47 10:00 + REEL 48 (YT 16:00, TT/IG 18:00), Sat 01-02 REEL 49 10:00 + REEL 50, Sun 01-03 REEL 51 10:00 + REEL 52. Nothing from Mon 01-04.
 
 No changes made: hours match Metricool best-time for Fri 1 – Sun 3 (TT 10:00 1,379 / 852 / 816 peak, 18:00 second-best evening; IG 10:00 6,734 / 3,409 / 2,582 peak; YT 16:00 10,698 / 5,880 / 5,648 peak) and captions/titles follow the rules (A-vs-B endings, keyword YT titles, no banned line, no AI/free/play/Steam claims). **3 future days left (01-01 … 01-03) → new reels needed from Mon 01-04.**
+
+## 2027-01-01 (run 21:41 CET)
+**All of today's posts went out on time on all three networks – all PUBLISHED, no ERROR:** REEL 47 "This Boss Has 4 Deadly Attacks" 10:00 (TT 493350275 [link](https://www.tiktok.com/@void.survivors/video/7725763074161986855), IG 493350258 [link](https://www.instagram.com/reel/DhpcaS2idK8/), YT 493350288 [link](https://www.youtube.com/shorts/O7QQb3Xmi9A)) and REEL 48 "One Swing. 41 Shadows." (YT 493308057 16:00 [link](https://www.youtube.com/shorts/IR3k-0f6pY8), TT 493308036 18:00 [link](https://www.tiktok.com/@void.survivors/video/7725892809760230689), IG 493308021 18:00 [link](https://www.instagram.com/reel/DhqTtR6gKIA/)). Neither is in Metricool analytics yet.
+
+Note: TikTok per-post numbers of REEL 42–44 are identical to yesterday's (±2) and TKEV12 has no value for 12-31 → the TikTok sync seems to lag; treat TikTok figures as "last synced", not final.
+
+| Post | Network | Age | Views | Reach | Likes | Com. | Shares | Saves | Avg watch | Other |
+|---|---|---|---|---|---|---|---|---|---|---|
+| REEL 42 Samurai 33 Bones (17 s) | TikTok | ~76.6 h | 1,750 (±0, sync lag?) | 1,684 | 5 | 0 | 0 | 0 | 5 s | 99.9 % For You – best TikTok post ever |
+| REEL 42 Samurai 33 Bones | Instagram | ~76.5 h | 111 | 108 | 2 | 0 | 0 | 0 | 5.0 s | skip 43.7 % (final) |
+| REEL 42 Samurai 33 Bones | YouTube | ~76.5 h | 619 (±0) | – | 2 | 0 | 0 | – | 5 s | 58.5 watch min |
+| REEL 43 It Bites Where You'll Be (13.8 s) | TikTok | ~59.6 h | 754 | 721 | 7 | 0 | 0 | 0 | 4 s | 99.9 % For You |
+| REEL 43 It Bites Where You'll Be | Instagram | ~59.5 h | **365** | **279** | 1 | 0 | 0 | 0 | **8.0 s** | skip **34.9 %** – IG record holds |
+| REEL 43 / 44 | YouTube | – | not synced | – | – | – | – | – | – | YT per-video data still ends with REEL 42 |
+| REEL 44 One Cut. 14 Shadows. (13 s) | TikTok | ~52.5 h | 756 | 590 | 3 | 0 | 0 | 0 | 2 s | 99.8 % For You |
+| REEL 44 One Cut. 14 Shadows. | Instagram | ~52.5 h | 114 (+74) | 102 (+68) | 2 | 0 | 0 | 0 | 4.3 s | skip 49.0 % – caught up on day 2 |
+| REEL 45 His Ammo Grows Back (15.2 s) | TikTok | ~35.7 h | **727** | not synced | 1 | 0 | 0 | 0 | 3 s | 99.5 % For You |
+| REEL 45 His Ammo Grows Back | Instagram | ~35.5 h | **125** | **112** | 1 | 0 | 0 | 0 | 4.9 s | skip **40.4 %** (3rd best ever), view rate 59.6 % |
+| REEL 46 Happy 2027 (12.4 s) | TikTok | ~27.7 h | 583 | not synced | 2 | 0 | 0 | 0 | 3 s | 99.5 % For You |
+| REEL 46 Happy 2027 | Instagram | ~27.5 h | 11 | 9 | 2 | 0 | 0 | 0 | 4.7 s | skip 55.6 % (early sync) |
+| REEL 45 / 46 | YouTube | – | not synced | – | – | – | – | – | – | |
+| REEL 47 / 48 | TT / IG / YT | 3.7–11.7 h | not synced | – | – | – | – | – | – | PUBLISHED today |
+
+| Network | Metric | 12-27 | 12-28 | 12-29 | 12-30 | 12-31 | 01-01 |
+|---|---|---|---|---|---|---|---|
+| TikTok | account video views (TKEV12) | 0 | 0 | 752 | **2,548** | not synced | – |
+| YouTube | channel views (YTEV02) | 1 | 4 | 621 | not synced | – | – |
+| Instagram | reel views (IGEV23) | – | – | 111 | 479 | 136 | – |
+| TikTok | followers (TKEV07) | 202 | 202 | 202 | 202 | 202 | – |
+| Instagram | followers (IGEV01) | 5 | 5 | 5 | 5 | 5 | – |
+| YouTube | subscribers (YTEV01) | 4 | 4 | 4 | 4 | 5 | 5 |
+
+Followers: TikTok 202, Instagram 5, YouTube 5. **Total follower change since start: +6** (since last log: 0).
+
+Scheduled ahead (checked 01-01 → 01-15): 4 reels × 3 posts, all PENDING, autoPublish = true, IG videoThumbnailUrl / TT videoCoverMilliseconds / YT no thumbnail as set – Sat 01-02 REEL 49 10:00 + REEL 50 (YT 16:00, TT/IG 18:00), Sun 01-03 REEL 51 10:00 + REEL 52. Nothing from Mon 01-04.
+
+No changes made: hours match Metricool best-time for Sat 2 / Sun 3 (TT 10:00 852 / 816 peak, 18:00 709 / 677 best evening; IG 10:00 3,409 / 2,582 peak, 18:00 best evening; YT 16:00 5,880 / 5,648 peak); captions/titles follow the rules. **Only 2 future days left (01-02, 01-03) → new reels needed from Mon 01-04.**
