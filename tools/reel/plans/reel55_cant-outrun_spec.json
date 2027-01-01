@@ -1,0 +1,326 @@
+{
+ "fps": 30,
+ "takes": {
+  "c": {
+   "frames": "/root/build/rec/out_chase/f%08d.png",
+   "log": "/root/build/rec/out_chase/chase_log.jsonl"
+  }
+ },
+ "segments": [
+  {
+   "name": "hook",
+   "take": "c",
+   "by": "frame",
+   "dur": 2.2,
+   "map": [
+    [
+     0,
+     88
+    ],
+    [
+     2.2,
+     148
+    ]
+   ],
+   "fx": {
+    "markers": [
+     0.0,
+     2.2,
+     "m",
+     20,
+     "#ff4fd8",
+     "",
+     200
+    ],
+    "tags": [
+     [
+      0.1,
+      2.2,
+      "hero",
+      "YOU",
+      "#5ff2ff"
+     ]
+    ],
+    "punch": [
+     [
+      0.0,
+      0.05
+     ]
+    ]
+   }
+  },
+  {
+   "name": "rewind",
+   "take": "c",
+   "by": "frame",
+   "dur": 0.25,
+   "map": [
+    [
+     0,
+     148
+    ],
+    [
+     0.25,
+     49
+    ]
+   ],
+   "fx": {
+    "rewind": true
+   }
+  },
+  {
+   "name": "try",
+   "take": "c",
+   "by": "frame",
+   "dur": 2.15,
+   "map": [
+    [
+     0,
+     49
+    ],
+    [
+     2.15,
+     85
+    ]
+   ],
+   "fx": {
+    "tags": [
+     [
+      0.1,
+      2.15,
+      "hero",
+      "YOU",
+      "#5ff2ff"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "rule42",
+   "take": "c",
+   "by": "frame",
+   "dur": 2.8,
+   "map": [
+    [
+     0,
+     175
+    ],
+    [
+     2.8,
+     313
+    ]
+   ],
+   "fx": {
+    "ellipses": [
+     [
+      0.0,
+      2.8,
+      "f",
+      "#ffd23f",
+      "42 m"
+     ]
+    ],
+    "tags": [
+     [
+      0.0,
+      2.8,
+      "hero",
+      "YOU",
+      "#5ff2ff"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "rule85",
+   "take": "c",
+   "by": "frame",
+   "dur": 3.8,
+   "map": [
+    [
+     0,
+     320
+    ],
+    [
+     3.8,
+     392
+    ]
+   ],
+   "fx": {
+    "markers": [
+     0.0,
+     3.8,
+     "m",
+     20,
+     "#ff4fd8",
+     "",
+     200
+    ],
+    "ellipses": [
+     [
+      0.0,
+      3.8,
+      "f",
+      "#ffd23f",
+      "42 m"
+     ]
+    ],
+    "counter": [
+     0.2,
+     3.8,
+     "recycled",
+     "REAPPEARED IN FRONT",
+     1470
+    ]
+   }
+  },
+  {
+   "name": "end",
+   "take": "c",
+   "by": "frame",
+   "dur": 2.8,
+   "map": [
+    [
+     0,
+     392
+    ],
+    [
+     2.8,
+     476
+    ]
+   ],
+   "fx": {
+    "dim": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.4,
+      0.35
+     ]
+    ]
+   }
+  }
+ ],
+ "texts": [
+  {
+   "t0": 0.05,
+   "t1": 2.2,
+   "lines": [
+    [
+     "YOU CAN'T OUTRUN",
+     "#ffffff",
+     110
+    ],
+    [
+     "THIS HORDE",
+     "#ff4fd8",
+     150
+    ]
+   ],
+   "y": 120
+  },
+  {
+   "t0": 2.5,
+   "t1": 4.55,
+   "lines": [
+    [
+     "TRY IT:",
+     "#ffffff",
+     110
+    ],
+    [
+     "FULL SPEED AWAY",
+     "#5ff2ff",
+     124
+    ]
+   ],
+   "y": 120
+  },
+  {
+   "t0": 4.65,
+   "t1": 7.35,
+   "lines": [
+    [
+     "42 M BEHIND?",
+     "#ffd23f",
+     120
+    ],
+    [
+     "THEY SPRINT 1.5\u00d7 FASTER",
+     "#ffffff",
+     96
+    ]
+   ],
+   "y": 120
+  },
+  {
+   "t0": 7.45,
+   "t1": 11.15,
+   "lines": [
+    [
+     "85 M BEHIND?",
+     "#ff4fd8",
+     120
+    ],
+    [
+     "THEY REAPPEAR IN FRONT",
+     "#ffffff",
+     96
+    ]
+   ],
+   "y": 120
+  }
+ ],
+ "stamps": [],
+ "kai": {
+  "voice": "/root/build/r55/voice/voice.json",
+  "lines": [
+   [
+    0.15,
+    "You can't outrun this horde.",
+    4
+   ],
+   [
+    2.2,
+    "Try it. Fly away at full speed.",
+    2
+   ],
+   [
+    4.6,
+    "Forty-two meters behind? They sprint faster.",
+    3
+   ],
+   [
+    7.4,
+    "Eighty-five meters? They give up...",
+    2
+   ],
+   [
+    9.4,
+    "...and reappear right in front of you.",
+    4
+   ],
+   [
+    11.4,
+    "No escape. Follow for more chaos.",
+    1
+   ]
+  ]
+ },
+ "pill": "HOW IT WORKS  #12",
+ "endcard": {
+  "t0": 11.25,
+  "single": true,
+  "q": "FOLLOW FOR MORE CHAOS",
+  "sub": "NEXT: METEORS THAT AIM",
+  "a": "",
+  "b": ""
+ },
+ "grade": {
+  "black": 8,
+  "white": 145,
+  "sat": 1.25
+ }
+}
