@@ -949,6 +949,8 @@ class Comp:
         dl = ImageDraw.Draw(ov)
         for m in mets:
             x, y, rp, prog, aimed = m[0], m[1], m[2], m[3], m[4]
+            if aimed and not o.get("aimed", True):
+                aimed = 0
             if aimed:
                 c = hexc("#ffd23f", int(255 * a))
                 pul = 1.0 + 0.08 * math.sin(el * 14)

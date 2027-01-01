@@ -1,0 +1,370 @@
+{
+ "fps": 30,
+ "takes": {
+  "m": {
+   "frames": "/root/build/rec/out_meteor/f%08d.png",
+   "log": "/root/build/rec/out_meteor/meteor_log.jsonl"
+  }
+ },
+ "segments": [
+  {
+   "name": "hook",
+   "take": "m",
+   "by": "frame",
+   "dur": 2.3,
+   "map": [
+    [
+     0,
+     77
+    ],
+    [
+     2.3,
+     126
+    ]
+   ],
+   "fx": {
+    "meteors": [
+     0.0,
+     2.3,
+     {
+      "lead": true
+     }
+    ],
+    "tags": [
+     [
+      0.0,
+      2.3,
+      "hero",
+      "YOU",
+      "#5ff2ff"
+     ]
+    ],
+    "shake": [
+     [
+      2.11,
+      14
+     ]
+    ],
+    "punch": [
+     [
+      2.11,
+      0.05
+     ]
+    ]
+   }
+  },
+  {
+   "name": "bridge",
+   "take": "m",
+   "by": "frame",
+   "dur": 0.25,
+   "map": [
+    [
+     0,
+     126
+    ],
+    [
+     0.25,
+     133
+    ]
+   ],
+   "fx": {}
+  },
+  {
+   "name": "circles",
+   "take": "m",
+   "by": "frame",
+   "dur": 2.4,
+   "map": [
+    [
+     0,
+     133
+    ],
+    [
+     2.4,
+     206
+    ]
+   ],
+   "fx": {
+    "meteors": [
+     0.0,
+     2.4,
+     {
+      "all": true,
+      "aimed": false
+     }
+    ]
+   }
+  },
+  {
+   "name": "random",
+   "take": "m",
+   "by": "frame",
+   "dur": 2.05,
+   "map": [
+    [
+     0,
+     206
+    ],
+    [
+     2.05,
+     266
+    ]
+   ],
+   "fx": {
+    "meteors": [
+     0.0,
+     2.05,
+     {
+      "all": true,
+      "aimed": false
+     }
+    ]
+   }
+  },
+  {
+   "name": "aimed",
+   "take": "m",
+   "by": "frame",
+   "dur": 3.6,
+   "map": [
+    [
+     0,
+     325
+    ],
+    [
+     3.6,
+     396
+    ]
+   ],
+   "fx": {
+    "meteors": [
+     0.0,
+     3.6,
+     {
+      "lead": true,
+      "label": "AIMED AHEAD"
+     }
+    ],
+    "tags": [
+     [
+      0.0,
+      3.6,
+      "hero",
+      "YOU",
+      "#5ff2ff"
+     ]
+    ],
+    "shake": [
+     [
+      2.59,
+      12
+     ]
+    ]
+   }
+  },
+  {
+   "name": "zigzag",
+   "take": "m",
+   "by": "frame",
+   "dur": 2.0,
+   "map": [
+    [
+     0,
+     396
+    ],
+    [
+     2.0,
+     416
+    ]
+   ],
+   "fx": {
+    "meteors": [
+     0.0,
+     2.0,
+     {
+      "all": true,
+      "aimed": false
+     }
+    ],
+    "counter": [
+     0.0,
+     2.0,
+     "kills",
+     "CRUSHED BY METEORS",
+     1470
+    ]
+   }
+  },
+  {
+   "name": "end",
+   "take": "m",
+   "by": "frame",
+   "dur": 2.4,
+   "map": [
+    [
+     0,
+     416
+    ],
+    [
+     2.4,
+     446
+    ]
+   ],
+   "fx": {
+    "dim": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.4,
+      0.35
+     ]
+    ]
+   }
+  }
+ ],
+ "texts": [
+  {
+   "t0": 0.05,
+   "t1": 2.3,
+   "lines": [
+    [
+     "THIS METEOR KNEW",
+     "#ffffff",
+     110
+    ],
+    [
+     "WHERE HE'D BE",
+     "#ffd23f",
+     140
+    ]
+   ],
+   "y": 120
+  },
+  {
+   "t0": 2.6,
+   "t1": 4.9,
+   "lines": [
+    [
+     "RED CIRCLE =",
+     "#ff8a3d",
+     120
+    ],
+    [
+     "IMPACT IN 1.4 s",
+     "#ffffff",
+     120
+    ]
+   ],
+   "y": 120
+  },
+  {
+   "t0": 5.0,
+   "t1": 6.95,
+   "lines": [
+    [
+     "MOST LAND",
+     "#ffffff",
+     120
+    ],
+    [
+     "RANDOMLY AROUND YOU",
+     "#ff8a3d",
+     104
+    ]
+   ],
+   "y": 120
+  },
+  {
+   "t0": 7.05,
+   "t1": 10.55,
+   "lines": [
+    [
+     "1 IN 5 AIMS AHEAD",
+     "#ffd23f",
+     110
+    ],
+    [
+     "WHERE YOU'LL BE",
+     "#ffffff",
+     124
+    ]
+   ],
+   "y": 120
+  },
+  {
+   "t0": 10.65,
+   "t1": 12.55,
+   "lines": [
+    [
+     "FLY STRAIGHT = HIT",
+     "#ff6b6b",
+     110
+    ],
+    [
+     "ZIGZAG!",
+     "#5ff2ff",
+     160
+    ]
+   ],
+   "y": 120
+  }
+ ],
+ "stamps": [],
+ "kai": {
+  "voice": "/root/build/r56/voice/voice.json",
+  "lines": [
+   [
+    0.15,
+    "This meteor knew where he'd be.",
+    4
+   ],
+   [
+    2.3,
+    "Meteor shower: red circle, then impact.",
+    2
+   ],
+   [
+    5.0,
+    "Most land randomly around you.",
+    3
+   ],
+   [
+    7.0,
+    "But one in five aims ahead...",
+    2
+   ],
+   [
+    8.8,
+    "...where you'll be in one second.",
+    4
+   ],
+   [
+    10.6,
+    "Fly straight and it gets you.",
+    3
+   ],
+   [
+    12.6,
+    "Tomorrow: the horde's dirty secret.",
+    1
+   ]
+  ]
+ },
+ "pill": "HOW IT WORKS  #13",
+ "endcard": {
+  "t0": 12.6,
+  "single": true,
+  "q": "THE HORDE HAS A SECRET",
+  "sub": "TOMORROW",
+  "a": "",
+  "b": ""
+ },
+ "grade": {
+  "black": 8,
+  "white": 145,
+  "sat": 1.25
+ }
+}
