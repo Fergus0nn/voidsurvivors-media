@@ -4,30 +4,26 @@
  "lines": [
   [
    0.15,
-   "This boss is dead. It's still watching."
+   "This boss is dead. Its heart isn't."
   ],
   [
-   2.4,
+   2.5,
    "Get within fifty-five meters..."
   ],
   [
-   4.2,
-   "...its eye opens and follows you."
+   4.4,
+   "...and its ribs start spawning shadows."
   ],
   [
-   6.2,
-   "Its ribs keep spawning shadows."
-  ],
-  [
-   8.3,
+   6.6,
    "Grab its heart: full health, extra level."
   ],
   [
-   10.6,
+   9.0,
    "But four elites wake up."
   ],
   [
-   12.6,
+   10.9,
    "Would you take the heart?"
   ]
  ]
