@@ -1,5 +1,5 @@
 # 🚀 VOID SURVIVORS – Update #5
-The leaderboards just got a lot more competitive – a brand-new race for the top starts every single day. 🏆
+First update of 2027 – and the leaderboards just got a lot more competitive: a brand-new race for the top starts every single day. 🏆
 
 **⚔️ Gameplay**
 • **Leaderboards by period** – switch between **DAILY, WEEKLY, MONTHLY and ALL TIME** rankings for longest time, most kills and highest level. Days reset at midnight UTC, weeks start on Monday, and only NORMAL runs count – just like your all-time records.
@@ -16,4 +16,4 @@ The leaderboards just got a lot more competitive – a brand-new race for the to
 Found a bug? → <#1567718497579044894> · Got an idea? → <#1567718511344885800>
 See you next Friday, survivors! 🌌
 
-<!-- Draft from the Friday task 25. 12. 2026. No version in the heading: these changes are not in any exported demo yet (last demo v1.5.7, 6. 12.) – add one only if Daniel exports a new demo. Note: last week's post said "yearly" leaderboards; it is ALL TIME now (Daniel 19. 12.). @🔔 Update Ping is added when posting. -->
+<!-- Draft from the Friday task 1. 1. 2027. Update #5 from 25. 12. was never posted (changelog has no ✅ for it), so this is still #5 with the same Unreleased content – nothing new was logged in stats/changelog.md since 19. 12. No version in the heading: these changes are not in any exported demo yet (last demo v1.5.7, 6. 12.) – add one only if Daniel exports a new demo. Note: Update #4 said "yearly" leaderboards; it is ALL TIME now (Daniel 19. 12.). @🔔 Update Ping is added when posting. -->
