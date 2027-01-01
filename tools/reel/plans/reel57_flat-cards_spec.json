@@ -2,8 +2,8 @@
  "fps": 30,
  "takes": {
   "k": {
-   "frames": "/root/build/rec/out_cards/f%08d.png",
-   "log": "/root/build/rec/out_cards/cards_log.jsonl"
+   "frames": "/root/build/rec/out_cards2/f%08d.png",
+   "log": "/root/build/rec/out_cards2/cards2_log.jsonl"
   }
  },
  "segments": [
@@ -101,11 +101,11 @@
    "map": [
     [
      0,
-     417
+     429
     ],
     [
      2.15,
-     481
+     493
     ]
    ],
    "fx": {
@@ -126,11 +126,11 @@
    "map": [
     [
      0,
-     481
+     493
     ],
     [
      1.6,
-     519
+     541
     ]
    ],
    "fx": {
