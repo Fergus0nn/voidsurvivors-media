@@ -1539,8 +1539,11 @@ func drive_vac(t: float) -> void:
 	if t > envf("VH", 0.6) and not st.has("horde"):
 		st["horde"] = t
 		var n := int(envf("VN", 32))
+		var away := p - vc
+		var a0 := atan2(away.z, away.x)
+		var arc := deg_to_rad(envf("VARC", 360.0))
 		for i in n:
-			var aa := TAU * float(i) / float(n) + randf() * 0.3
+			var aa := a0 - arc * 0.5 + arc * (float(i) + randf() * 0.8) / float(n)
 			var rr := randf_range(envf("VR0", 14.0), envf("VR1", 22.0))
 			game.spawn_enemy("stin", p + Vector3(cos(aa), 0, sin(aa)) * rr)
 	var d := Vector3.ZERO
@@ -1580,13 +1583,13 @@ func card_mat(col: Color, bill: bool, fill_a: float = 0.22, grid_a: float = 0.55
 	var img := Image.create(64, 64, false, Image.FORMAT_RGBA8)
 	for y in 64:
 		for x in 64:
-			var edge := x < 3 or y < 3 or x > 60 or y > 60
+			var edge := x < 2 or y < 2 or x > 61 or y > 61
 			var grid := (x % 16 == 0) or (y % 16 == 0)
 			var c := Color(col.r, col.g, col.b, fill_a)
 			if grid:
 				c = Color(col.r, col.g, col.b, grid_a)
 			if edge:
-				c = Color(col.r * 0.5 + 0.5, col.g * 0.5 + 0.5, col.b * 0.5 + 0.5, 1.0) if fill_a < 0.05 else Color(1, 1, 1, 1)
+				c = Color(col.r, col.g, col.b, 0.9)      # no white edges: 150 overlapping cards bloomed into a white blob
 			img.set_pixel(x, y, c)
 	var m := StandardMaterial3D.new()
 	m.albedo_texture = ImageTexture.create_from_image(img)
@@ -1660,11 +1663,14 @@ func drive_cards(t: float) -> void:
 		wipe_x = lerpf(float(st.get("xl", p.x - 20.0)), float(st.get("xr", p.x + 20.0)), u2)
 	st["wipe_x"] = wipe_x
 	st["cardmode"] = mode_c
-	var cb := card_mat(Color("#5ff2ff"), true)
+	var cb := card_mat(Color("#5ff2ff"), true, envf("KFILL", 0.12), envf("KGRID", 0.35))
 	var cb3 := card_mat(Color("#5ff2ff"), true, 0.0, 0.0)
 	var cg := card_mat(Color("#ff4fd8"), true, 0.0, 0.0)
 	var cs := card_mat(Color("#ffd23f"), false, 0.0, 0.0)
+	var sub := maxi(1, int(envf("KSUB", 5)))    # three-card view only on every KSUB-th enemy (readable, no white-out)
+	var idx := 0
 	for e in game.foes:
+		idx += 1
 		var node := e["node"] as Node3D
 		if node == null or not is_instance_valid(node):
 			continue
@@ -1675,7 +1681,8 @@ func drive_cards(t: float) -> void:
 		var bid: int = bmi.get_instance_id()
 		if not st.has("om_%d" % bid):
 			st["om_%d" % bid] = bmi.material_override
-		var card := mode_c == 1 or mode_c == 3
+		var three := mode_c == 3 and idx % sub == 0
+		var card := mode_c == 1 or three
 		if mode_c == 1 and wipe_x > -1.0e8 and node.position.x < wipe_x:
 			card = false
 		bmi.material_override = (cb3 if mode_c == 3 else cb) if card else st["om_%d" % bid]
@@ -1686,7 +1693,7 @@ func drive_cards(t: float) -> void:
 			var cid: int = mi.get_instance_id()
 			if not st.has("om_%d" % cid):
 				st["om_%d" % cid] = mi.material_override
-			if mode_c == 3:
+			if three:
 				mi.material_override = cs if mi.position.y < 0.1 else cg
 			else:
 				mi.material_override = st["om_%d" % cid]
@@ -1924,7 +1931,7 @@ func cam_update(dt: float) -> void:
 				var inb := flat(nd.position).distance_to(vw) < R
 				if inb:
 					frozen += 1
-					if not st.has("slot_%d" % iid) and int(st.get("nslot", 0)) < 24:
+					if not st.has("slot_%d" % iid) and int(st.get("nslot", 0)) < int(envf("VSLOTS", 24)):
 						st["nslot"] = int(st.get("nslot", 0)) + 1
 						st["slot_%d" % iid] = st["nslot"]
 					if st.has("slot_%d" % iid):
@@ -1970,6 +1977,11 @@ func cam_update(dt: float) -> void:
 			var es := cam.unproject_position(game.levi_eye.global_position)
 			rec["ex"] = snappedf(es.x, 0.1)
 			rec["ey"] = snappedf(es.y, 0.1)
+			rec["ewx"] = snappedf(game.levi_eye.global_position.x, 0.01)
+			rec["ewz"] = snappedf(game.levi_eye.global_position.z, 0.01)
+		rec["hwx"] = snappedf(game.levi_heart_pos.x, 0.01)
+		rec["hwz"] = snappedf(game.levi_heart_pos.z, 0.01)
+		rec["eyeyaw"] = snappedf(rad_to_deg(float(st.get("eyeyaw", 0.0))), 0.1)
 		rec["ldist"] = snappedf(flat(game.player.position).distance_to(flat(game.Z_LEVI)), 0.1)
 		for k in ["go", "near", "open", "spawn1", "heart", "away"]:
 			if st.has(k):
