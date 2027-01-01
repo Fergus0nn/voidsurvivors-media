@@ -56,7 +56,8 @@ func keep_calm() -> void:
 	game.next_horde_t = 1.0e9
 	game.ev_next = 1.0e9
 	game.next_boss_t = 1.0e9
-	game.hp = game.max_hp
+	if mode != "vac" and mode != "colossus":
+		game.hp = game.max_hp
 	game.barrier = 1.0e9
 	if game.ev_name != "" and mode != "storm" and OS.get_environment("RPLAN") != "gold":
 		game.end_event(true)
@@ -191,6 +192,37 @@ func setup() -> void:
 		cam_zoom = envf("ZOOM", 1.7)
 		for n in game.get_tree().get_nodes_in_group("zone_label"):
 			(n as Node3D).visible = false
+	if mode == "vac" or mode == "cards":
+		var cv := Vector3(envf("VX", -60.0), 0, envf("VZ", 60.0)) if mode == "vac" else Vector3(envf("KX", -60.0), 0, envf("KZ", 60.0))
+		game.player.position = cv
+		game.velocity = Vector3.ZERO
+		st["c0"] = cv
+		cam_focus = cv
+		cam_zoom = envf("ZOOM", 1.25 if mode == "vac" else 1.8)
+		for n in game.get_tree().get_nodes_in_group("zone_label"):
+			(n as Node3D).visible = false
+	if mode == "colossus":
+		var hz0: Vector3 = flat(game.levi_heart_pos)
+		var dirc := Vector3(envf("LCX", 0.0), 0, envf("LCZ", 1.0)).normalized()
+		# which way the colossus eye looks (world, horizontal) -> camera / hero can come from that side
+		var eo := Vector3(0, 0, 1)
+		if game.levi_eye != null and is_instance_valid(game.levi_eye) and game.levi_root != null:
+			var loc: Vector3 = game.levi_eye.position - Vector3(0, -1.0, 19.0)
+			eo = game.levi_root.global_transform.basis * loc
+			eo.y = 0.0
+			eo = eo.normalized()
+		st["eyeyaw"] = atan2(eo.x, eo.z)
+		if envf("LEYE", 0.0) > 0.5:
+			dirc = eo.rotated(Vector3.UP, deg_to_rad(envf("LDIRADD", 0.0)))
+		var start := hz0 + dirc * envf("LCD", 62.0)
+		game.player.position = start
+		game.velocity = Vector3.ZERO
+		st["c0"] = start
+		st["heartp"] = hz0
+		cam_focus = start.lerp(hz0, 0.4)
+		cam_zoom = envf("ZOOM", 2.0)
+		for n in game.get_tree().get_nodes_in_group("zone_label"):
+			(n as Node3D).visible = false
 	if mode == "ny":
 		var cn := Vector3(envf("NX", -60.0), 0, envf("NZ", 60.0))
 		game.player.position = cn + Vector3(envf("NHX", 0.0), 0, envf("NHZ", 14.0))
@@ -279,6 +311,12 @@ func drive(t: float) -> void:
 		drive_ny(t)
 	elif mode == "storm":
 		drive_storm(t)
+	elif mode == "vac":
+		drive_vac(t)
+	elif mode == "cards":
+		drive_cards(t)
+	elif mode == "colossus":
+		drive_colossus(t)
 	elif mode == "boss":
 		drive_boss(t)
 	elif mode == "ronin":
@@ -1467,6 +1505,246 @@ func drive_boss(t: float) -> void:
 		st["dead"] = t
 	game.test_input = d
 
+## ---- FALSE VACUUM (REEL 54): the bubble is moved next to the hero and drifts east, a horde chases him in,
+## enemies inside crawl at 20 %, the hero loses 3 HP/s inside and flies out again.
+## env: VX/VZ hero start, VBX/VBZ bubble offset, VDX/VDZ drift, VH/VN/VR0/VR1 horde, VIN/VOUT/VORB/VSP2 hero, VOX/VOZ/VFAR exit
+func drive_vac(t: float) -> void:
+	game.hitstop_cd = 1.0
+	game.spawn_clock = 1.0e9
+	game.nova_clock = 99.0
+	game.shot_clock = 1.0
+	game.aim_mode = 0
+	game.mouse_aim = false
+	if game.barrier_node != null:
+		game.barrier_node.layers = 0
+	if game.range_ring != null:
+		game.range_ring.layers = 0
+	var c0: Vector3 = st["c0"]
+	var p := flat(game.player.position)
+	if not st.has("placed") and t > 0.2:
+		st["placed"] = t
+		for e in game.foes:
+			(e["node"] as Node3D).queue_free()
+		game.foes.clear()
+		game.vac_pos = c0 + Vector3(envf("VBX", 0.0), 0, envf("VBZ", -26.0))
+		game.vac_target = game.vac_pos + Vector3(envf("VDX", 60.0), 0, envf("VDZ", 0.0))
+		if game.vac_node != null:
+			game.vac_node.position = game.vac_pos
+	if not st.has("placed"):
+		game.test_input = Vector3.ZERO
+		return
+	if (game.vac_pos as Vector3).distance_to(game.vac_target) < 6.0:
+		game.vac_target = game.vac_pos + Vector3(envf("VDX", 60.0), 0, envf("VDZ", 0.0))
+	var vc: Vector3 = flat(game.vac_pos)
+	if t > envf("VH", 0.6) and not st.has("horde"):
+		st["horde"] = t
+		var n := int(envf("VN", 32))
+		for i in n:
+			var aa := TAU * float(i) / float(n) + randf() * 0.3
+			var rr := randf_range(envf("VR0", 14.0), envf("VR1", 22.0))
+			game.spawn_enemy("stin", p + Vector3(cos(aa), 0, sin(aa)) * rr)
+	var d := Vector3.ZERO
+	var sp := 1.0
+	if t > envf("VIN", 2.0) and t < envf("VOUT", 10.0):
+		if not st.has("go"):
+			st["go"] = t
+		var rel := p - vc
+		var r := rel.length()
+		if not st.has("in") and r > envf("VORB", 5.0) + 1.0:
+			d = -rel / maxf(r, 0.001)
+		else:
+			var radial := rel / maxf(r, 0.001)
+			var tang := Vector3(-radial.z, 0, radial.x)
+			d = tang * 0.6 + radial * clampf((envf("VORB", 5.0) - r) / 3.0, -0.8, 0.8)
+			d += ((game.vac_target as Vector3) - (game.vac_pos as Vector3)).normalized() * 0.25
+			sp = envf("VSP2", 0.45)
+	elif t >= envf("VOUT", 10.0):
+		if not st.has("leave"):
+			st["leave"] = t
+		var dir := Vector3(envf("VOX", 0.7), 0, envf("VOZ", -0.7)).normalized()
+		if p.distance_to(vc) < envf("VFAR", 30.0):
+			d = dir
+	game.test_input = d.normalized() * sp if d.length() > 0.01 else Vector3.ZERO
+	if game.vac_inside and not st.has("in"):
+		st["in"] = t
+	if st.has("in") and not game.vac_inside and not st.has("out"):
+		st["out"] = t
+
+## ---- FLAT CARDS (REEL 57): 150 enemies, then every body becomes a visible grid card, a scan line wipes
+## them back to ghosts, then all three cards per enemy (body, glow, flat shadow) as outlines, then attacks.
+## env: KX/KZ centre, KN/KR0/KR1 horde, KRAD/KW hero circle, K1..K6 phases, ZOOM / ZOOM_K camera
+func card_mat(col: Color, bill: bool, fill_a: float = 0.22, grid_a: float = 0.55) -> StandardMaterial3D:
+	var key := "cm_%s_%s_%s_%s" % [col.to_html(), str(bill), str(fill_a), str(grid_a)]
+	if st.has(key):
+		return st[key]
+	var img := Image.create(64, 64, false, Image.FORMAT_RGBA8)
+	for y in 64:
+		for x in 64:
+			var edge := x < 3 or y < 3 or x > 60 or y > 60
+			var grid := (x % 16 == 0) or (y % 16 == 0)
+			var c := Color(col.r, col.g, col.b, fill_a)
+			if grid:
+				c = Color(col.r, col.g, col.b, grid_a)
+			if edge:
+				c = Color(col.r * 0.5 + 0.5, col.g * 0.5 + 0.5, col.b * 0.5 + 0.5, 1.0) if fill_a < 0.05 else Color(1, 1, 1, 1)
+			img.set_pixel(x, y, c)
+	var m := StandardMaterial3D.new()
+	m.albedo_texture = ImageTexture.create_from_image(img)
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.cull_mode = BaseMaterial3D.CULL_DISABLED
+	if bill:
+		m.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+		m.billboard_keep_scale = true
+	m.render_priority = 3
+	st[key] = m
+	return m
+
+func ground_hit(cam: Camera3D, sp: Vector2) -> Vector3:
+	var o := cam.project_ray_origin(sp)
+	var n := cam.project_ray_normal(sp)
+	if absf(n.y) < 0.0001:
+		return o
+	return o + n * (-o.y / n.y)
+
+func drive_cards(t: float) -> void:
+	game.hitstop_cd = 1.0
+	game.spawn_clock = 1.0e9
+	game.nova_clock = 99.0
+	game.aim_mode = 0
+	game.mouse_aim = false
+	if t < envf("K6", 11.0):
+		game.shot_clock = 1.0
+	if game.barrier_node != null:
+		game.barrier_node.layers = 0
+	if game.range_ring != null:
+		game.range_ring.layers = 0
+	var c0: Vector3 = st["c0"]
+	var p := flat(game.player.position)
+	if not st.has("placed") and t > 0.2:
+		st["placed"] = t
+		for e in game.foes:
+			(e["node"] as Node3D).queue_free()
+		game.foes.clear()
+		var n := int(envf("KN", 150))
+		for i in n:
+			var aa := randf() * TAU
+			var rr := randf_range(envf("KR0", 7.0), envf("KR1", 26.0))
+			var u := randf()
+			var kind := "stin"
+			if u > 0.9:
+				kind = "elita"
+			elif u > 0.8:
+				kind = "bezec"
+			game.spawn_enemy(kind, c0 + Vector3(cos(aa), 0, sin(aa)) * rr)
+	var rel := p - c0
+	var ang := atan2(rel.z, rel.x) + envf("KW", 0.35)
+	var want := c0 + Vector3(cos(ang), 0, sin(ang)) * envf("KRAD", 10.0) - p
+	game.test_input = want.normalized() if (t > 0.5 and want.length() > 0.3) else Vector3.ZERO
+	var k1 := envf("K1", 2.5)
+	var k2 := envf("K2", 5.0)
+	var k3 := envf("K3", 6.6)
+	var k4 := envf("K4", 8.0)
+	var k5 := envf("K5", 10.2)
+	var mode_c := 0
+	if t >= k1 and t < k3:
+		mode_c = 1
+	if t >= k4 and t < k5:
+		mode_c = 3
+	for kk in [["k1", k1], ["k2", k2], ["k3", k3], ["k4", k4], ["k5", k5], ["k6", envf("K6", 11.0)]]:
+		if t >= float(kk[1]) and not st.has(kk[0]):
+			st[kk[0]] = t
+	var wipe_x := -1.0e9
+	if t >= k2 and t < k3:
+		var u2 := clampf((t - k2) / maxf(k3 - k2, 0.01), 0.0, 1.0)
+		wipe_x = lerpf(float(st.get("xl", p.x - 20.0)), float(st.get("xr", p.x + 20.0)), u2)
+	st["wipe_x"] = wipe_x
+	st["cardmode"] = mode_c
+	var cb := card_mat(Color("#5ff2ff"), true)
+	var cb3 := card_mat(Color("#5ff2ff"), true, 0.0, 0.0)
+	var cg := card_mat(Color("#ff4fd8"), true, 0.0, 0.0)
+	var cs := card_mat(Color("#ffd23f"), false, 0.0, 0.0)
+	for e in game.foes:
+		var node := e["node"] as Node3D
+		if node == null or not is_instance_valid(node):
+			continue
+		var body = e["body"]
+		if body == null or not is_instance_valid(body) or not (body is MeshInstance3D):
+			continue
+		var bmi := body as MeshInstance3D
+		var bid: int = bmi.get_instance_id()
+		if not st.has("om_%d" % bid):
+			st["om_%d" % bid] = bmi.material_override
+		var card := mode_c == 1 or mode_c == 3
+		if mode_c == 1 and wipe_x > -1.0e8 and node.position.x < wipe_x:
+			card = false
+		bmi.material_override = (cb3 if mode_c == 3 else cb) if card else st["om_%d" % bid]
+		for ch in node.get_children():
+			if ch == body or not (ch is MeshInstance3D):
+				continue
+			var mi := ch as MeshInstance3D
+			var cid: int = mi.get_instance_id()
+			if not st.has("om_%d" % cid):
+				st["om_%d" % cid] = mi.material_override
+			if mode_c == 3:
+				mi.material_override = cs if mi.position.y < 0.1 else cg
+			else:
+				mi.material_override = st["om_%d" % cid]
+
+## ---- DEAD LEVIATHAN COLOSSUS (REEL 58): the hero flies from LCD m toward the heart at LHP health, the eye opens
+## within 55 m, ribs spawn shadows, the heart = full HP + a level + 4 elites, then he backs off.
+## env: LCX/LCZ or LEYE/LDIRADD start side, LCD, LHP, LGO, LSP, LSP2/LWAIT, LFIRE, LAWAY/LFAR, LTAIL, LDUR,
+##      camera: ZOOM, LFOC/LFOC2, LFOCE (pull toward the eye), LYAW (deg from the eye's side) + LSPIN (deg/s)
+func drive_colossus(t: float) -> void:
+	game.hitstop_cd = 1.0
+	game.spawn_clock = 1.0e9
+	game.nova_clock = 99.0
+	if not st.has("heart") or t < float(st["heart"]) + envf("LFIRE", 0.6):
+		game.shot_clock = 1.0
+	if game.barrier_node != null:
+		game.barrier_node.layers = 0
+	if game.range_ring != null:
+		game.range_ring.layers = 0
+	game.aim_mode = 0
+	game.mouse_aim = false
+	var p: Vector3 = flat(game.player.position)
+	var hz: Vector3 = st["heartp"]
+	if not st.has("placed"):
+		st["placed"] = t
+		for e in game.foes:
+			(e["node"] as Node3D).queue_free()
+		game.foes.clear()
+		game.hp = game.max_hp * envf("LHP", 0.45)
+		st["nfoes"] = 0
+	if not st.has("heart"):
+		var nf: int = game.foes.size()
+		if nf > int(st.get("nfoes", 0)) and t > 0.5:
+			st["ribspawn"] = int(st.get("ribspawn", 0)) + nf - int(st.get("nfoes", 0))
+			if not st.has("spawn1"):
+				st["spawn1"] = t
+		st["nfoes"] = nf
+	if game.levi_open > 0.6 and not st.has("open"):
+		st["open"] = t
+	if flat(game.player.position).distance_to(flat(game.Z_LEVI)) < 55.0 and not st.has("near"):
+		st["near"] = t
+	if game.levi_heart_taken and not st.has("heart"):
+		st["heart"] = t
+	var d := Vector3.ZERO
+	if t > envf("LGO", 1.0) and not st.has("heart"):
+		if not st.has("go"):
+			st["go"] = t
+		var tw := hz - p
+		var sp := envf("LSP", 0.6)
+		if st.has("open") and t < float(st["open"]) + envf("LWAIT", 0.0):
+			sp = envf("LSP2", 0.25)
+		d = tw.normalized() * sp
+	elif st.has("heart"):
+		if not st.has("away"):
+			st["away"] = t
+		var back := (st["c0"] as Vector3) - hz
+		d = back.normalized() * envf("LAWAY", 0.7) if p.distance_to(hz) < envf("LFAR", 26.0) else Vector3.ZERO
+	game.test_input = d
+
 func cam_update(dt: float) -> void:
 	if not cam_ready:
 		return
@@ -1572,6 +1850,19 @@ func cam_update(dt: float) -> void:
 		else:
 			want_f = p.lerp(H, 0.22 if t < 2.0 else 0.0)
 			want_z = 1.15
+	if mode == "vac":
+		want_f = p.lerp(flat(game.vac_pos), envf("VFOC", 0.55)) if st.has("placed") else p
+		want_z = envf("ZOOM", 1.25)
+	if mode == "cards":
+		want_f = p
+		want_z = envf("ZOOM", 1.8)
+		if t >= envf("K4", 8.0) - 0.3 and t < envf("K5", 10.2) - 0.2:
+			want_z = envf("ZOOM_K", 0.95)
+	if mode == "colossus":
+		want_f = p.lerp(st["heartp"], envf("LFOC", 0.4) if not st.has("heart") else envf("LFOC2", 0.25))
+		if envf("LFOCE", 0.0) > 0.0 and not st.has("heart") and game.levi_eye != null and is_instance_valid(game.levi_eye):
+			want_f = want_f.lerp(flat(game.levi_eye.global_position), envf("LFOCE", 0.0))
+		want_z = envf("ZOOM", 2.0)
 	var s := clampf(dt * (5.0 if mode == "hero" or mode == "hole" or mode == "ronin" else (9.0 if mode == "white" else 2.4)), 0.0, 1.0)
 	cam_focus = cam_focus.lerp(want_f, s)
 	cam_zoom = lerpf(cam_zoom, want_z, clampf(dt * (envf("QZRATE", 3.2) if mode == "bhq" else 1.8), 0.0, 1.0))
@@ -1579,6 +1870,8 @@ func cam_update(dt: float) -> void:
 	var off: Vector3 = game.CAM_OFFSET
 	if mode == "levi" and st.has("cam_yaw"):
 		off = game.CAM_OFFSET.rotated(Vector3.UP, float(st["cam_yaw"]))
+	if mode == "colossus" and OS.get_environment("LYAW") != "":
+		off = game.CAM_OFFSET.rotated(Vector3.UP, float(st.get("eyeyaw", 0.0)) + deg_to_rad(envf("LYAW", 0.0) + envf("LSPIN", 0.0) * t))
 	if mode == "ny":
 		var pn := deg_to_rad(envf("NPITCH", 68.0))
 		off = Vector3(0, sin(pn), cos(pn)) * game.CAM_OFFSET.length()
@@ -1606,6 +1899,81 @@ func cam_update(dt: float) -> void:
 	var rec := {"f": frame, "t": snappedf(t, 0.0001), "px": p.x, "pz": p.z, "hx": snappedf(pp.x, 0.1), "hy": snappedf(pp.y, 0.1),
 		"cfx": cam_focus.x, "cfz": cam_focus.z, "cz": cam_zoom, "gt": snappedf(game.t, 0.01), "warp": snappedf(game.hole_warp, 0.001),
 		"future": game.future_on, "foes": game.foes.size(), "ts": Engine.time_scale}
+	if mode == "vac":
+		rec["hp"] = snappedf(game.hp, 0.1)
+		rec["hpmax"] = game.max_hp
+		rec["inside"] = game.vac_inside
+		if game.vac_node != null:
+			var vw: Vector3 = flat(game.vac_pos)
+			var R: float = 15.0 * game.vac_node.scale.x
+			var gs := cam.unproject_position(vw)
+			rec["gx"] = snappedf(gs.x, 0.1)
+			rec["gy"] = snappedf(gs.y, 0.1)
+			var exv := cam.unproject_position(vw + Vector3(R, 0, 0))
+			var env_ := cam.unproject_position(vw + Vector3(0, 0, R))
+			var efv := cam.unproject_position(vw + Vector3(0, 0, -R))
+			rec["gvrx"] = snappedf(exv.x - gs.x, 0.1)
+			rec["gvry"] = snappedf((env_.y - efv.y) * 0.5, 0.1)
+			rec["gvcy"] = snappedf((env_.y + efv.y) * 0.5, 0.1)
+			var frozen := 0
+			for e in game.foes:
+				var nd := e["node"] as Node3D
+				if nd == null or not is_instance_valid(nd):
+					continue
+				var iid: int = nd.get_instance_id()
+				var inb := flat(nd.position).distance_to(vw) < R
+				if inb:
+					frozen += 1
+					if not st.has("slot_%d" % iid) and int(st.get("nslot", 0)) < 24:
+						st["nslot"] = int(st.get("nslot", 0)) + 1
+						st["slot_%d" % iid] = st["nslot"]
+					if st.has("slot_%d" % iid):
+						var sl: int = st["slot_%d" % iid]
+						var sp3 := cam.unproject_position(nd.position + Vector3(0, 1.2, 0))
+						rec["v%dx" % sl] = snappedf(sp3.x, 0.1)
+						rec["v%dy" % sl] = snappedf(sp3.y, 0.1)
+			rec["frozen"] = frozen
+		for k in ["placed", "horde", "go", "in", "out", "leave"]:
+			if st.has(k):
+				rec[k] = st[k]
+	if mode == "cards":
+		rec["kills"] = game.kills
+		rec["cardmode"] = int(st.get("cardmode", 0))
+		var vs: Vector2 = cam.get_viewport().get_visible_rect().size
+		var gl := ground_hit(cam, Vector2(0, vs.y * 0.5))
+		var gr := ground_hit(cam, Vector2(vs.x, vs.y * 0.5))
+		st["xl"] = gl.x - 2.0
+		st["xr"] = gr.x + 2.0
+		var wx: float = st.get("wipe_x", -1.0e9)
+		if wx > -1.0e8:
+			var gt := ground_hit(cam, Vector2(vs.x * 0.5, 0))
+			var gb := ground_hit(cam, Vector2(vs.x * 0.5, vs.y))
+			var sa := cam.unproject_position(Vector3(wx, 0, gt.z - 6.0))
+			var sb := cam.unproject_position(Vector3(wx, 0, gb.z + 6.0))
+			rec["wax"] = snappedf(sa.x, 0.1)
+			rec["way"] = snappedf(sa.y, 0.1)
+			rec["wbx"] = snappedf(sb.x, 0.1)
+			rec["wby"] = snappedf(sb.y, 0.1)
+		for k in ["k1", "k2", "k3", "k4", "k5", "k6"]:
+			if st.has(k):
+				rec[k] = st[k]
+	if mode == "colossus":
+		rec["kills"] = game.kills
+		rec["hp"] = snappedf(game.hp, 0.1)
+		rec["hpmax"] = game.max_hp
+		rec["lopen"] = snappedf(game.levi_open, 0.01)
+		rec["ribspawn"] = int(st.get("ribspawn", 0))
+		var hs2 := cam.unproject_position(game.levi_heart_pos)
+		rec["hx2"] = snappedf(hs2.x, 0.1)
+		rec["hy2"] = snappedf(hs2.y, 0.1)
+		if game.levi_eye != null and is_instance_valid(game.levi_eye):
+			var es := cam.unproject_position(game.levi_eye.global_position)
+			rec["ex"] = snappedf(es.x, 0.1)
+			rec["ey"] = snappedf(es.y, 0.1)
+		rec["ldist"] = snappedf(flat(game.player.position).distance_to(flat(game.Z_LEVI)), 0.1)
+		for k in ["go", "near", "open", "spawn1", "heart", "away"]:
+			if st.has(k):
+				rec[k] = st[k]
 	if mode == "storm":
 		rec["kills"] = game.kills
 		rec["crushed"] = int(game.ev_data.get("crushed", 0)) if st.has("storm") else 0
@@ -2001,6 +2369,12 @@ func cam_update(dt: float) -> void:
 		end_t = float(st["boom"]) + envf("NTAIL", 3.6) if st.has("boom") else 20.0
 	if mode == "storm":
 		end_t = envf("SDUR", 15.0)
+	if mode == "vac":
+		end_t = envf("VDUR", 14.0)
+	if mode == "cards":
+		end_t = envf("KDUR", 14.0)
+	if mode == "colossus":
+		end_t = float(st["heart"]) + envf("LTAIL", 5.0) if st.has("heart") else envf("LDUR", 40.0)
 	if mode == "levi":
 		end_t = float(OS.get_environment("DUR")) if OS.get_environment("DUR") != "" else 18.0
 		if OS.get_environment("LPLAN") == "cobra":

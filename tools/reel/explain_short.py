@@ -313,7 +313,7 @@ class Comp:
         mt_ = fx.get("meteors")               # [u0, u1, {"all": bool, "lead": bool}]: logged meteor circles, aimed ones marked
         if mt_ and mt_[0] <= u <= mt_[1]:
             self.draw_meteors(ov, r, mt_[2] if len(mt_) > 2 else {}, u - mt_[0], min(1.0, (u - mt_[0]) / 0.2, (mt_[1] - u) / 0.2))
-        wp_ = fx.get("wipe")                  # [u0, u1]: logged scan line wax/way -> wbx/wby
+        wp_ = fx.get("scanline")              # [u0, u1]: logged scan line wax/way -> wbx/wby
         if wp_ and wp_[0] <= u <= wp_[1] and "wax" in r:
             self.draw_wipe(ov, r, min(1.0, (u - wp_[0]) / 0.15, (wp_[1] - u) / 0.15))
         for dt_ in fx.get("dots", []):       # [u0, u1, {opts}]: logged chain of balls (head + body) + breadcrumb trail
