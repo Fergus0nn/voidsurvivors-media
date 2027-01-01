@@ -1,0 +1,34 @@
+{
+ "voice": "am_michael",
+ "speed": 1.08,
+ "lines": [
+  [
+   0.15,
+   "This boss is dead. It's still watching."
+  ],
+  [
+   2.4,
+   "Get within fifty-five meters..."
+  ],
+  [
+   4.2,
+   "...its eye opens and follows you."
+  ],
+  [
+   6.2,
+   "Its ribs keep spawning shadows."
+  ],
+  [
+   8.3,
+   "Grab its heart: full health, extra level."
+  ],
+  [
+   10.6,
+   "But four elites wake up."
+  ],
+  [
+   12.6,
+   "Would you take the heart?"
+  ]
+ ]
+}

@@ -1,0 +1,97 @@
+{
+ "video": "/root/build/r55/reel55_noaudio.mp4",
+ "out": "/root/build/r55/reel55_final.mp4",
+ "work": "/root/build/r55/audio",
+ "sfx_dir": "/home/claude/voidsurvivors-game/assets/audio/sfx",
+ "music": "/home/claude/voidsurvivors-game/assets/audio/music/hra_boj.ogg",
+ "music_start": 60.0,
+ "bed_lufs": -16,
+ "duck_db": 4,
+ "target": -14,
+ "fade_out": 1.0,
+ "music_dips": [],
+ "accents": [
+  [
+   0.25,
+   "portal",
+   -7,
+   0.9
+  ],
+  [
+   0.8,
+   "portal",
+   -8,
+   0.9
+  ],
+  [
+   1.4,
+   "portal",
+   -8,
+   0.9
+  ],
+  [
+   2.2,
+   "vakuum",
+   -12,
+   0.3
+  ],
+  [
+   2.5,
+   "ui_klik",
+   -10,
+   0.3
+  ],
+  [
+   4.6,
+   "ui_najeti",
+   -8,
+   0.4
+  ],
+  [
+   7.7,
+   "portal",
+   -7,
+   0.9
+  ],
+  [
+   8.3,
+   "portal",
+   -8,
+   0.9
+  ],
+  [
+   8.9,
+   "portal",
+   -8,
+   0.9
+  ],
+  [
+   9.5,
+   "portal",
+   -9,
+   0.9
+  ],
+  [
+   11.25,
+   "vypad_1",
+   -11,
+   0.6
+  ]
+ ],
+ "action": [
+  [
+   0.0,
+   2.2
+  ],
+  [
+   7.4,
+   11.2
+  ]
+ ],
+ "action_db": -15,
+ "seed": 55,
+ "voice": "/root/build/r55/voice/voice.json",
+ "voice_lufs": -15,
+ "voice_duck_db": 8,
+ "voice_duck_sfx_db": 4
+}

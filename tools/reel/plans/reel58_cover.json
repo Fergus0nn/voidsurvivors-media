@@ -1,0 +1,27 @@
+{
+ "out": "v/2027-01-06_REEL58_dead-boss_cover.jpg",
+ "layout": "single",
+ "frames": [
+  {
+   "src": "/root/build/r58/clean_00.60.jpg",
+   "t": 0.0,
+   "focus": [
+    540,
+    960
+   ],
+   "zoom": 1.0
+  }
+ ],
+ "title": [
+  [
+   "DON'T TAKE",
+   "#ffffff"
+  ],
+  [
+   "THE HEART",
+   "#ff4a6a"
+  ]
+ ],
+ "title_y": 1250,
+ "tag": "VOID SURVIVORS"
+}

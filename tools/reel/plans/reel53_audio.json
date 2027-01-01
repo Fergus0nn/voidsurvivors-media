@@ -1,0 +1,30 @@
+{
+ "video": "/root/build/r53/reel53_noaudio.mp4",
+ "out": "/root/build/r53/reel53_final.mp4",
+ "work": "/root/build/r53/audio",
+ "sfx_dir": "/home/claude/voidsurvivors-game/assets/audio/sfx",
+ "music": "/home/claude/voidsurvivors-game/assets/audio/music/menu.ogg",
+ "music_start": 78.0,
+ "bed_lufs": -16,
+ "duck_db": 4,
+ "target": -14,
+ "fade_out": 1.0,
+ "music_dips": [],
+ "accents": [
+  [0.05, "leviatan_rev", -7, 1.8],
+  [0.3, "krystal", -12, 1.0],
+  [2.3, "ui_klik", -8, 0.3],
+  [4.5, "vakuum", -7, 0.8],
+  [4.55, "portal", -12, 1.0],
+  [6.5, "ui_najeti", -9, 0.4],
+  [8.7, "ui_klik", -8, 0.3],
+  [11.1, "portal", -11, 1.0],
+  [11.2, "leviatan_rev", -12, 1.2],
+  [13.6, "vypad_1", -11, 0.6]
+ ],
+ "seed": 53,
+ "voice": "/root/build/r53/voice/voice.json",
+ "voice_lufs": -15,
+ "voice_duck_db": 8,
+ "voice_duck_sfx_db": 4
+}

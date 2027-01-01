@@ -1,0 +1,87 @@
+{
+ "video": "/root/build/r58/reel58_noaudio.mp4",
+ "out": "/root/build/r58/reel58_final.mp4",
+ "work": "/root/build/r58/audio",
+ "sfx_dir": "/home/claude/voidsurvivors-game/assets/audio/sfx",
+ "music": "/home/claude/voidsurvivors-game/assets/audio/music/boss.ogg",
+ "music_start": 0.0,
+ "bed_lufs": -16,
+ "duck_db": 4,
+ "target": -14,
+ "fade_out": 1.0,
+ "music_dips": [],
+ "accents": [
+  [
+   0.2,
+   "srdce_kolosu",
+   -2,
+   2.0
+  ],
+  [
+   0.25,
+   "leviatan_rev",
+   -5,
+   1.8
+  ],
+  [
+   2.4,
+   "vakuum",
+   -12,
+   0.3
+  ],
+  [
+   4.5,
+   "leviatan_rev",
+   -8,
+   1.6
+  ],
+  [
+   6.4,
+   "portal",
+   -10,
+   0.9
+  ],
+  [
+   7.2,
+   "portal",
+   -10,
+   0.9
+  ],
+  [
+   10.25,
+   "srdce_kolosu",
+   -2,
+   2.0
+  ],
+  [
+   10.3,
+   "leviatan_rev",
+   -6,
+   1.6
+  ],
+  [
+   11.0,
+   "udalost",
+   -9,
+   1.2
+  ],
+  [
+   12.7,
+   "vypad_1",
+   -11,
+   0.6
+  ]
+ ],
+ "action": [
+  [
+   10.9,
+   12.7
+  ]
+ ],
+ "action_db": -15,
+ "seed": 58,
+ "voice": "/root/build/r58/voice/voice.json",
+ "voice_lufs": -15,
+ "voice_duck_db": 8,
+ "voice_duck_sfx_db": 4
+}

@@ -310,6 +310,15 @@ class Comp:
         for rg in fx.get("rings", []):
             if rg[0] <= u <= rg[1]:
                 self.draw_ring(ov, take, cam, rg, u - rg[0], min(1.0, (u - rg[0]) / 0.35, (rg[1] - u) / 0.3), r)
+        mt_ = fx.get("meteors")               # [u0, u1, {"all": bool, "lead": bool}]: logged meteor circles, aimed ones marked
+        if mt_ and mt_[0] <= u <= mt_[1]:
+            self.draw_meteors(ov, r, mt_[2] if len(mt_) > 2 else {}, u - mt_[0], min(1.0, (u - mt_[0]) / 0.2, (mt_[1] - u) / 0.2))
+        wp_ = fx.get("wipe")                  # [u0, u1]: logged scan line wax/way -> wbx/wby
+        if wp_ and wp_[0] <= u <= wp_[1] and "wax" in r:
+            self.draw_wipe(ov, r, min(1.0, (u - wp_[0]) / 0.15, (wp_[1] - u) / 0.15))
+        for dt_ in fx.get("dots", []):       # [u0, u1, {opts}]: logged chain of balls (head + body) + breadcrumb trail
+            if dt_[0] <= u <= dt_[1]:
+                self.draw_dots(ov, r, dt_[2] if len(dt_) > 2 else {}, u - dt_[0], min(1.0, (u - dt_[0]) / 0.25, (dt_[1] - u) / 0.25))
         for el_ in fx.get("ellipses", []):   # [u0, u1, prefix, color, label]: logged screen ellipse g{p}rx/g{p}ry/g{p}cy around gx
             if el_[0] <= u <= el_[1]:
                 self.draw_ellipse(ov, r, el_, u - el_[0], min(1.0, (u - el_[0]) / 0.35, (el_[1] - u) / 0.3))
@@ -933,6 +942,121 @@ class Comp:
             dl.rounded_rectangle([x - tw / 2 - 22, y - 30, x + tw / 2 + 22, y + 30], 28, fill=(10, 4, 24, int(215 * a)), outline=c, width=3)
             dl.text((x, y), label, font=f, fill=c, anchor="mm")
 
+    def draw_meteors(self, ov, r, o, el, a):
+        mets = r.get("mets") or []
+        lay = Image.new("RGBA", ov.size, (0, 0, 0, 0))
+        d = ImageDraw.Draw(lay)
+        dl = ImageDraw.Draw(ov)
+        for m in mets:
+            x, y, rp, prog, aimed = m[0], m[1], m[2], m[3], m[4]
+            if aimed:
+                c = hexc("#ffd23f", int(255 * a))
+                pul = 1.0 + 0.08 * math.sin(el * 14)
+                rr = rp * 1.25 * pul
+                d.ellipse([x - rr, y - rr * 0.62, x + rr, y + rr * 0.62], outline=c, width=9)
+                f = font(SYNC, 30)
+                lab = o.get("label", "AIMED AT YOU")
+                tw = dl.textlength(lab, font=f)
+                lx = min(max(x, tw / 2 + 40), self.W - tw / 2 - 40)
+                ly = y - rr * 0.62 - 44
+                dl.rounded_rectangle([lx - tw / 2 - 20, ly - 28, lx + tw / 2 + 20, ly + 28], 26, fill=(10, 4, 24, int(225 * a)), outline=c, width=3)
+                dl.text((lx, ly), lab, font=f, fill=c, anchor="mm")
+            elif o.get("all"):
+                c = hexc("#ff8a3d", int(170 * a))
+                rr = rp * 1.1
+                d.ellipse([x - rr, y - rr * 0.62, x + rr, y + rr * 0.62], outline=c, width=4)
+        ov.alpha_composite(glow(lay, 8, 1.5))
+        ov.alpha_composite(lay)
+        if o.get("lead") and "ldx" in r:
+            x, y = r["ldx"], r["ldy"]
+            c = hexc("#5ff2ff", int(255 * a))
+            dl.ellipse([x - 26, y - 26, x + 26, y + 26], outline=c, width=5)
+            dl.line([(x - 44, y), (x - 14, y)], fill=c, width=5)
+            dl.line([(x + 14, y), (x + 44, y)], fill=c, width=5)
+            dl.line([(x, y - 44), (x, y - 14)], fill=c, width=5)
+            dl.line([(x, y + 14), (x, y + 44)], fill=c, width=5)
+            lab = o.get("lead_label", "YOU IN 1.1 s")
+            f = font(SYNC, 28)
+            tw = dl.textlength(lab, font=f)
+            lx = min(max(x, tw / 2 + 40), self.W - tw / 2 - 40)
+            dl.rounded_rectangle([lx - tw / 2 - 18, y + 52, lx + tw / 2 + 18, y + 104], 24, fill=(10, 4, 24, int(225 * a)), outline=c, width=3)
+            dl.text((lx, y + 78), lab, font=f, fill=c, anchor="mm")
+
+    def draw_wipe(self, ov, r, a):
+        lay = Image.new("RGBA", ov.size, (0, 0, 0, 0))
+        d = ImageDraw.Draw(lay)
+        p0, p1 = (r["wax"], r["way"]), (r["wbx"], r["wby"])
+        d.line([p0, p1], fill=hexc("#5ff2ff", int(255 * a)), width=10)
+        ov.alpha_composite(glow(lay, 14, 2.2))
+        ov.alpha_composite(lay)
+
+    def draw_dots(self, ov, r, o, el, a):
+        """Chain of logged balls r["dots"] = [[x, y, r_px], ...] (index 0 = head) with spine lines, optional real sizes,
+        breadcrumb trail r["trail"], head-to-tail reveal, numbering and a measured pair ("hl": [i, j, label])."""
+        dots = r.get("dots")
+        if not dots:
+            return
+        lay = Image.new("RGBA", ov.size, (0, 0, 0, 0))
+        d = ImageDraw.Draw(lay)
+        n = len(dots)
+        rev = float(o.get("reveal", 0.0))
+        vis = n if rev <= 0 else int(min(n, max(0, el / rev * n)))
+        cb = hexc(o.get("color", "#5ff2ff"), int(255 * a))
+        ch = hexc(o.get("head", "#ff4fd8"), int(255 * a))
+        if o.get("lines", True):
+            for i in range(1, vis):
+                p0, p1 = dots[i - 1], dots[i]
+                if p0[0] < -999 or p1[0] < -999:
+                    continue
+                d.line([(p0[0], p0[1]), (p1[0], p1[1])], fill=(235, 230, 255, int(150 * a)), width=4)
+        real = o.get("real", False)
+        for i in range(vis):
+            x, y, rp = dots[i][0], dots[i][1], dots[i][2] if len(dots[i]) > 2 else 10
+            if x < -999:
+                continue
+            rr = max(8.0, rp * float(o.get("scale", 1.0))) if real else (15 if i == 0 else 9)
+            pop = 1.0 + 0.5 * max(0.0, 1.0 - (el - (i / n) * rev) / 0.2) if rev > 0 else 1.0
+            rr *= pop
+            c = ch if i == 0 else cb
+            if real:
+                d.ellipse([x - rr, y - rr, x + rr, y + rr], outline=c, width=4, fill=c[:3] + (int(40 * a),))
+                d.ellipse([x - 4, y - 4, x + 4, y + 4], fill=c)
+            else:
+                d.ellipse([x - rr, y - rr, x + rr, y + rr], fill=c)
+        if o.get("trail") and r.get("trail"):
+            # the head's breadcrumb trail on top, with dashes flowing from the head towards the tail
+            tr = r["trail"]
+            ta = int(255 * a * min(1.0, el / 0.4))
+            tc = hexc(o.get("trail_color", "#ffd23f"), ta)
+            shift = int(el * 12)
+            for i in range(1, len(tr)):
+                if (i - shift) % 3 != 0:
+                    d.line([tuple(tr[i - 1]), tuple(tr[i])], fill=tc, width=9)
+        ov.alpha_composite(glow(lay, 8, 1.6))
+        ov.alpha_composite(lay)
+        dl = ImageDraw.Draw(ov)
+        if o.get("numbers") and vis > 1:
+            f = font(ANTON, 34)
+            for i in [1, 10, 20, n - 1]:
+                if i < vis and dots[i][0] > -999:
+                    x, y = dots[i][0], dots[i][1]
+                    dl.text((x + 20, y - 20), str(i), font=f, fill=(255, 255, 255, int(255 * a)), stroke_width=4, stroke_fill=(10, 4, 24, int(255 * a)))
+        hl = o.get("hl")
+        if hl and hl[1] < vis:
+            p0, p1 = dots[hl[0]], dots[hl[1]]
+            if p0[0] > -999 and p1[0] > -999:
+                c = hexc("#ffd23f", int(255 * a))
+                dl.line([(p0[0], p0[1]), (p1[0], p1[1])], fill=c, width=9)
+                for q in (p0, p1):
+                    dl.ellipse([q[0] - 16, q[1] - 16, q[0] + 16, q[1] + 16], outline=c, width=6)
+                mx, my = (p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2
+                f = font(SYNC, 34)
+                tw = dl.textlength(hl[2], font=f)
+                mx = min(max(mx, tw / 2 + 40), self.W - tw / 2 - 40)
+                my = my - 70
+                dl.rounded_rectangle([mx - tw / 2 - 22, my - 30, mx + tw / 2 + 22, my + 30], 28, fill=(10, 4, 24, int(225 * a)), outline=c, width=3)
+                dl.text((mx, my), hl[2], font=f, fill=c, anchor="mm")
+
     def draw_ellipse(self, ov, r, el_, el, a):
         """Dashed ellipse logged per frame in screen space (centre gx / g{p}cy, radii g{p}rx / g{p}ry), label pill on top."""
         pfx, colr = el_[2], el_[3]
@@ -1147,7 +1271,13 @@ class Comp:
             return
         if who == "hole" and "gx" not in r:
             return
-        x, y = (r["bx"], r["by"]) if who == "boss" else ((r["gx"], r["gy"]) if who == "hole" else (r["hx"], r["hy"]))
+        if "," in who:                      # custom logged point: "xkey,ykey"
+            kx, ky = who.split(",")
+            if kx not in r or ky not in r:
+                return
+            x, y = r[kx], r[ky]
+        else:
+            x, y = (r["bx"], r["by"]) if who == "boss" else ((r["gx"], r["gy"]) if who == "hole" else (r["hx"], r["hy"]))
         y -= 230
         d = ImageDraw.Draw(ui)
         f = font(SYNC, 30)
@@ -1405,7 +1535,23 @@ class Comp:
         al[..., 3] *= a
         ui.alpha_composite(Image.fromarray(al.astype(np.uint8), "RGBA"), (int(self.W / 2 - lg2.width / 2), 70))
         q = ec.get("q", "WHICH ONE NEXT?")
-        stroke_text(d, (self.W / 2, 400), q, font(ANTON, 92), (255, 255, 255, int(255 * a)), 8)
+        qs = 92
+        while qs > 56 and d.textlength(q, font=font(ANTON, qs)) > self.W - 90:
+            qs -= 4
+        stroke_text(d, (self.W / 2, 400), q, font(ANTON, qs), (255, 255, 255, int(255 * a)), 8)
+        if ec.get("single"):              # one open question, no A / B choice
+            kk = ease_out((el - 0.15) / 0.35)
+            if kk > 0:
+                lab = ec.get("sub", "COMMENT BELOW")
+                f = font(SYNC, 40)
+                tw = d.textlength(lab, font=f)
+                cx, cy = self.W / 2, 560
+                w, h = (tw + 90) * (0.85 + 0.15 * kk), 104 * (0.85 + 0.15 * kk)
+                pul = 1 + 0.04 * math.sin(el * 6)
+                d.rounded_rectangle([cx - w * pul / 2, cy - h * pul / 2, cx + w * pul / 2, cy + h * pul / 2], 52, fill=(40, 16, 70, int(235 * kk)),
+                                    outline=(170, 110, 255, int(255 * kk)), width=5)
+                d.text((cx, cy + 2), lab, font=f, fill=(230, 200, 255, int(255 * kk)), anchor="mm")
+            return
         if ec.get("opts"):                # 2x2 grid of choices (e.g. four attacks), no "OR"
             for i, lab in enumerate(ec["opts"][:4]):
                 kk = ease_out((el - 0.15 - 0.1 * i) / 0.3)

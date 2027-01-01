@@ -1,0 +1,30 @@
+{
+ "voice": "am_michael",
+ "speed": 1.08,
+ "lines": [
+  [
+   0.15,
+   "You can't outrun this horde."
+  ],
+  [
+   2.2,
+   "Try it. Fly away at full speed."
+  ],
+  [
+   4.6,
+   "Forty-two meters behind? They sprint faster."
+  ],
+  [
+   7.0,
+   "Eighty-five meters? They give up..."
+  ],
+  [
+   8.8,
+   "...and reappear right in front of you."
+  ],
+  [
+   11.2,
+   "No escape. Follow for more chaos."
+  ]
+ ]
+}

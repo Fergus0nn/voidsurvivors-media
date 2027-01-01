@@ -1,0 +1,30 @@
+{
+ "voice": "am_michael",
+ "speed": 1.08,
+ "lines": [
+  [
+   0.15,
+   "This bubble freezes the horde."
+  ],
+  [
+   2.4,
+   "It's a false vacuum. Time breaks inside."
+  ],
+  [
+   4.7,
+   "Enemies crawl at twenty percent speed."
+  ],
+  [
+   7.0,
+   "But you lose three HP a second."
+  ],
+  [
+   9.3,
+   "So jump in, dodge, get out."
+  ],
+  [
+   11.6,
+   "Think you can outrun them? Tomorrow."
+  ]
+ ]
+}

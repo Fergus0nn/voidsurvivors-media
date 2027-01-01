@@ -1,0 +1,105 @@
+{
+ "video": "/root/build/r56/reel56_noaudio.mp4",
+ "out": "/root/build/r56/reel56_final.mp4",
+ "work": "/root/build/r56/audio",
+ "sfx_dir": "/home/claude/voidsurvivors-game/assets/audio/sfx",
+ "music": "/home/claude/voidsurvivors-game/assets/audio/music/hra.ogg",
+ "music_start": 55.0,
+ "bed_lufs": -16,
+ "duck_db": 4,
+ "target": -14,
+ "fade_out": 1.0,
+ "music_dips": [],
+ "accents": [
+  [
+   0.05,
+   "meteor_pad",
+   -8,
+   1.2
+  ],
+  [
+   2.3,
+   "vakuum",
+   -12,
+   0.3
+  ],
+  [
+   2.6,
+   "meteor_pad",
+   -12,
+   1.0
+  ],
+  [
+   3.3,
+   "meteor_dopad",
+   -9,
+   1.0
+  ],
+  [
+   4.1,
+   "meteor_dopad",
+   -11,
+   1.0
+  ],
+  [
+   5.0,
+   "meteor_dopad",
+   -10,
+   1.0
+  ],
+  [
+   5.6,
+   "meteor_dopad",
+   -12,
+   1.0
+  ],
+  [
+   6.3,
+   "meteor_dopad",
+   -10,
+   1.0
+  ],
+  [
+   7.1,
+   "meteor_pad",
+   -9,
+   1.2
+  ],
+  [
+   10.7,
+   "meteor_dopad",
+   -9,
+   1.0
+  ],
+  [
+   11.3,
+   "meteor_dopad",
+   -10,
+   1.0
+  ],
+  [
+   11.9,
+   "meteor_dopad",
+   -10,
+   1.0
+  ],
+  [
+   12.6,
+   "oznameni",
+   -10,
+   1.0
+  ]
+ ],
+ "action": [
+  [
+   10.6,
+   12.6
+  ]
+ ],
+ "action_db": -15,
+ "seed": 56,
+ "voice": "/root/build/r56/voice/voice.json",
+ "voice_lufs": -15,
+ "voice_duck_db": 8,
+ "voice_duck_sfx_db": 4
+}

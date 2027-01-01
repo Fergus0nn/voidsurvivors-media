@@ -1,0 +1,374 @@
+{
+ "fps": 30,
+ "takes": {
+  "s": {
+   "frames": "/root/build/rec/out_swim/f%08d.png",
+   "log": "/root/build/rec/out_swim/swim_log.jsonl"
+  }
+ },
+ "segments": [
+  {
+   "name": "hook",
+   "take": "s",
+   "by": "frame",
+   "dur": 2.3,
+   "map": [
+    [
+     0,
+     116
+    ],
+    [
+     2.3,
+     176
+    ]
+   ],
+   "fx": {
+    "dots": [
+     [
+      0.15,
+      2.3,
+      {
+       "reveal": 1.2
+      }
+     ]
+    ],
+    "punch": [
+     [
+      0.0,
+      0.04
+     ]
+    ]
+   }
+  },
+  {
+   "name": "count",
+   "take": "s",
+   "by": "frame",
+   "dur": 2.2,
+   "map": [
+    [
+     0,
+     176
+    ],
+    [
+     2.2,
+     206
+    ]
+   ],
+   "fx": {
+    "dots": [
+     [
+      0.0,
+      2.2,
+      {
+       "numbers": true
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "name": "skinoff",
+   "take": "s",
+   "by": "frame",
+   "dur": 2.0,
+   "map": [
+    [
+     0,
+     206
+    ],
+    [
+     2.0,
+     272
+    ]
+   ],
+   "fx": {
+    "dots": [
+     [
+      0.0,
+      2.0,
+      {
+       "real": true
+      }
+     ]
+    ],
+    "flash": [
+     [
+      0.03,
+      110
+     ]
+    ]
+   }
+  },
+  {
+   "name": "trail",
+   "take": "s",
+   "by": "frame",
+   "dur": 2.2,
+   "map": [
+    [
+     0,
+     272
+    ],
+    [
+     2.2,
+     326
+    ]
+   ],
+   "fx": {
+    "dots": [
+     [
+      0.0,
+      2.2,
+      {
+       "trail": true
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "name": "spacing",
+   "take": "s",
+   "by": "frame",
+   "dur": 2.4,
+   "map": [
+    [
+     0,
+     326
+    ],
+    [
+     2.4,
+     368
+    ]
+   ],
+   "fx": {
+    "dots": [
+     [
+      0.0,
+      2.4,
+      {
+       "hl": [
+        10,
+        11,
+        "2.9 m"
+       ]
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "name": "skin",
+   "take": "s",
+   "by": "frame",
+   "dur": 2.2,
+   "map": [
+    [
+     0,
+     368
+    ],
+    [
+     2.2,
+     434
+    ]
+   ],
+   "fx": {
+    "dots": [
+     [
+      0.0,
+      1.3,
+      {}
+     ]
+    ]
+   }
+  },
+  {
+   "name": "end",
+   "take": "s",
+   "by": "frame",
+   "dur": 2.4,
+   "map": [
+    [
+     0,
+     434
+    ],
+    [
+     2.4,
+     504
+    ]
+   ],
+   "fx": {
+    "dim": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.4,
+      0.35
+     ]
+    ]
+   }
+  }
+ ],
+ "texts": [
+  {
+   "t0": 0.05,
+   "t1": 2.25,
+   "lines": [
+    [
+     "THIS 90 M BOSS",
+     "#ffffff",
+     110
+    ],
+    [
+     "IS 30 BALLS",
+     "#5ff2ff",
+     150
+    ]
+   ],
+   "y": 120
+  },
+  {
+   "t0": 2.3,
+   "t1": 4.45,
+   "lines": [
+    [
+     "30 BALLS",
+     "#5ff2ff",
+     130
+    ],
+    [
+     "+ 1 HEAD",
+     "#ff4fd8",
+     130
+    ]
+   ],
+   "y": 120
+  },
+  {
+   "t0": 4.5,
+   "t1": 6.45,
+   "lines": [
+    [
+     "SKIN OFF:",
+     "#ffffff",
+     110
+    ],
+    [
+     "INVISIBLE BALLS",
+     "#5ff2ff",
+     124
+    ]
+   ],
+   "y": 120
+  },
+  {
+   "t0": 6.5,
+   "t1": 8.65,
+   "lines": [
+    [
+     "THE HEAD",
+     "#ffffff",
+     110
+    ],
+    [
+     "LEAVES A TRAIL",
+     "#ffd23f",
+     130
+    ]
+   ],
+   "y": 120
+  },
+  {
+   "t0": 8.7,
+   "t1": 11.05,
+   "lines": [
+    [
+     "EVERY BALL RIDES IT",
+     "#ffffff",
+     100
+    ],
+    [
+     "2.9 M APART",
+     "#ffd23f",
+     150
+    ]
+   ],
+   "y": 120
+  },
+  {
+   "t0": 11.1,
+   "t1": 13.55,
+   "lines": [
+    [
+     "THE SKIN IS ONE MESH",
+     "#ffffff",
+     96
+    ],
+    [
+     "STRETCHED OVER THEM",
+     "#c07bff",
+     110
+    ]
+   ],
+   "y": 120
+  }
+ ],
+ "stamps": [],
+ "kai": {
+  "voice": "/root/build/r53/voice/voice.json",
+  "lines": [
+   [
+    0.15,
+    "This ninety meter boss is a lie.",
+    4
+   ],
+   [
+    2.3,
+    "It's just thirty balls and a head.",
+    2
+   ],
+   [
+    4.5,
+    "Take the skin off. See?",
+    3
+   ],
+   [
+    6.5,
+    "The head leaves a trail...",
+    2
+   ],
+   [
+    8.7,
+    "Each ball follows, two point nine meters apart.",
+    3
+   ],
+   [
+    11.7,
+    "The skin just stretches over them.",
+    2
+   ],
+   [
+    13.7,
+    "What should I take apart next?",
+    1
+   ]
+  ]
+ },
+ "pill": "HOW IT'S MADE",
+ "endcard": {
+  "t0": 13.6,
+  "single": true,
+  "q": "WHAT SHOULD I TAKE APART NEXT?",
+  "sub": "COMMENT BELOW",
+  "a": "",
+  "b": ""
+ },
+ "grade": {
+  "black": 10,
+  "white": 150,
+  "sat": 1.3
+ }
+}

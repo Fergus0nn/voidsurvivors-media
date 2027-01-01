@@ -1,0 +1,30 @@
+{
+ "voice": "am_michael",
+ "speed": 1.08,
+ "lines": [
+  [
+   0.15,
+   "A hundred fifty enemies. Zero three-D models."
+  ],
+  [
+   2.5,
+   "Each one is a flat card."
+  ],
+  [
+   4.8,
+   "A shader paints the ghost on it."
+  ],
+  [
+   7.2,
+   "Plus a glow card, and a shadow."
+  ],
+  [
+   9.6,
+   "That's how hundreds fit on screen."
+  ],
+  [
+   11.6,
+   "Did you ever notice?"
+  ]
+ ]
+}
