@@ -2,8 +2,8 @@
  "fps": 30,
  "takes": {
   "v": {
-   "frames": "/root/build/rec/out_vac/f%08d.png",
-   "log": "/root/build/rec/out_vac/vac_log.jsonl"
+   "frames": "/root/build/rec/out_vac2/f%08d.png",
+   "log": "/root/build/rec/out_vac2/vac2_log.jsonl"
   }
  },
  "segments": [
@@ -15,7 +15,7 @@
    "map": [
     [
      0,
-     248
+     247
     ],
     [
      2.3,
@@ -23,21 +23,21 @@
     ]
    ],
    "fx": {
-    "ellipses": [
+    "tags": [
      [
       0.0,
       2.3,
-      "v",
-      "#8fe9ff",
-      ""
+      "hero",
+      "YOU",
+      "#5ff2ff"
      ]
     ],
     "markers": [
      0.2,
      2.3,
      "v",
-     24,
-     "#8fe9ff",
+     48,
+     "#ffd23f",
      "",
      200
     ],
@@ -119,29 +119,29 @@
    "map": [
     [
      0,
-     114
+     162
     ],
     [
      2.3,
-     183
+     231
     ]
    ],
    "fx": {
-    "ellipses": [
+    "tags": [
      [
       0.0,
       2.3,
-      "v",
-      "#8fe9ff",
-      ""
+      "hero",
+      "YOU",
+      "#5ff2ff"
      ]
     ],
     "markers": [
      0.3,
      2.3,
      "v",
-     24,
-     "#8fe9ff",
+     48,
+     "#ffd23f",
      "",
      200
     ],
@@ -162,23 +162,14 @@
    "map": [
     [
      0,
-     189
+     237
     ],
     [
      2.3,
-     258
+     306
     ]
    ],
    "fx": {
-    "ellipses": [
-     [
-      0.0,
-      2.3,
-      "v",
-      "#8fe9ff",
-      ""
-     ]
-    ],
     "counter": [
      0.0,
      2.3,
@@ -213,15 +204,6 @@
     ]
    ],
    "fx": {
-    "ellipses": [
-     [
-      0.0,
-      2.3,
-      "v",
-      "#8fe9ff",
-      ""
-     ]
-    ],
     "tags": [
      [
       0.0,
@@ -245,7 +227,7 @@
     ],
     [
      2.2,
-     450
+     433
     ]
    ],
    "fx": {
