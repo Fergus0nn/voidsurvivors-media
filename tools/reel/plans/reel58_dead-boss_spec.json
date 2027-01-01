@@ -1,0 +1,382 @@
+{
+ "fps": 30,
+ "takes": {
+  "l": {
+   "frames": "/root/build/rec/out_colossus/f%08d.png",
+   "log": "/root/build/rec/out_colossus/colossus_log.jsonl"
+  }
+ },
+ "segments": [
+  {
+   "name": "hook",
+   "take": "l",
+   "by": "frame",
+   "dur": 2.4,
+   "map": [
+    [
+     0,
+     211
+    ],
+    [
+     2.4,
+     287
+    ]
+   ],
+   "fx": {
+    "counter": [
+     0.0,
+     2.4,
+     "hp",
+     "HP",
+     1470
+    ],
+    "flash": [
+     [
+      0.4,
+      120
+     ]
+    ],
+    "punch": [
+     [
+      0.4,
+      0.06
+     ]
+    ],
+    "tags": [
+     [
+      0.0,
+      2.4,
+      "hero",
+      "YOU",
+      "#5ff2ff"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "rewind",
+   "take": "l",
+   "by": "frame",
+   "dur": 0.25,
+   "map": [
+    [
+     0,
+     287
+    ],
+    [
+     0.25,
+     72
+    ]
+   ],
+   "fx": {
+    "rewind": true
+   }
+  },
+  {
+   "name": "approach",
+   "take": "l",
+   "by": "frame",
+   "dur": 1.75,
+   "map": [
+    [
+     0,
+     72
+    ],
+    [
+     1.75,
+     114
+    ]
+   ],
+   "fx": {
+    "counter": [
+     0.0,
+     1.75,
+     "ldist",
+     "M AWAY",
+     1470
+    ],
+    "tags": [
+     [
+      0.0,
+      1.75,
+      "hero",
+      "YOU",
+      "#5ff2ff"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "ribs",
+   "take": "l",
+   "by": "frame",
+   "dur": 2.1,
+   "map": [
+    [
+     0,
+     131
+    ],
+    [
+     2.1,
+     194
+    ]
+   ],
+   "fx": {
+    "counter": [
+     0.0,
+     2.1,
+     "ribspawn",
+     "SHADOWS SPAWNED",
+     1470
+    ],
+    "tags": [
+     [
+      0.0,
+      2.1,
+      "hero",
+      "YOU",
+      "#5ff2ff"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "heart",
+   "take": "l",
+   "by": "frame",
+   "dur": 2.3,
+   "map": [
+    [
+     0,
+     194
+    ],
+    [
+     2.3,
+     267
+    ]
+   ],
+   "fx": {
+    "counter": [
+     0.0,
+     2.3,
+     "hp",
+     "HP",
+     1470
+    ],
+    "tags": [
+     [
+      0.0,
+      0.95,
+      "hx2,hy2",
+      "THE HEART",
+      "#ff4a6a"
+     ]
+    ],
+    "flash": [
+     [
+      0.95,
+      110
+     ]
+    ],
+    "punch": [
+     [
+      0.95,
+      0.05
+     ]
+    ]
+   }
+  },
+  {
+   "name": "elites",
+   "take": "l",
+   "by": "frame",
+   "dur": 1.8,
+   "map": [
+    [
+     0,
+     267
+    ],
+    [
+     1.8,
+     321
+    ]
+   ],
+   "fx": {
+    "tags": [
+     [
+      0.0,
+      1.8,
+      "hero",
+      "YOU",
+      "#5ff2ff"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "end",
+   "take": "l",
+   "by": "frame",
+   "dur": 2.2,
+   "map": [
+    [
+     0,
+     321
+    ],
+    [
+     2.2,
+     376
+    ]
+   ],
+   "fx": {
+    "dim": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.4,
+      0.35
+     ]
+    ]
+   }
+  }
+ ],
+ "texts": [
+  {
+   "t0": 0.05,
+   "t1": 2.4,
+   "lines": [
+    [
+     "THIS BOSS IS DEAD",
+     "#ffffff",
+     110
+    ],
+    [
+     "ITS HEART ISN'T",
+     "#ff4a6a",
+     140
+    ]
+   ],
+   "y": 120
+  },
+  {
+   "t0": 2.6999999999999997,
+   "t1": 4.3500000000000005,
+   "lines": [
+    [
+     "GET WITHIN",
+     "#ffffff",
+     120
+    ],
+    [
+     "55 METERS...",
+     "#ffd23f",
+     140
+    ]
+   ],
+   "y": 120
+  },
+  {
+   "t0": 4.45,
+   "t1": 6.45,
+   "lines": [
+    [
+     "...AND ITS RIBS",
+     "#ffffff",
+     116
+    ],
+    [
+     "SPAWN SHADOWS",
+     "#c07bff",
+     136
+    ]
+   ],
+   "y": 120
+  },
+  {
+   "t0": 6.55,
+   "t1": 8.75,
+   "lines": [
+    [
+     "GRAB THE HEART:",
+     "#ff4a6a",
+     116
+    ],
+    [
+     "FULL HP + 1 LEVEL",
+     "#5ff2ff",
+     116
+    ]
+   ],
+   "y": 120
+  },
+  {
+   "t0": 8.850000000000001,
+   "t1": 10.549999999999999,
+   "lines": [
+    [
+     "BUT 4 ELITES",
+     "#ffffff",
+     130
+    ],
+    [
+     "WAKE UP",
+     "#ff4a6a",
+     160
+    ]
+   ],
+   "y": 120
+  }
+ ],
+ "stamps": [],
+ "kai": {
+  "voice": "/root/build/r58/voice/voice.json",
+  "lines": [
+   [
+    0.15,
+    "This boss is dead. Its heart isn't.",
+    4
+   ],
+   [
+    2.75,
+    "Get within fifty-five meters...",
+    2
+   ],
+   [
+    4.5,
+    "...and its ribs start spawning shadows.",
+    3
+   ],
+   [
+    6.6,
+    "Grab its heart: full health, extra level.",
+    4
+   ],
+   [
+    9.100000000000001,
+    "But four elites wake up.",
+    3
+   ],
+   [
+    10.7,
+    "Would you take the heart?",
+    1
+   ]
+  ]
+ },
+ "pill": "HOW IT WORKS  #14",
+ "endcard": {
+  "t0": 10.6,
+  "single": true,
+  "q": "WOULD YOU TAKE THE HEART?",
+  "sub": "COMMENT BELOW",
+  "a": "",
+  "b": ""
+ },
+ "grade": {
+  "black": 8,
+  "white": 145,
+  "sat": 1.25
+ }
+}
