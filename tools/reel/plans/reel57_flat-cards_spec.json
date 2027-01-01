@@ -1,0 +1,287 @@
+{
+ "fps": 30,
+ "takes": {
+  "k": {
+   "frames": "/root/build/rec/out_cards/f%08d.png",
+   "log": "/root/build/rec/out_cards/cards_log.jsonl"
+  }
+ },
+ "segments": [
+  {
+   "name": "hook",
+   "take": "k",
+   "by": "frame",
+   "dur": 3.3,
+   "map": [
+    [
+     0,
+     81
+    ],
+    [
+     3.3,
+     180
+    ]
+   ],
+   "fx": {
+    "flash": [
+     [
+      0.7,
+      90
+     ]
+    ],
+    "punch": [
+     [
+      0.7,
+      0.05
+     ]
+    ]
+   }
+  },
+  {
+   "name": "cards",
+   "take": "k",
+   "by": "frame",
+   "dur": 1.65,
+   "map": [
+    [
+     0,
+     180
+    ],
+    [
+     1.65,
+     229
+    ]
+   ],
+   "fx": {}
+  },
+  {
+   "name": "wipe",
+   "take": "k",
+   "by": "frame",
+   "dur": 1.8,
+   "map": [
+    [
+     0,
+     228
+    ],
+    [
+     1.8,
+     282
+    ]
+   ],
+   "fx": {
+    "scanline": [
+     0.0,
+     1.8
+    ]
+   }
+  },
+  {
+   "name": "three",
+   "take": "k",
+   "by": "frame",
+   "dur": 2.1,
+   "map": [
+    [
+     0,
+     316
+    ],
+    [
+     2.1,
+     379
+    ]
+   ],
+   "fx": {}
+  },
+  {
+   "name": "slice",
+   "take": "k",
+   "by": "frame",
+   "dur": 2.15,
+   "map": [
+    [
+     0,
+     417
+    ],
+    [
+     2.15,
+     481
+    ]
+   ],
+   "fx": {
+    "counter": [
+     0.0,
+     2.15,
+     "kills",
+     "SLICED",
+     1470
+    ]
+   }
+  },
+  {
+   "name": "end",
+   "take": "k",
+   "by": "frame",
+   "dur": 1.6,
+   "map": [
+    [
+     0,
+     481
+    ],
+    [
+     1.6,
+     519
+    ]
+   ],
+   "fx": {
+    "dim": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.4,
+      0.35
+     ]
+    ]
+   }
+  }
+ ],
+ "texts": [
+  {
+   "t0": 0.05,
+   "t1": 3.25,
+   "lines": [
+    [
+     "150 ENEMIES",
+     "#ffffff",
+     124
+    ],
+    [
+     "0 3D MODELS",
+     "#5ff2ff",
+     140
+    ]
+   ],
+   "y": 120
+  },
+  {
+   "t0": 3.3499999999999996,
+   "t1": 4.9,
+   "lines": [
+    [
+     "EACH ONE IS",
+     "#ffffff",
+     124
+    ],
+    [
+     "A FLAT CARD",
+     "#5ff2ff",
+     140
+    ]
+   ],
+   "y": 120
+  },
+  {
+   "t0": 5.0,
+   "t1": 6.7,
+   "lines": [
+    [
+     "A SHADER PAINTS",
+     "#ffffff",
+     116
+    ],
+    [
+     "THE GHOST",
+     "#c07bff",
+     140
+    ]
+   ],
+   "y": 120
+  },
+  {
+   "t0": 6.8,
+   "t1": 8.799999999999999,
+   "lines": [
+    [
+     "+ A GLOW CARD",
+     "#ff4fd8",
+     120
+    ],
+    [
+     "+ A SHADOW CARD",
+     "#ffd23f",
+     120
+    ]
+   ],
+   "y": 120
+  },
+  {
+   "t0": 8.9,
+   "t1": 10.95,
+   "lines": [
+    [
+     "THAT'S HOW HUNDREDS",
+     "#ffffff",
+     104
+    ],
+    [
+     "FIT ON SCREEN",
+     "#5ff2ff",
+     130
+    ]
+   ],
+   "y": 120
+  }
+ ],
+ "stamps": [],
+ "kai": {
+  "voice": "/root/build/r57/voice/voice.json",
+  "lines": [
+   [
+    0.15,
+    "A hundred fifty enemies. Zero three-D models.",
+    4
+   ],
+   [
+    3.3499999999999996,
+    "Each one is a flat card.",
+    2
+   ],
+   [
+    5.0,
+    "A shader paints the ghost on it.",
+    3
+   ],
+   [
+    6.85,
+    "Plus a glow card, and a shadow.",
+    2
+   ],
+   [
+    8.95,
+    "That's how hundreds fit on screen.",
+    4
+   ],
+   [
+    11.1,
+    "Did you ever notice?",
+    1
+   ]
+  ]
+ },
+ "pill": "HOW IT'S MADE",
+ "endcard": {
+  "t0": 11.0,
+  "single": true,
+  "q": "DID YOU EVER NOTICE?",
+  "sub": "COMMENT BELOW",
+  "a": "",
+  "b": ""
+ },
+ "grade": {
+  "black": 8,
+  "white": 145,
+  "sat": 1.25
+ }
+}

@@ -1,0 +1,402 @@
+{
+ "fps": 30,
+ "takes": {
+  "v": {
+   "frames": "/root/build/rec/out_vac/f%08d.png",
+   "log": "/root/build/rec/out_vac/vac_log.jsonl"
+  }
+ },
+ "segments": [
+  {
+   "name": "hook",
+   "take": "v",
+   "by": "frame",
+   "dur": 2.3,
+   "map": [
+    [
+     0,
+     248
+    ],
+    [
+     2.3,
+     317
+    ]
+   ],
+   "fx": {
+    "ellipses": [
+     [
+      0.0,
+      2.3,
+      "v",
+      "#8fe9ff",
+      ""
+     ]
+    ],
+    "markers": [
+     0.2,
+     2.3,
+     "v",
+     24,
+     "#8fe9ff",
+     "",
+     200
+    ],
+    "counter": [
+     0.0,
+     2.3,
+     "frozen",
+     "FROZEN",
+     1470
+    ],
+    "punch": [
+     [
+      0.0,
+      0.05
+     ]
+    ]
+   }
+  },
+  {
+   "name": "rewind",
+   "take": "v",
+   "by": "frame",
+   "dur": 0.25,
+   "map": [
+    [
+     0,
+     317
+    ],
+    [
+     0.25,
+     40
+    ]
+   ],
+   "fx": {
+    "rewind": true
+   }
+  },
+  {
+   "name": "intro",
+   "take": "v",
+   "by": "frame",
+   "dur": 2.2,
+   "map": [
+    [
+     0,
+     40
+    ],
+    [
+     2.2,
+     106
+    ]
+   ],
+   "fx": {
+    "ellipses": [
+     [
+      0.2,
+      2.2,
+      "v",
+      "#8fe9ff",
+      "FALSE VACUUM"
+     ]
+    ],
+    "tags": [
+     [
+      0.0,
+      2.2,
+      "hero",
+      "YOU",
+      "#5ff2ff"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "crawl",
+   "take": "v",
+   "by": "frame",
+   "dur": 2.3,
+   "map": [
+    [
+     0,
+     114
+    ],
+    [
+     2.3,
+     183
+    ]
+   ],
+   "fx": {
+    "ellipses": [
+     [
+      0.0,
+      2.3,
+      "v",
+      "#8fe9ff",
+      ""
+     ]
+    ],
+    "markers": [
+     0.3,
+     2.3,
+     "v",
+     24,
+     "#8fe9ff",
+     "",
+     200
+    ],
+    "counter": [
+     0.0,
+     2.3,
+     "frozen",
+     "FROZEN",
+     1470
+    ]
+   }
+  },
+  {
+   "name": "hp",
+   "take": "v",
+   "by": "frame",
+   "dur": 2.3,
+   "map": [
+    [
+     0,
+     189
+    ],
+    [
+     2.3,
+     258
+    ]
+   ],
+   "fx": {
+    "ellipses": [
+     [
+      0.0,
+      2.3,
+      "v",
+      "#8fe9ff",
+      ""
+     ]
+    ],
+    "counter": [
+     0.0,
+     2.3,
+     "hp",
+     "HP",
+     1470
+    ],
+    "tags": [
+     [
+      0.0,
+      2.3,
+      "hero",
+      "YOU",
+      "#5ff2ff"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "out",
+   "take": "v",
+   "by": "frame",
+   "dur": 2.3,
+   "map": [
+    [
+     0,
+     324
+    ],
+    [
+     2.3,
+     393
+    ]
+   ],
+   "fx": {
+    "ellipses": [
+     [
+      0.0,
+      2.3,
+      "v",
+      "#8fe9ff",
+      ""
+     ]
+    ],
+    "tags": [
+     [
+      0.0,
+      2.3,
+      "hero",
+      "YOU",
+      "#5ff2ff"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "end",
+   "take": "v",
+   "by": "frame",
+   "dur": 2.2,
+   "map": [
+    [
+     0,
+     393
+    ],
+    [
+     2.2,
+     450
+    ]
+   ],
+   "fx": {
+    "dim": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.4,
+      0.35
+     ]
+    ]
+   }
+  }
+ ],
+ "texts": [
+  {
+   "t0": 0.05,
+   "t1": 2.3,
+   "lines": [
+    [
+     "THIS BUBBLE",
+     "#ffffff",
+     120
+    ],
+    [
+     "FREEZES THE HORDE",
+     "#8fe9ff",
+     124
+    ]
+   ],
+   "y": 120
+  },
+  {
+   "t0": 2.5999999999999996,
+   "t1": 4.7,
+   "lines": [
+    [
+     "FALSE VACUUM:",
+     "#8fe9ff",
+     120
+    ],
+    [
+     "TIME BREAKS INSIDE",
+     "#ffffff",
+     112
+    ]
+   ],
+   "y": 120
+  },
+  {
+   "t0": 4.8,
+   "t1": 7.0,
+   "lines": [
+    [
+     "ENEMIES INSIDE:",
+     "#ffffff",
+     116
+    ],
+    [
+     "20% SPEED",
+     "#8fe9ff",
+     150
+    ]
+   ],
+   "y": 120
+  },
+  {
+   "t0": 7.1,
+   "t1": 9.299999999999999,
+   "lines": [
+    [
+     "BUT YOU LOSE",
+     "#ffffff",
+     120
+    ],
+    [
+     "3 HP EVERY SECOND",
+     "#ff4a6a",
+     116
+    ]
+   ],
+   "y": 120
+  },
+  {
+   "t0": 9.4,
+   "t1": 11.6,
+   "lines": [
+    [
+     "JUMP IN, DODGE,",
+     "#ffffff",
+     120
+    ],
+    [
+     "GET OUT",
+     "#5ff2ff",
+     150
+    ]
+   ],
+   "y": 120
+  }
+ ],
+ "stamps": [],
+ "kai": {
+  "voice": "/root/build/r54/voice/voice.json",
+  "lines": [
+   [
+    0.15,
+    "This bubble freezes the horde.",
+    4
+   ],
+   [
+    2.65,
+    "It's a false vacuum. Time breaks inside.",
+    2
+   ],
+   [
+    4.85,
+    "Enemies crawl at twenty percent speed.",
+    3
+   ],
+   [
+    7.1499999999999995,
+    "But you lose three HP a second.",
+    3
+   ],
+   [
+    9.45,
+    "So jump in, dodge, get out.",
+    2
+   ],
+   [
+    11.75,
+    "Think you can outrun them? Tomorrow.",
+    1
+   ]
+  ]
+ },
+ "pill": "HOW IT WORKS  #11",
+ "endcard": {
+  "t0": 11.65,
+  "single": true,
+  "q": "CAN YOU OUTRUN THEM?",
+  "sub": "FIND OUT TOMORROW",
+  "a": "",
+  "b": ""
+ },
+ "grade": {
+  "black": 8,
+  "white": 145,
+  "sat": 1.25
+ }
+}
